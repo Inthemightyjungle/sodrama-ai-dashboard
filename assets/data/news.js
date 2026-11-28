@@ -12,13 +12,13 @@ window.SD_NEWS = {
       "date": "2026-11-26"
     },
     {
-      "id": "midjourney-niji-8-anime-model",
+      "id": "kpop-fully-ai-generated-idol-groups",
       "kind": "update",
-      "category": "Image tools",
-      "title": "Midjourney's new anime model, Niji 8, keeps a character looking the same across scenes",
-      "summary": "Niji 8 is faster and more consistent than the last version. A new edit tool places your character in different backgrounds without changing their look. Pick Niji 8 in the Version menu. Handy for storyboards and pitch art.",
-      "source": "Midjourney",
-      "url": "https://www.midjourney.com/updates/niji-8",
+      "category": "Entertainment",
+      "title": "K-pop tests idol groups made entirely by AI, with no human performers behind them",
+      "summary": "Seoria, a four-member group whose faces, voices and dancing are all AI-made, has 2.54 million video views and a brand deal. Two more AI acts have followed. A music critic says lasting fan loyalty is still unproven.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/life/after-virtual-idols-could-fully-ai-generated-stars-be-k-pops-next-frontier",
       "date": "2026-11-24"
     },
     {
