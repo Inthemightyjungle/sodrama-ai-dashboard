@@ -1,48 +1,45 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "8edd5839af816a5d",
-  "nyt-photoshop-2027-hidden-ai": {
-    "src": "assets/img/news/nyt-photoshop-2027-hidden-ai.jpg",
-    "w": 960,
-    "h": 499,
-    "v": "2b49ab8b",
-    "page": "https://www.theverge.com/ai-artificial-intelligence/1041227/the-new-york-times-warns-photographers-not-to-update-photoshop-over-ai-features",
-    "wanted": "",
-    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/gettyimages-2289911637.jpg?quality=90&strip=all&crop=0%2C10.232235952618%2C100%2C79.535528094764&w=1200"
-  },
-  "magi-2-video-model-30-second-clips": {
-    "src": "assets/img/news/magi-2-video-model-30-second-clips.jpg",
-    "w": 960,
-    "h": 538,
-    "v": "9e17d729",
-    "page": "https://pandaily.com/sand-ai-full-magi-2-video-model-open-weights-planned",
-    "wanted": "",
-    "image": "https://cms-image.pandaily.com/1/magi_editorial_5165708cec.png"
-  },
-  "claude-artifacts-install-as-desktop-apps": {
-    "src": "assets/img/news/claude-artifacts-install-as-desktop-apps.jpg",
+  "_for": "3c630fcb09ce45d4",
+  "microdramas-three-in-four-ai-made-mpa-report": {
+    "src": "assets/img/news/microdramas-three-in-four-ai-made-mpa-report.jpg",
     "w": 960,
     "h": 540,
-    "v": "2291e06e",
-    "page": "https://www.zdnet.com/innovation/claude-artifacts-desktop-apps-mac-windows/",
+    "v": "11009a14",
+    "page": "https://variety.com/2026/tv/news/microdrama-revenue-20-billion-2026-profits-thin-1236958647/",
     "wanted": "",
-    "image": "https://www.zdnet.com/wp-content/uploads/sites/3/How-to-turn-Claude-artifact-into-desktop-app-on-Mac-or-Windows-computer.jpg"
+    "image": "https://variety.com/wp-content/uploads/2026/06/Delivery-Boy-Nikla-Hidden-CEO.jpg?w=1000&h=563&crop=1"
   },
-  "tidal-removes-fully-ai-made-songs": {
-    "src": "assets/img/news/tidal-removes-fully-ai-made-songs.jpg",
-    "w": 720,
-    "h": 382,
-    "v": "96f82439",
-    "page": "https://techcrunch.com/2026/11/24/tidal-to-ban-and-remove-millions-of-ai-generated-tracks-as-ai-slop-inundates-music-streaming/",
-    "wanted": "",
-    "image": "https://techcrunch.com/wp-content/uploads/2026/06/tidal-brand.jpg?w=720"
+  "midjourney-niji-8-anime-model": {
+    "src": null,
+    "error": "the site answered 403 Forbidden",
+    "page": "https://nijijourney.com/blog/niji-8",
+    "wanted": ""
   },
-  "urban-vpn-ai-chats-harvested-claims": {
-    "src": "assets/img/news/urban-vpn-ai-chats-harvested-claims.jpg",
-    "w": 930,
-    "h": 523,
-    "v": "4bed8929",
-    "page": "https://www.techradar.com/vpn/vpn-services/urban-vpn-under-legal-scrutiny-over-claims-it-harvested-users-private-ai-prompts",
+  "gta-6-ai-clones-leaked-files": {
+    "src": "assets/img/news/gta-6-ai-clones-leaked-files.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "1470d48c",
+    "page": "https://www.bbc.co.uk/news/articles/c64gn8pe5eeqo",
     "wanted": "",
-    "image": "https://cdn.mos.cms.futurecdn.net/j9hH373Hha5fyvEACpozoe-930-80.png"
+    "image": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/4da6/live/634898f0-ea88-11f1-99b6-a35a62fa4264.jpg"
+  },
+  "chatgpt-gpt-6-2-limits-reached-sooner": {
+    "src": "assets/img/news/chatgpt-gpt-6-2-limits-reached-sooner.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "81ae5695",
+    "page": "https://www.bleepingcomputer.com/news/artificial-intelligence/openai-warns-gpt-62-astra-will-hit-usage-limits-40-percent-faster-because-it-fixed-a-bug/",
+    "wanted": "",
+    "image": "https://www.bleepstatic.com/content/hl-images/2023/04/11/OpenAI-headpic.jpg"
+  },
+  "suno-artist-identity-lawsuit-grows": {
+    "src": "assets/img/news/suno-artist-identity-lawsuit-grows.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "4dbdcc0f",
+    "page": "https://completemusicupdate.com/judge-declines-to-dismiss-suno-publicity-rights-case-as-sixteen-more-musicians-join-the-legal-battle/",
+    "wanted": "",
+    "image": "https://storage.ghost.io/c/b6/e7/b6e72f7d-e916-4d62-ba8b-51d004f69097/content/images/size/w1200/2026/11/suno--2-.png"
   }
 };
