@@ -1,5 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "66280d0c3e8a292d",
+  "_for": "05de3cf48271a746",
   "microdramas-three-in-four-ai-made-mpa-report": {
     "src": "assets/img/news/microdramas-three-in-four-ai-made-mpa-report.jpg",
     "w": 960,
@@ -9,11 +9,14 @@ window.SD_NEWS_THUMBS = {
     "wanted": "",
     "image": "https://deadline.com/wp-content/uploads/2025/04/Reelshort.jpg?w=1024"
   },
-  "midjourney-niji-8-anime-model": {
-    "src": null,
-    "error": "the site answered 403 Forbidden",
-    "page": "https://www.midjourney.com/updates/niji-8",
-    "wanted": ""
+  "kpop-fully-ai-generated-idol-groups": {
+    "src": "assets/img/news/kpop-fully-ai-generated-idol-groups.jpg",
+    "w": 960,
+    "h": 504,
+    "v": "45a817ee",
+    "page": "https://www.straitstimes.com/life/after-virtual-idols-could-fully-ai-generated-stars-be-k-pops-next-frontier",
+    "wanted": "",
+    "image": "https://cassette.sphdigital.com.sg/image/straitstimes/2687d4405927a24933bb00fc678280d5201b87d61a9dbbb41346d758fa206cdc?t=og"
   },
   "gta-6-ai-clones-leaked-files": {
     "src": "assets/img/news/gta-6-ai-clones-leaked-files.jpg",
