@@ -1,18 +1,18 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "3c630fcb09ce45d4",
+  "_for": "66280d0c3e8a292d",
   "microdramas-three-in-four-ai-made-mpa-report": {
     "src": "assets/img/news/microdramas-three-in-four-ai-made-mpa-report.jpg",
     "w": 960,
-    "h": 540,
-    "v": "11009a14",
-    "page": "https://variety.com/2026/tv/news/microdrama-revenue-20-billion-2026-profits-thin-1236958647/",
+    "h": 639,
+    "v": "4af8452a",
+    "page": "https://deadline.com/2026/11/microdrama-revenues-boom-profits-outside-china-weak-report-1237233205/",
     "wanted": "",
-    "image": "https://variety.com/wp-content/uploads/2026/06/Delivery-Boy-Nikla-Hidden-CEO.jpg?w=1000&h=563&crop=1"
+    "image": "https://deadline.com/wp-content/uploads/2025/04/Reelshort.jpg?w=1024"
   },
   "midjourney-niji-8-anime-model": {
     "src": null,
     "error": "the site answered 403 Forbidden",
-    "page": "https://nijijourney.com/blog/niji-8",
+    "page": "https://www.midjourney.com/updates/niji-8",
     "wanted": ""
   },
   "gta-6-ai-clones-leaked-files": {
