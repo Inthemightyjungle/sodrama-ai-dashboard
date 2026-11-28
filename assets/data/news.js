@@ -7,8 +7,8 @@ window.SD_NEWS = {
       "category": "Industry",
       "title": "Three in four new microdramas outside China are now made with AI, report finds",
       "summary": "Media Partners Asia counts 440,000 new titles on apps outside China this year, up from about 100,000. It says 75% are AI-made, at about a tenth of the cost of a Los Angeles shoot. Sales are growing, but profits are still thin.",
-      "source": "Variety",
-      "url": "https://variety.com/2026/tv/news/microdrama-revenue-20-billion-2026-profits-thin-1236958647/",
+      "source": "Deadline",
+      "url": "https://deadline.com/2026/11/microdrama-revenues-boom-profits-outside-china-weak-report-1237233205/",
       "date": "2026-11-26"
     },
     {
@@ -17,8 +17,8 @@ window.SD_NEWS = {
       "category": "Image tools",
       "title": "Midjourney's new anime model, Niji 8, keeps a character looking the same across scenes",
       "summary": "Niji 8 is faster and more consistent than the last version. A new edit tool places your character in different backgrounds without changing their look. Pick Niji 8 in the Version menu. Handy for storyboards and pitch art.",
-      "source": "Niji Journey",
-      "url": "https://nijijourney.com/blog/niji-8",
+      "source": "Midjourney",
+      "url": "https://www.midjourney.com/updates/niji-8",
       "date": "2026-11-24"
     },
     {
