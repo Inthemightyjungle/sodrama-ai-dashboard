@@ -1,10 +1,13 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "f999ea816845dcb0",
+  "_for": "a01d2ce568403248",
   "canva-video-inside-claude-chatgpt": {
-    "src": null,
-    "error": "the site answered 403 Forbidden",
-    "page": "https://www.canva.com/newsroom/news/canva-mcp-video-generation/",
-    "wanted": ""
+    "src": "assets/img/news/canva-video-inside-claude-chatgpt.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "4fe04156",
+    "page": "https://thenextweb.com/news/canva-mcp-ai-agents-developers",
+    "wanted": "",
+    "image": "https://media.thenextweb.com/2026/11/canva-mcp-any-assistant-graphic.jpg"
   },
   "samsung-recompose-photo-angle-test": {
     "src": "assets/img/news/samsung-recompose-photo-angle-test.jpg",
@@ -27,11 +30,11 @@ window.SD_NEWS_THUMBS = {
   "character-ai-private-chats-auction": {
     "src": "assets/img/news/character-ai-private-chats-auction.jpg",
     "w": 960,
-    "h": 540,
-    "v": "a444e0c8",
-    "page": "https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/",
+    "h": 539,
+    "v": "f680f7db",
+    "page": "https://www.engadget.com/2328630/state-ags-are-trying-to-stop-characterai-from-auctioning-off-users-chat-histories/",
     "wanted": "",
-    "image": "https://techcrunch.com/wp-content/uploads/2024/06/Character-Calls-Image-feat.jpg?resize=1200,675"
+    "image": "https://www.engadget.com/img/gallery/state-ags-are-trying-to-stop-character-ai-from-auctioning-off-users-chat-histories/l-intro-1795637016.jpg"
   },
   "australia-committee-pay-creators-ai-training": {
     "src": "assets/img/news/australia-committee-pay-creators-ai-training.jpg",
