@@ -1,55 +1,55 @@
 window.SD_NEWS = {
-  "updated": "2026-11-29T06:42:04+08:00",
+  "updated": "2026-11-30T06:41:19+08:00",
   "stories": [
     {
-      "id": "microdramas-three-in-four-ai-made-mpa-report",
+      "id": "canva-video-inside-claude-chatgpt",
       "kind": "update",
-      "category": "Industry",
-      "title": "Three in four new microdramas outside China are now made with AI, report finds",
-      "summary": "Media Partners Asia counts 440,000 new titles on apps outside China this year, up from about 100,000. It says 75% are AI-made, at about a tenth of the cost of a Los Angeles shoot. Sales are growing, but profits are still thin.",
-      "source": "Deadline",
-      "url": "https://deadline.com/2026/11/microdrama-revenues-boom-profits-outside-china-weak-report-1237233205/",
-      "date": "2026-11-26"
+      "category": "Creative tools",
+      "title": "Canva can now make editable brand videos inside Claude and ChatGPT",
+      "summary": "Upload pictures and brand assets, describe the video and approve a timed plan. Canva then builds it in the chat, where you can fix text and images or open it in Canva. Video is in selected markets only, so it may not show here.",
+      "source": "Canva",
+      "url": "https://www.canva.com/newsroom/news/canva-mcp-video-generation/",
+      "date": "2026-11-23"
     },
     {
-      "id": "kpop-fully-ai-generated-idol-groups",
+      "id": "samsung-recompose-photo-angle-test",
       "kind": "update",
-      "category": "Entertainment",
-      "title": "K-pop tests idol groups made entirely by AI, with no human performers behind them",
-      "summary": "Seoria, a four-member group whose faces, voices and dancing are all AI-made, has 2.54 million video views and a brand deal. Two more AI acts have followed. A music critic says lasting fan loyalty is still unproven.",
-      "source": "The Straits Times",
-      "url": "https://www.straitstimes.com/life/after-virtual-idols-could-fully-ai-generated-stars-be-k-pops-next-frontier",
-      "date": "2026-11-24"
-    },
-    {
-      "id": "gta-6-ai-clones-leaked-files",
-      "kind": "caution",
-      "category": "Copyright",
-      "title": "Gamers use AI coding tools and leaked files to build unofficial copies of GTA 6",
-      "summary": "A week after launch, fans are rebuilding the console game for PC, and its publisher is sending takedown notices. Small studios say AI was used to copy their games too. Lesson: an AI remake is still a copy. Guard unreleased files.",
-      "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/c64gn8pe5eeqo",
+      "category": "Photo editing",
+      "title": "Samsung is testing a tool that changes the camera angle of a photo after it is taken",
+      "summary": "Code in Samsung's One UI 9.5 test software points to a feature called Recompose. You shift the viewpoint and AI fills in what the camera never saw. Samsung has not announced it. One to watch if you treat photos as a true record.",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera",
       "date": "2026-11-28"
     },
     {
-      "id": "chatgpt-gpt-6-2-limits-reached-sooner",
+      "id": "tidal-removes-fully-ai-made-music",
       "kind": "update",
-      "category": "Assistants",
-      "title": "ChatGPT's newest models now use up your allowance faster after OpenAI fixes a mistake",
-      "summary": "OpenAI had been under-counting use of GPT-6.2 Astra and Sol. You now reach your limit 40% sooner on Astra and 25% sooner on Sol. Go, Plus, Pro and Business plans get one free reset, under Settings then Usage. It lasts a month.",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/artificial-intelligence/openai-warns-gpt-62-astra-will-hit-usage-limits-40-percent-faster-because-it-fixed-a-bug/",
-      "date": "2026-11-26"
+      "category": "Music",
+      "title": "Tidal will remove fully AI-made songs from 9 December, a first for a streaming service",
+      "summary": "The service says it will take down tracks it believes were made entirely by AI. It had already stopped paying for AI songs and told artists to label them. A sign of where music platforms may be heading with AI-made work.",
+      "source": "Variety",
+      "url": "https://variety.com/2026/music/news/tidal-bans-ai-generated-music-tracks-1236956924/",
+      "date": "2026-11-24"
     },
     {
-      "id": "suno-artist-identity-lawsuit-grows",
+      "id": "character-ai-private-chats-auction",
       "kind": "caution",
-      "category": "Music",
-      "title": "Sixteen more musicians join the lawsuit that says Suno copies artists' sound by name",
-      "summary": "The US case says the AI music tool ties artists' names to their style without consent. Suno denies it. A judge turned down its first request to end the case. Lesson: do not put a real artist's name in a music prompt for our work.",
-      "source": "Complete Music Update",
-      "url": "https://completemusicupdate.com/judge-declines-to-dismiss-suno-publicity-rights-case-as-sixteen-more-musicians-join-the-legal-battle/",
-      "date": "2026-11-26"
+      "category": "Privacy",
+      "title": "42 US attorneys general fight a plan to auction Character.AI users' private chats",
+      "summary": "The bankrupt chatbot firm had told users their data would not be sold. Its sale, set for 1 December, covers chats from over 21 million US accounts. Lesson: what you type into a chatbot is kept. Leave out anything confidential.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "australia-committee-pay-creators-ai-training",
+      "kind": "update",
+      "category": "Copyright",
+      "title": "Australian committee says AI firms should pay creators whose work trains their models",
+      "summary": "A parliamentary report makes 46 recommendations, including an easier way for creators to be paid when AI models are trained in Australia. Writers' and music groups welcomed parts. The record industry body rejected it. No law yet.",
+      "source": "IF Magazine",
+      "url": "https://if.com.au/ai-committee-recommends-strengthening-of-copyright-protections-as-industry-awaits-further-detail/",
+      "date": "2026-11-24"
     }
   ]
 };
