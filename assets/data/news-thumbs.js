@@ -1,48 +1,45 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "05de3cf48271a746",
-  "microdramas-three-in-four-ai-made-mpa-report": {
-    "src": "assets/img/news/microdramas-three-in-four-ai-made-mpa-report.jpg",
-    "w": 960,
-    "h": 639,
-    "v": "4af8452a",
-    "page": "https://deadline.com/2026/11/microdrama-revenues-boom-profits-outside-china-weak-report-1237233205/",
-    "wanted": "",
-    "image": "https://deadline.com/wp-content/uploads/2025/04/Reelshort.jpg?w=1024"
+  "_for": "f999ea816845dcb0",
+  "canva-video-inside-claude-chatgpt": {
+    "src": null,
+    "error": "the site answered 403 Forbidden",
+    "page": "https://www.canva.com/newsroom/news/canva-mcp-video-generation/",
+    "wanted": ""
   },
-  "kpop-fully-ai-generated-idol-groups": {
-    "src": "assets/img/news/kpop-fully-ai-generated-idol-groups.jpg",
+  "samsung-recompose-photo-angle-test": {
+    "src": "assets/img/news/samsung-recompose-photo-angle-test.jpg",
+    "w": 960,
+    "h": 499,
+    "v": "405597cd",
+    "page": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera",
+    "wanted": "",
+    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/samsung-galaxy-s26-plus-7.jpg?quality=90&strip=all&crop=0%2C10.741906587151%2C100%2C78.516186825698&w=1200"
+  },
+  "tidal-removes-fully-ai-made-music": {
+    "src": "assets/img/news/tidal-removes-fully-ai-made-music.jpg",
+    "w": 679,
+    "h": 382,
+    "v": "821f1d6b",
+    "page": "https://variety.com/2026/music/news/tidal-bans-ai-generated-music-tracks-1236956924/",
+    "wanted": "",
+    "image": "https://variety.com/wp-content/uploads/2023/12/Tidal.png?w=679&h=382&crop=1"
+  },
+  "character-ai-private-chats-auction": {
+    "src": "assets/img/news/character-ai-private-chats-auction.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "a444e0c8",
+    "page": "https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/",
+    "wanted": "",
+    "image": "https://techcrunch.com/wp-content/uploads/2024/06/Character-Calls-Image-feat.jpg?resize=1200,675"
+  },
+  "australia-committee-pay-creators-ai-training": {
+    "src": "assets/img/news/australia-committee-pay-creators-ai-training.jpg",
     "w": 960,
     "h": 504,
-    "v": "45a817ee",
-    "page": "https://www.straitstimes.com/life/after-virtual-idols-could-fully-ai-generated-stars-be-k-pops-next-frontier",
+    "v": "7e0e0f9b",
+    "page": "https://if.com.au/ai-committee-recommends-strengthening-of-copyright-protections-as-industry-awaits-further-detail/",
     "wanted": "",
-    "image": "https://cassette.sphdigital.com.sg/image/straitstimes/2687d4405927a24933bb00fc678280d5201b87d61a9dbbb41346d758fa206cdc?t=og"
-  },
-  "gta-6-ai-clones-leaked-files": {
-    "src": "assets/img/news/gta-6-ai-clones-leaked-files.jpg",
-    "w": 960,
-    "h": 540,
-    "v": "1470d48c",
-    "page": "https://www.bbc.co.uk/news/articles/c64gn8pe5eeqo",
-    "wanted": "",
-    "image": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/4da6/live/634898f0-ea88-11f1-99b6-a35a62fa4264.jpg"
-  },
-  "chatgpt-gpt-6-2-limits-reached-sooner": {
-    "src": "assets/img/news/chatgpt-gpt-6-2-limits-reached-sooner.jpg",
-    "w": 960,
-    "h": 540,
-    "v": "81ae5695",
-    "page": "https://www.bleepingcomputer.com/news/artificial-intelligence/openai-warns-gpt-62-astra-will-hit-usage-limits-40-percent-faster-because-it-fixed-a-bug/",
-    "wanted": "",
-    "image": "https://www.bleepstatic.com/content/hl-images/2023/04/11/OpenAI-headpic.jpg"
-  },
-  "suno-artist-identity-lawsuit-grows": {
-    "src": "assets/img/news/suno-artist-identity-lawsuit-grows.jpg",
-    "w": 960,
-    "h": 540,
-    "v": "4dbdcc0f",
-    "page": "https://completemusicupdate.com/judge-declines-to-dismiss-suno-publicity-rights-case-as-sixteen-more-musicians-join-the-legal-battle/",
-    "wanted": "",
-    "image": "https://storage.ghost.io/c/b6/e7/b6e72f7d-e916-4d62-ba8b-51d004f69097/content/images/size/w1200/2026/11/suno--2-.png"
+    "image": "https://if.com.au/wp-content/uploads/2021/10/iStock-902433910.jpg?resize=1200,630"
   }
 };
