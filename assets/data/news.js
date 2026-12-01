@@ -1,56 +1,55 @@
 window.SD_NEWS = {
-  "updated": "2026-12-01T06:47:22+08:00",
+  "updated": "2026-12-02T06:41:00+08:00",
   "stories": [
     {
-      "id": "china-ai-micro-dramas-actors-out-of-work",
+      "id": "academy-rules-ai-film-out-of-animation-oscar",
       "kind": "update",
-      "category": "Drama",
-      "title": "More than 90% of China's new micro dramas are now made with AI, ABC News reports",
-      "summary": "About 1,600 AI-made short dramas launched each day in early 2026, at around a tenth of the cost of a shoot. Actors say the work has dried up. Yet fewer than 0.4% became hits: cheap to make is not the same as watched.",
-      "source": "ABC News",
-      "url": "https://www.abc.net.au/news/2026-11-28/ai-microdramas-disrupt-china-entertainment-industry/107421952",
-      "date": "2026-11-28",
-      "image": "https://live-production.wcms.abc-cdn.net.au/abdf2a2943b2c167d6321c90ea7d1104?impolicy=wcms_watermark_abc&cropH=2385&cropW=4240&xPos=0&yPos=223&width=862&height=485&imformat=generic"
+      "category": "Film",
+      "title": "Academy rules AI-made film Gods Don't Give Gifts out of the animated feature Oscar",
+      "summary": "The film, made with generative AI, was left off the Academy's list of 38 eligible animated features. The rules ask for movement created 'by any human means'. An early sign of how awards bodies may treat AI-made work.",
+      "source": "Screen Daily",
+      "url": "https://www.screendaily.com/news/producer-of-ai-rendered-gods-dont-give-gifts-responds-after-academy-animation-ruling/5222796.article",
+      "date": "2026-11-25"
     },
     {
-      "id": "sand-ai-magi-2-video-with-sound",
+      "id": "google-photos-video-maker-beat-matching",
       "kind": "update",
       "category": "Video",
-      "title": "Sand AI's MAGI-2 makes 30-second 1080p video clips with speech, sound and music",
-      "summary": "The new model makes picture and sound together, takes up to 20 reference pictures, videos and audio clips, and can edit existing footage. Sand AI says fast motion and busy soundscapes still trip it up. The claims are its own.",
-      "source": "Sand AI",
-      "url": "https://sand.ai/blog/magi-2",
-      "date": "2026-11-24"
+      "title": "Google Photos can now turn your clips into a finished video, cut to the beat",
+      "summary": "Describe the video you want and the updated video maker finds matching photos and clips to pick from, then snaps each cut to the tempo of the song you choose. Templates add filters, fonts and music. Handy for quick social cuts.",
+      "source": "Google",
+      "url": "https://blog.google/products-and-platforms/products/photos/google-photos-video-maker/",
+      "date": "2026-12-01"
     },
     {
-      "id": "chatgpt-sites-open-company-data",
-      "kind": "caution",
-      "category": "Data security",
-      "title": "Thousands of sites built with ChatGPT are open to anyone, some showing company data",
-      "summary": "Pluto Security found 16,666 sites made with ChatGPT Sites; 12,830 opened without a login. Checks by hand found sensitive data from 27 organisations. Lesson: a site built from work files is published. Check who can open it.",
-      "source": "Pluto Security",
-      "url": "https://pluto.security/blog/exposed-chatgpt-sites",
-      "date": "2026-11-23"
-    },
-    {
-      "id": "google-my-channel-ai-video-patent",
-      "kind": "update",
-      "category": "Streaming",
-      "title": "Google patent describes video feeds and adverts made by AI for each viewer",
-      "summary": "The filing, called My Channel, would use what Google knows about a viewer to generate personal videos and ads. The patent office rejected it, but Google can appeal or file it again. A glimpse of where streaming could go.",
-      "source": "The Verge",
-      "url": "https://www.theverge.com/entertainment/1042221/google-my-channel-ai-video-patent",
-      "date": "2026-11-25"
-    },
-    {
-      "id": "character-ai-private-chats-auction",
+      "id": "google-search-history-ai-training-opt-out",
       "kind": "caution",
       "category": "Privacy",
-      "title": "42 US attorneys general fight a plan to auction Character.AI users' private chats",
-      "summary": "The bankrupt chatbot firm had told users their data would not be sold. Its sale, set for 1 December, covers chats from over 21 million US accounts. Lesson: what you type into a chatbot is kept. Leave out anything confidential.",
-      "source": "Engadget",
-      "url": "https://www.engadget.com/2328630/state-ags-are-trying-to-stop-characterai-from-auctioning-off-users-chat-histories/",
-      "date": "2026-11-25"
+      "title": "Google will let people keep their search history without it training its AI",
+      "summary": "Until now the only way to stop Google training AI on your Search, Maps and Translate activity was to turn history off. A separate switch is rolling out worldwide. Lesson: check the AI training setting on every tool you use.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "apple-siri-ai-news-publisher-deals",
+      "kind": "update",
+      "category": "News media",
+      "title": "Apple signs deals with AP, BBC, CNN and more to use their news in Siri AI answers",
+      "summary": "Siri AI will draw on past and live reporting from more than 20 publishers and link back to the articles it used. Terms were not disclosed. Another sign that AI assistants are starting to pay for the journalism they rely on.",
+      "source": "Apple",
+      "url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "steam-next-fest-cancelled-flood-of-games",
+      "kind": "update",
+      "category": "Games",
+      "title": "Valve cancels February's Steam Next Fest as a flood of new games swamps its reviewers",
+      "summary": "Valve says a sharp rise in games and demos has caused long approval delays, so its demo festival skips February. It did not name AI, but developers and reporters blame quickly made AI-assisted games. Real studios lose a showcase.",
+      "source": "Eurogamer",
+      "url": "https://www.eurogamer.net/steam-next-fest-february-2027-cancelled",
+      "date": "2026-12-01"
     }
   ]
 };
