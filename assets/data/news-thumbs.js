@@ -1,48 +1,48 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "1007b6798d4adad8",
-  "china-ai-micro-dramas-actors-out-of-work": {
-    "src": "assets/img/news/china-ai-micro-dramas-actors-out-of-work.jpg",
-    "w": 862,
-    "h": 485,
-    "v": "d4214f6c",
-    "page": "https://www.abc.net.au/news/2026-11-28/ai-microdramas-disrupt-china-entertainment-industry/107421952",
-    "wanted": "https://live-production.wcms.abc-cdn.net.au/abdf2a2943b2c167d6321c90ea7d1104?impolicy=wcms_watermark_abc&cropH=2385&cropW=4240&xPos=0&yPos=223&width=862&height=485&imformat=generic",
-    "image": "https://live-production.wcms.abc-cdn.net.au/abdf2a2943b2c167d6321c90ea7d1104?impolicy=wcms_watermark_abc&cropH=2385&cropW=4240&xPos=0&yPos=223&width=862&height=485&imformat=generic"
-  },
-  "sand-ai-magi-2-video-with-sound": {
-    "src": "assets/img/news/sand-ai-magi-2-video-with-sound.jpg",
+  "_for": "d2723644afc3fc29",
+  "academy-rules-ai-film-out-of-animation-oscar": {
+    "src": "assets/img/news/academy-rules-ai-film-out-of-animation-oscar.jpg",
     "w": 960,
-    "h": 571,
-    "v": "f99359ad",
-    "page": "https://sand.ai/blog/magi-2",
+    "h": 503,
+    "v": "32c6089f",
+    "page": "https://www.screendaily.com/news/producer-of-ai-rendered-gods-dont-give-gifts-responds-after-academy-animation-ruling/5222796.article",
     "wanted": "",
-    "image": "https://static.magi.world/media/website/6c8334773b98eca3de5b02c0460740cef8802c111e173bd32de5a1f1f4d3d884.webp"
+    "image": "https://d1nslcd7m2225b.cloudfront.net/Pictures/1024x536/1/5/8/1493158_still19_880038_crop.jpg"
   },
-  "chatgpt-sites-open-company-data": {
-    "src": "assets/img/news/chatgpt-sites-open-company-data.jpg",
+  "google-photos-video-maker-beat-matching": {
+    "src": "assets/img/news/google-photos-video-maker-beat-matching.jpg",
     "w": 960,
-    "h": 720,
-    "v": "9cf8c305",
-    "page": "https://pluto.security/blog/exposed-chatgpt-sites",
+    "h": 540,
+    "v": "83387e0b",
+    "page": "https://blog.google/products-and-platforms/products/photos/google-photos-video-maker/",
     "wanted": "",
-    "image": "https://pluto.security/wp-content/uploads/2026/11/4a76eb0e-4838-4fd6-98f8-d62bd01b3340.png"
+    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Social_share.max-1440x810.png"
   },
-  "google-my-channel-ai-video-patent": {
-    "src": "assets/img/news/google-my-channel-ai-video-patent.jpg",
+  "google-search-history-ai-training-opt-out": {
+    "src": "assets/img/news/google-search-history-ai-training-opt-out.jpg",
     "w": 960,
-    "h": 506,
-    "v": "7490e559",
-    "page": "https://www.theverge.com/entertainment/1042221/google-my-channel-ai-video-patent",
+    "h": 515,
+    "v": "cba1d639",
+    "page": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
     "wanted": "",
-    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Screenshot-2026-11-25-at-11.34.07-AM.png?quality=90&strip=all&crop=2.859375%2C11.97652241473%2C93.788122558594%2C75.148782257541&w=1200"
+    "image": "https://techcrunch.com/wp-content/uploads/2019/10/google-search-app-ios.jpg?resize=1200,644"
   },
-  "character-ai-private-chats-auction": {
-    "src": "assets/img/news/character-ai-private-chats-auction.jpg",
+  "apple-siri-ai-news-publisher-deals": {
+    "src": "assets/img/news/apple-siri-ai-news-publisher-deals.jpg",
     "w": 960,
-    "h": 539,
-    "v": "f680f7db",
-    "page": "https://www.engadget.com/2328630/state-ags-are-trying-to-stop-characterai-from-auctioning-off-users-chat-histories/",
+    "h": 504,
+    "v": "665647d4",
+    "page": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
     "wanted": "",
-    "image": "https://www.engadget.com/img/gallery/state-ags-are-trying-to-stop-character-ai-from-auctioning-off-users-chat-histories/l-intro-1795637016.jpg"
+    "image": "https://www.apple.com/newsroom/images/default/apple-logo-og.jpg?202612011645"
+  },
+  "steam-next-fest-cancelled-flood-of-games": {
+    "src": "assets/img/news/steam-next-fest-cancelled-flood-of-games.jpg",
+    "w": 960,
+    "h": 504,
+    "v": "03b19d6f",
+    "page": "https://www.eurogamer.net/steam-next-fest-february-2027-cancelled",
+    "wanted": "",
+    "image": "https://assetsio.gnwcdn.com/steam-next-fest-october-2023-logo.jpg?width=1200&height=630&fit=crop&enable=upscale&auto=webp"
   }
 };
