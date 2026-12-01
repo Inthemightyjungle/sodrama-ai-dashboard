@@ -1,5 +1,5 @@
 window.SD_NEWS = {
-  "updated": "2026-12-02T06:41:00+08:00",
+  "updated": "2026-12-02T06:42:36+08:00",
   "stories": [
     {
       "id": "academy-rules-ai-film-out-of-animation-oscar",
@@ -7,8 +7,8 @@ window.SD_NEWS = {
       "category": "Film",
       "title": "Academy rules AI-made film Gods Don't Give Gifts out of the animated feature Oscar",
       "summary": "The film, made with generative AI, was left off the Academy's list of 38 eligible animated features. The rules ask for movement created 'by any human means'. An early sign of how awards bodies may treat AI-made work.",
-      "source": "Screen Daily",
-      "url": "https://www.screendaily.com/news/producer-of-ai-rendered-gods-dont-give-gifts-responds-after-academy-animation-ruling/5222796.article",
+      "source": "Animation World Network",
+      "url": "https://www.awn.com/news/ai-film-gods-dont-give-gifts-ruled-out-animated-feature-race",
       "date": "2026-11-25"
     },
     {
@@ -37,8 +37,8 @@ window.SD_NEWS = {
       "category": "News media",
       "title": "Apple signs deals with AP, BBC, CNN and more to use their news in Siri AI answers",
       "summary": "Siri AI will draw on past and live reporting from more than 20 publishers and link back to the articles it used. Terms were not disclosed. Another sign that AI assistants are starting to pay for the journalism they rely on.",
-      "source": "Apple",
-      "url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
+      "source": "The Next Web",
+      "url": "https://thenextweb.com/news/apple-siri-ai-news-publishers-partnerships",
       "date": "2026-11-30"
     },
     {
