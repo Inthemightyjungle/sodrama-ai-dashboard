@@ -1,13 +1,13 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "d2723644afc3fc29",
+  "_for": "2679a6b9126777e8",
   "academy-rules-ai-film-out-of-animation-oscar": {
     "src": "assets/img/news/academy-rules-ai-film-out-of-animation-oscar.jpg",
     "w": 960,
-    "h": 503,
-    "v": "32c6089f",
-    "page": "https://www.screendaily.com/news/producer-of-ai-rendered-gods-dont-give-gifts-responds-after-academy-animation-ruling/5222796.article",
+    "h": 540,
+    "v": "36d79e87",
+    "page": "https://www.awn.com/news/ai-film-gods-dont-give-gifts-ruled-out-animated-feature-race",
     "wanted": "",
-    "image": "https://d1nslcd7m2225b.cloudfront.net/Pictures/1024x536/1/5/8/1493158_still19_880038_crop.jpg"
+    "image": "https://www.awn.com/sites/default/files/styles/og_1200/public/image/attached/1081917-gg1-1280.jpg?itok=RD5CPN_j"
   },
   "google-photos-video-maker-beat-matching": {
     "src": "assets/img/news/google-photos-video-maker-beat-matching.jpg",
@@ -30,11 +30,11 @@ window.SD_NEWS_THUMBS = {
   "apple-siri-ai-news-publisher-deals": {
     "src": "assets/img/news/apple-siri-ai-news-publisher-deals.jpg",
     "w": 960,
-    "h": 504,
-    "v": "665647d4",
-    "page": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
+    "h": 540,
+    "v": "89d9cc80",
+    "page": "https://thenextweb.com/news/apple-siri-ai-news-publishers-partnerships",
     "wanted": "",
-    "image": "https://www.apple.com/newsroom/images/default/apple-logo-og.jpg?202612011645"
+    "image": "https://media.thenextweb.com/2026/10/apple-logo-illuminated-store-window-night.jpg"
   },
   "steam-next-fest-cancelled-flood-of-games": {
     "src": "assets/img/news/steam-next-fest-cancelled-flood-of-games.jpg",
