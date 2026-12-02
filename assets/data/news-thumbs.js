@@ -1,14 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "30eecc723e215fb9",
-  "gengis-ai-yam-writers-room-microdrama": {
-    "src": "assets/img/news/gengis-ai-yam-writers-room-microdrama.jpg",
-    "w": 960,
-    "h": 540,
-    "v": "982d83cc",
-    "page": "https://gengis.ai/yam/",
-    "wanted": "",
-    "image": "https://gengis.ai/yam/assets/video/brand-film-16x9.jpg"
-  },
+  "_for": "333344f03b2761cf",
   "chatgpt-dots-agents-plus-subscribers": {
     "src": "assets/img/news/chatgpt-dots-agents-plus-subscribers.jpg",
     "w": 960,
@@ -44,5 +35,23 @@ window.SD_NEWS_THUMBS = {
     "page": "https://9to5mac.com/2026/12/01/anthropic-just-released-the-first-claude-app-for-apple-watch",
     "wanted": "",
     "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/07/claude.webp?resize=1200,628"
+  },
+  "asia-tv-forum-2026-ai-programme": {
+    "src": "assets/img/news/asia-tv-forum-2026-ai-programme.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "e89d3155",
+    "page": "https://variety.com/2026/tv/markets-festivals/ai-asia-tv-forum-2026-program-angel-youtube-cj-enm-1236959196/",
+    "wanted": "",
+    "image": "https://variety.com/wp-content/uploads/2026/11/ATF.jpg?w=1000&h=563&crop=1"
+  },
+  "korea-ai-assisted-tv-shows-atf-singapore": {
+    "src": "assets/img/news/korea-ai-assisted-tv-shows-atf-singapore.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "98f08e0d",
+    "page": "https://news.sbs.co.kr/english/article.do?news_id=N1008874156",
+    "wanted": "",
+    "image": "https://img.sbs.co.kr/newimg/news/20260422/202176974_1280.jpg"
   }
 };
