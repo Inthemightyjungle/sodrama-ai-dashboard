@@ -1,13 +1,13 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "685e3e7600035bb6",
+  "_for": "30eecc723e215fb9",
   "gengis-ai-yam-writers-room-microdrama": {
     "src": "assets/img/news/gengis-ai-yam-writers-room-microdrama.jpg",
     "w": 960,
     "h": 540,
-    "v": "bd33a657",
-    "page": "https://www.marketing-interactive.com/gengis-ai-brings-ai-into-the-microdrama-writer-s-room",
+    "v": "982d83cc",
+    "page": "https://gengis.ai/yam/",
     "wanted": "",
-    "image": "https://marketing-interactive-assets.b-cdn.net/article_images/gengis-ai-brings-ai-into-the-microdrama-writer-s-room/1796106812_gengis.jpg"
+    "image": "https://gengis.ai/yam/assets/video/brand-film-16x9.jpg"
   },
   "chatgpt-dots-agents-plus-subscribers": {
     "src": "assets/img/news/chatgpt-dots-agents-plus-subscribers.jpg",
