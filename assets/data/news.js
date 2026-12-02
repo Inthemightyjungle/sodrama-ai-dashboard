@@ -1,6 +1,16 @@
 window.SD_NEWS = {
-  "updated": "2026-12-03T06:44:34+08:00",
+  "updated": "2026-12-03T06:45:10+08:00",
   "stories": [
+    {
+      "id": "asia-tv-forum-2026-ai-programme",
+      "kind": "update",
+      "category": "Industry",
+      "title": "AI runs through this week's Asia TV Forum in Singapore, from studios to likeness rights",
+      "summary": "The market at Marina Bay Sands runs until 4 December. Sessions cover studios built around AI, rights over a performer's likeness, licensing old libraries and tools that rank pitches. A quick read on where regional TV is heading.",
+      "source": "Variety",
+      "url": "https://variety.com/2026/tv/markets-festivals/ai-asia-tv-forum-2026-program-angel-youtube-cj-enm-1236959196/",
+      "date": "2026-12-01"
+    },
     {
       "id": "chatgpt-dots-agents-plus-subscribers",
       "kind": "update",
@@ -22,16 +32,6 @@ window.SD_NEWS = {
       "date": "2026-12-01"
     },
     {
-      "id": "perplexity-comet-browser-privacy-class-action",
-      "kind": "caution",
-      "category": "Privacy",
-      "title": "Lawsuit says Perplexity's Comet browser reports every site visited, even when told not to",
-      "summary": "Two users claim the AI browser keeps sending each web address to Perplexity after they switch off its access to their history. The claims are untested in court. Lesson: keep client and private work out of AI browsers.",
-      "source": "The Next Web",
-      "url": "https://thenextweb.com/news/perplexity-comet-privacy-class-action-amazon-lawsuit",
-      "date": "2026-12-01"
-    },
-    {
       "id": "claude-apple-watch-app",
       "kind": "update",
       "category": "Assistants",
@@ -42,24 +42,14 @@ window.SD_NEWS = {
       "date": "2026-12-01"
     },
     {
-      "id": "asia-tv-forum-2026-ai-programme",
-      "kind": "update",
-      "category": "Industry",
-      "title": "AI runs through this week's Asia TV Forum in Singapore, from studios to likeness rights",
-      "summary": "The market at Marina Bay Sands runs until 4 December. Sessions cover studios built around AI, rights over a performer's likeness, licensing old libraries and tools that rank pitches. A quick read on where regional TV is heading.",
-      "source": "Variety",
-      "url": "https://variety.com/2026/tv/markets-festivals/ai-asia-tv-forum-2026-program-angel-youtube-cj-enm-1236959196/",
+      "id": "perplexity-comet-browser-privacy-class-action",
+      "kind": "caution",
+      "category": "Privacy",
+      "title": "Lawsuit says Perplexity's Comet browser reports every site visited, even when told not to",
+      "summary": "Two users claim the AI browser keeps sending each web address to Perplexity after they switch off its access to their history. The claims are untested in court. Lesson: keep client and private work out of AI browsers.",
+      "source": "The Next Web",
+      "url": "https://thenextweb.com/news/perplexity-comet-privacy-class-action-amazon-lawsuit",
       "date": "2026-12-01"
-    },
-    {
-      "id": "korea-ai-assisted-tv-shows-atf-singapore",
-      "kind": "update",
-      "category": "TV production",
-      "title": "Korea brings 11 AI-assisted TV shows to Singapore's Asia TV Forum to find investors",
-      "summary": "One drama used AI for the voices, faces and movement of its virtual idols. Variety shows used it to recreate cast members as children and to show scenes too hard to film. A clear look at where AI already sits in TV production.",
-      "source": "SBS News",
-      "url": "https://news.sbs.co.kr/english/article.do?news_id=N1008874156",
-      "date": "2026-12-02"
     }
   ]
 };
