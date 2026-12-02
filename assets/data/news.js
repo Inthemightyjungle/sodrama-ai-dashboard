@@ -1,54 +1,54 @@
 window.SD_NEWS = {
-  "updated": "2026-12-02T06:42:36+08:00",
+  "updated": "2026-12-03T06:41:43+08:00",
   "stories": [
     {
-      "id": "academy-rules-ai-film-out-of-animation-oscar",
+      "id": "gengis-ai-yam-writers-room-microdrama",
       "kind": "update",
-      "category": "Film",
-      "title": "Academy rules AI-made film Gods Don't Give Gifts out of the animated feature Oscar",
-      "summary": "The film, made with generative AI, was left off the Academy's list of 38 eligible animated features. The rules ask for movement created 'by any human means'. An early sign of how awards bodies may treat AI-made work.",
-      "source": "Animation World Network",
-      "url": "https://www.awn.com/news/ai-film-gods-dont-give-gifts-ruled-out-animated-feature-race",
-      "date": "2026-11-25"
-    },
-    {
-      "id": "google-photos-video-maker-beat-matching",
-      "kind": "update",
-      "category": "Video",
-      "title": "Google Photos can now turn your clips into a finished video, cut to the beat",
-      "summary": "Describe the video you want and the updated video maker finds matching photos and clips to pick from, then snaps each cut to the tempo of the song you choose. Templates add filters, fonts and music. Handy for quick social cuts.",
-      "source": "Google",
-      "url": "https://blog.google/products-and-platforms/products/photos/google-photos-video-maker/",
+      "category": "Scriptwriting",
+      "title": "Singapore's Gengis AI opens a script tool built for microdrama writers",
+      "summary": "YAM Writer's Room grows a story from a logline or reviews a finished script, scores it and shows where viewers may drop off. It can also stage a table read. In private beta for microdrama and branded-content writers.",
+      "source": "Variety",
+      "url": "https://variety.com/2026/global/markets-festivals/microdrama-ai-script-tool-yam-writers-room-beta-singapore-1236961707/",
       "date": "2026-12-01"
     },
     {
-      "id": "google-search-history-ai-training-opt-out",
+      "id": "chatgpt-dots-agents-plus-subscribers",
+      "kind": "update",
+      "category": "AI agents",
+      "title": "ChatGPT's always-on 'Dots' assistants reach the $20 Plus plan, with a new mobile app",
+      "summary": "A Dot keeps working between chats: it watches for changes, researches and handles tasks through the apps you connect. A new activity view shows what it is doing and lets you stop it. Ask before linking work accounts.",
+      "source": "Engadget",
+      "url": "https://www.engadget.com/2333031/openai-brings-its-dots-personal-agents-to-users-of-its-20-per-month-plus-tier",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "fake-ai-upscaler-apps-microsoft-store-backdoors",
+      "kind": "caution",
+      "category": "Data security",
+      "title": "Fake AI image upscaler and login-code apps on the Microsoft Store hid backdoors",
+      "summary": "Researchers found four apps, one posing as an AI image upscaler, that worked as promised while quietly giving attackers a way into the PC. Microsoft has removed them. Lesson: install only tools from our approved list.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors/",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "perplexity-comet-browser-privacy-class-action",
       "kind": "caution",
       "category": "Privacy",
-      "title": "Google will let people keep their search history without it training its AI",
-      "summary": "Until now the only way to stop Google training AI on your Search, Maps and Translate activity was to turn history off. A separate switch is rolling out worldwide. Lesson: check the AI training setting on every tool you use.",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
-      "date": "2026-11-30"
-    },
-    {
-      "id": "apple-siri-ai-news-publisher-deals",
-      "kind": "update",
-      "category": "News media",
-      "title": "Apple signs deals with AP, BBC, CNN and more to use their news in Siri AI answers",
-      "summary": "Siri AI will draw on past and live reporting from more than 20 publishers and link back to the articles it used. Terms were not disclosed. Another sign that AI assistants are starting to pay for the journalism they rely on.",
+      "title": "Lawsuit says Perplexity's Comet browser reports every site visited, even when told not to",
+      "summary": "Two users claim the AI browser keeps sending each web address to Perplexity after they switch off its access to their history. The claims are untested in court. Lesson: keep client and private work out of AI browsers.",
       "source": "The Next Web",
-      "url": "https://thenextweb.com/news/apple-siri-ai-news-publishers-partnerships",
-      "date": "2026-11-30"
+      "url": "https://thenextweb.com/news/perplexity-comet-privacy-class-action-amazon-lawsuit",
+      "date": "2026-12-01"
     },
     {
-      "id": "steam-next-fest-cancelled-flood-of-games",
+      "id": "claude-apple-watch-app",
       "kind": "update",
-      "category": "Games",
-      "title": "Valve cancels February's Steam Next Fest as a flood of new games swamps its reviewers",
-      "summary": "Valve says a sharp rise in games and demos has caused long approval delays, so its demo festival skips February. It did not name AI, but developers and reporters blame quickly made AI-assisted games. Real studios lose a showcase.",
-      "source": "Eurogamer",
-      "url": "https://www.eurogamer.net/steam-next-fest-february-2027-cancelled",
+      "category": "Assistants",
+      "title": "Claude gets its first Apple Watch app, opening straight into voice chat",
+      "summary": "Update the Claude iPhone app and the watch app comes with it. Ask a question out loud, switch models or pick up an earlier chat where you left off. A watch-face shortcut starts it. Handy for quick questions away from your desk.",
+      "source": "9to5Mac",
+      "url": "https://9to5mac.com/2026/12/01/anthropic-just-released-the-first-claude-app-for-apple-watch",
       "date": "2026-12-01"
     }
   ]
