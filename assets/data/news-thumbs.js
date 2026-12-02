@@ -1,48 +1,48 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "2679a6b9126777e8",
-  "academy-rules-ai-film-out-of-animation-oscar": {
-    "src": "assets/img/news/academy-rules-ai-film-out-of-animation-oscar.jpg",
+  "_for": "5efb1216c021be82",
+  "gengis-ai-yam-writers-room-microdrama": {
+    "src": "assets/img/news/gengis-ai-yam-writers-room-microdrama.jpg",
     "w": 960,
     "h": 540,
-    "v": "36d79e87",
-    "page": "https://www.awn.com/news/ai-film-gods-dont-give-gifts-ruled-out-animated-feature-race",
+    "v": "59f7db40",
+    "page": "https://variety.com/2026/global/markets-festivals/microdrama-ai-script-tool-yam-writers-room-beta-singapore-1236961707/",
     "wanted": "",
-    "image": "https://www.awn.com/sites/default/files/styles/og_1200/public/image/attached/1081917-gg1-1280.jpg?itok=RD5CPN_j"
+    "image": "https://variety.com/wp-content/uploads/2026/12/GengisAI.jpg?w=1000&h=563&crop=1"
   },
-  "google-photos-video-maker-beat-matching": {
-    "src": "assets/img/news/google-photos-video-maker-beat-matching.jpg",
+  "chatgpt-dots-agents-plus-subscribers": {
+    "src": "assets/img/news/chatgpt-dots-agents-plus-subscribers.jpg",
+    "w": 960,
+    "h": 539,
+    "v": "ac3f5079",
+    "page": "https://www.engadget.com/2333031/openai-brings-its-dots-personal-agents-to-users-of-its-20-per-month-plus-tier",
+    "wanted": "",
+    "image": "https://www.engadget.com/img/gallery/openai-brings-its-dots-personal-agents-to-users-of-its-20-per-month-plus-tier/l-intro-1796170664.jpg"
+  },
+  "fake-ai-upscaler-apps-microsoft-store-backdoors": {
+    "src": "assets/img/news/fake-ai-upscaler-apps-microsoft-store-backdoors.jpg",
     "w": 960,
     "h": 540,
-    "v": "83387e0b",
-    "page": "https://blog.google/products-and-platforms/products/photos/google-photos-video-maker/",
+    "v": "68bb0623",
+    "page": "https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors/",
     "wanted": "",
-    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Social_share.max-1440x810.png"
+    "image": "https://www.bleepstatic.com/content/hl-images/2026/12/01/windows.jpg"
   },
-  "google-search-history-ai-training-opt-out": {
-    "src": "assets/img/news/google-search-history-ai-training-opt-out.jpg",
-    "w": 960,
-    "h": 515,
-    "v": "cba1d639",
-    "page": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
-    "wanted": "",
-    "image": "https://techcrunch.com/wp-content/uploads/2019/10/google-search-app-ios.jpg?resize=1200,644"
-  },
-  "apple-siri-ai-news-publisher-deals": {
-    "src": "assets/img/news/apple-siri-ai-news-publisher-deals.jpg",
+  "perplexity-comet-browser-privacy-class-action": {
+    "src": "assets/img/news/perplexity-comet-browser-privacy-class-action.jpg",
     "w": 960,
     "h": 540,
-    "v": "89d9cc80",
-    "page": "https://thenextweb.com/news/apple-siri-ai-news-publishers-partnerships",
+    "v": "94749987",
+    "page": "https://thenextweb.com/news/perplexity-comet-privacy-class-action-amazon-lawsuit",
     "wanted": "",
-    "image": "https://media.thenextweb.com/2026/10/apple-logo-illuminated-store-window-night.jpg"
+    "image": "https://media.thenextweb.com/2026/12/perplexity-logo-smartphone-blue-background.jpg"
   },
-  "steam-next-fest-cancelled-flood-of-games": {
-    "src": "assets/img/news/steam-next-fest-cancelled-flood-of-games.jpg",
+  "claude-apple-watch-app": {
+    "src": "assets/img/news/claude-apple-watch-app.jpg",
     "w": 960,
-    "h": 504,
-    "v": "03b19d6f",
-    "page": "https://www.eurogamer.net/steam-next-fest-february-2027-cancelled",
+    "h": 502,
+    "v": "ceb205a7",
+    "page": "https://9to5mac.com/2026/12/01/anthropic-just-released-the-first-claude-app-for-apple-watch",
     "wanted": "",
-    "image": "https://assetsio.gnwcdn.com/steam-next-fest-october-2023-logo.jpg?width=1200&height=630&fit=crop&enable=upscale&auto=webp"
+    "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/07/claude.webp?resize=1200,628"
   }
 };
