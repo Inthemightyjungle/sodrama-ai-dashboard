@@ -1,16 +1,6 @@
 window.SD_NEWS = {
-  "updated": "2026-12-03T06:43:07+08:00",
+  "updated": "2026-12-03T06:44:34+08:00",
   "stories": [
-    {
-      "id": "gengis-ai-yam-writers-room-microdrama",
-      "kind": "update",
-      "category": "Scriptwriting",
-      "title": "Singapore's Gengis AI opens a script tool built for microdrama writers",
-      "summary": "YAM Writer's Room grows a story from a logline or reviews a finished script, scores it and shows where viewers may drop off. It can also stage a table read. In private beta for microdrama and branded-content writers.",
-      "source": "Gengis AI",
-      "url": "https://gengis.ai/yam/",
-      "date": "2026-12-01"
-    },
     {
       "id": "chatgpt-dots-agents-plus-subscribers",
       "kind": "update",
@@ -50,6 +40,26 @@ window.SD_NEWS = {
       "source": "9to5Mac",
       "url": "https://9to5mac.com/2026/12/01/anthropic-just-released-the-first-claude-app-for-apple-watch",
       "date": "2026-12-01"
+    },
+    {
+      "id": "asia-tv-forum-2026-ai-programme",
+      "kind": "update",
+      "category": "Industry",
+      "title": "AI runs through this week's Asia TV Forum in Singapore, from studios to likeness rights",
+      "summary": "The market at Marina Bay Sands runs until 4 December. Sessions cover studios built around AI, rights over a performer's likeness, licensing old libraries and tools that rank pitches. A quick read on where regional TV is heading.",
+      "source": "Variety",
+      "url": "https://variety.com/2026/tv/markets-festivals/ai-asia-tv-forum-2026-program-angel-youtube-cj-enm-1236959196/",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "korea-ai-assisted-tv-shows-atf-singapore",
+      "kind": "update",
+      "category": "TV production",
+      "title": "Korea brings 11 AI-assisted TV shows to Singapore's Asia TV Forum to find investors",
+      "summary": "One drama used AI for the voices, faces and movement of its virtual idols. Variety shows used it to recreate cast members as children and to show scenes too hard to film. A clear look at where AI already sits in TV production.",
+      "source": "SBS News",
+      "url": "https://news.sbs.co.kr/english/article.do?news_id=N1008874156",
+      "date": "2026-12-02"
     }
   ]
 };
