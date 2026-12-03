@@ -1,48 +1,48 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "6bd48dac4478b87b",
-  "asia-tv-forum-2026-ai-programme": {
-    "src": "assets/img/news/asia-tv-forum-2026-ai-programme.jpg",
+  "_for": "19a722e0fab27309",
+  "instagram-unlabelled-realistic-ai-posts": {
+    "src": "assets/img/news/instagram-unlabelled-realistic-ai-posts.jpg",
+    "w": 960,
+    "h": 640,
+    "v": "fa2d8fe4",
+    "page": "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/",
+    "wanted": "",
+    "image": "https://techcrunch.com/wp-content/uploads/2026/05/instagram-header.jpg?resize=1200,800"
+  },
+  "seoul-ai-short-films-the-collaboration-2026": {
+    "src": "assets/img/news/seoul-ai-short-films-the-collaboration-2026.jpg",
+    "w": 960,
+    "h": 640,
+    "v": "c838f681",
+    "page": "https://www.koreatimes.co.kr/business/20261202/ai-opens-new-creative-possibilities-for-filmmakers",
+    "wanted": "",
+    "image": "https://newsimg.koreatimes.co.kr/2026/12/01/e229ec9b-c97c-42e1-a422-a54c9b998ee0.png"
+  },
+  "denmark-staff-personal-data-public-ai-tools": {
+    "src": "assets/img/news/denmark-staff-personal-data-public-ai-tools.jpg",
+    "w": 960,
+    "h": 536,
+    "v": "233ab882",
+    "page": "https://ppc.land/copy-paste-breach-danish-watchdog-says-ai-bans-on-paper-are-not-enough",
+    "wanted": "",
+    "image": "https://ppc.land/content/images/2026/12/datatilsynet-denmark-ai-personal-data-bans-not-enough-logging-spot-checks-ignored-sign-mail-chute.jpg"
+  },
+  "gemini-4-live-voice-and-translation": {
+    "src": "assets/img/news/gemini-4-live-voice-and-translation.jpg",
     "w": 960,
     "h": 540,
-    "v": "e89d3155",
-    "page": "https://variety.com/2026/tv/markets-festivals/ai-asia-tv-forum-2026-program-angel-youtube-cj-enm-1236959196/",
+    "v": "8af499af",
+    "page": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
     "wanted": "",
-    "image": "https://variety.com/wp-content/uploads/2026/11/ATF.jpg?w=1000&h=563&crop=1"
+    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/A2A__S2ST_Bundle__blog_header__light__static_.width-1300.png"
   },
-  "chatgpt-dots-agents-plus-subscribers": {
-    "src": "assets/img/news/chatgpt-dots-agents-plus-subscribers.jpg",
-    "w": 960,
-    "h": 539,
-    "v": "ac3f5079",
-    "page": "https://www.engadget.com/2333031/openai-brings-its-dots-personal-agents-to-users-of-its-20-per-month-plus-tier",
+  "micro-edits-frame-level-editing-research": {
+    "src": "assets/img/news/micro-edits-frame-level-editing-research.jpg",
+    "w": 555,
+    "h": 312,
+    "v": "5e6e7b00",
+    "page": "https://news.cornell.edu/stories/2026/12/computational-tool-can-give-filmmakers-more-time-create",
     "wanted": "",
-    "image": "https://www.engadget.com/img/gallery/openai-brings-its-dots-personal-agents-to-users-of-its-20-per-month-plus-tier/l-intro-1796170664.jpg"
-  },
-  "fake-ai-upscaler-apps-microsoft-store-backdoors": {
-    "src": "assets/img/news/fake-ai-upscaler-apps-microsoft-store-backdoors.jpg",
-    "w": 960,
-    "h": 540,
-    "v": "68bb0623",
-    "page": "https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors/",
-    "wanted": "",
-    "image": "https://www.bleepstatic.com/content/hl-images/2026/12/01/windows.jpg"
-  },
-  "claude-apple-watch-app": {
-    "src": "assets/img/news/claude-apple-watch-app.jpg",
-    "w": 960,
-    "h": 502,
-    "v": "ceb205a7",
-    "page": "https://9to5mac.com/2026/12/01/anthropic-just-released-the-first-claude-app-for-apple-watch",
-    "wanted": "",
-    "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/07/claude.webp?resize=1200,628"
-  },
-  "perplexity-comet-browser-privacy-class-action": {
-    "src": "assets/img/news/perplexity-comet-browser-privacy-class-action.jpg",
-    "w": 960,
-    "h": 540,
-    "v": "94749987",
-    "page": "https://thenextweb.com/news/perplexity-comet-privacy-class-action-amazon-lawsuit",
-    "wanted": "",
-    "image": "https://media.thenextweb.com/2026/12/perplexity-logo-smartphone-blue-background.jpg"
+    "image": "https://news.cornell.edu/sites/default/files/styles/story_thumbnail_lg/public/2026-12/2026_1496_microedits_still_final_n.jpg?itok=SClLpt1p"
   }
 };
