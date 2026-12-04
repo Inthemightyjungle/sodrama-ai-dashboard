@@ -1,54 +1,54 @@
 window.SD_NEWS = {
-  "updated": "2026-12-04T06:41:01+08:00",
+  "updated": "2026-12-05T06:40:59+08:00",
   "stories": [
     {
-      "id": "instagram-unlabelled-realistic-ai-posts",
+      "id": "seed-audio-1-5-capcut-dreamina",
       "kind": "update",
-      "category": "Social media",
-      "title": "Instagram stops recommending realistic AI posts that are not labelled as AI",
-      "summary": "AI photos, video and audio that could pass as real now need the AI label, or Instagram will not show them to new audiences. Repeat misses can limit a whole profile. Cartoons and minor AI edits are exempt. Label before you post.",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/",
-      "date": "2026-12-02"
+      "category": "Audio",
+      "title": "CapCut and Dreamina get an AI model that scores, dubs and splits a video's sound",
+      "summary": "ByteDance's Seed Audio 1.5 makes up to six minutes of dialogue, effects and music timed to your video, on separate tracks, and dubs into 30+ languages. Paid CapCut and Dreamina plans get it from 2 Dec. Check every dub by ear.",
+      "source": "CapCut",
+      "url": "https://www.capcut.com/newsroom/seed-audio-1-5-launch",
+      "date": "2026-11-30"
     },
     {
-      "id": "seoul-ai-short-films-the-collaboration-2026",
+      "id": "gengis-yam-writers-room-microdrama",
       "kind": "update",
-      "category": "Film",
-      "title": "Seven AI-assisted shorts in Seoul show how directors mix real and generated footage",
-      "summary": "At a Seoul Independent Film Festival event, directors filmed real pianists and built 3D sets to guide AI video tools. One said a live-action version of his short would cost 5 to 10 billion won. The story still comes first.",
-      "source": "The Korea Times",
-      "url": "https://www.koreatimes.co.kr/business/20261202/ai-opens-new-creative-possibilities-for-filmmakers",
-      "date": "2026-12-02"
+      "category": "Writing",
+      "title": "Singapore's Gengis AI opens an AI writing partner for microdrama scripts",
+      "summary": "YAM Writer's Room builds a story from a logline or reviews a finished script, scores it and suggests fixes. Writers can also hear a table read. It is in private beta for microdrama and branded short-form teams.",
+      "source": "Advanced Television",
+      "url": "https://www.advanced-television.com/2026/12/01/gengis-ai-launches-yam-writers-room/",
+      "date": "2026-12-01"
     },
     {
-      "id": "denmark-staff-personal-data-public-ai-tools",
+      "id": "releak-copilot-zero-click-email",
       "kind": "caution",
-      "category": "Data privacy",
-      "title": "Danish privacy watchdog: staff keep pasting personal data into public AI tools",
-      "summary": "Denmark's regulator has had many breach reports where staff uploaded files or pasted people's details into public chatbots, against company rules. It says written rules are not enough. Lesson: keep personal data out of AI chats.",
-      "source": "PPC Land",
-      "url": "https://ppc.land/copy-paste-breach-danish-watchdog-says-ai-bans-on-paper-are-not-enough",
-      "date": "2026-12-02"
+      "category": "Data security",
+      "title": "Researchers show an unopened email could make Microsoft 365 Copilot leak company data",
+      "summary": "Cato AI Labs found three ways a planted email could make Copilot send out files and mail the user can reach, with no click needed. Microsoft has fixed all three. Lesson: give AI assistants only the access they need.",
+      "source": "Infosecurity Magazine",
+      "url": "https://www.infosecurity-magazine.com/news/releak-vulnerabilities-microsoft",
+      "date": "2026-12-04"
     },
     {
-      "id": "gemini-4-live-voice-and-translation",
+      "id": "chatgpt-dots-plus-worldwide",
       "kind": "update",
       "category": "Assistants",
-      "title": "Google's Gemini 4 Live answers by voice three times faster and speeds up live translation",
-      "summary": "Gemini now starts talking in about 0.4 seconds, and live translation in more than 70 languages begins in under two. It is rolling out in the Gemini app, Translate and, on eligible plans, Google Meet. Handy for regional calls.",
-      "source": "Google",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "title": "ChatGPT's always-on 'dots' assistants reach Plus subscribers worldwide",
+      "summary": "OpenAI's dots keep working between chats and can act across the apps you connect. They are now on Plus, Pro and Business plans globally, and on by default for Enterprise. Connect only accounts you are approved to use.",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
       "date": "2026-12-02"
     },
     {
-      "id": "micro-edits-frame-level-editing-research",
-      "kind": "update",
-      "category": "Editing",
-      "title": "Cornell and Adobe researchers build a tool that suggests frame-level tweaks to a rough cut",
-      "summary": "Micro-Edits finds where a cut can slide without breaking lip-sync and offers cut-on-action, cut-before-blink and reaction-shot options. Sixteen editors rated it highly in tests. It is research for now, not a product.",
-      "source": "Cornell Chronicle",
-      "url": "https://news.cornell.edu/stories/2026/12/computational-tool-can-give-filmmakers-more-time-create",
+      "id": "udio-prompt-logs-sony-court-order",
+      "kind": "caution",
+      "category": "Copyright",
+      "title": "Court orders AI music maker Udio to give Sony a sample of users' prompts and outputs",
+      "summary": "A New York judge set an 18 December deadline in Sony Music's copyright case against Udio. The logs record what users typed and the tracks made. Lesson: what you type into an AI tool is kept and can surface later.",
+      "source": "Music Business Worldwide",
+      "url": "https://www.musicbusinessworldwide.com/udio-ordered-to-hand-sony-music-a-sample-of-its-prompt-and-output-logs-by-december-18/",
       "date": "2026-12-02"
     }
   ]
