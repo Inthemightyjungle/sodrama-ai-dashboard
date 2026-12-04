@@ -1,5 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "4a13cc3acec44c1c",
+  "_for": "a39bd727458f1985",
   "seed-audio-1-5-capcut-dreamina": {
     "src": "assets/img/news/seed-audio-1-5-capcut-dreamina.jpg",
     "w": 960,
@@ -13,10 +13,10 @@ window.SD_NEWS_THUMBS = {
     "src": "assets/img/news/gengis-yam-writers-room-microdrama.jpg",
     "w": 960,
     "h": 540,
-    "v": "59f7db40",
-    "page": "https://variety.com/2026/global/markets-festivals/microdrama-ai-script-tool-yam-writers-room-beta-singapore-1236961707/",
+    "v": "982d83cc",
+    "page": "https://gengis.ai/yam/",
     "wanted": "",
-    "image": "https://variety.com/wp-content/uploads/2026/12/GengisAI.jpg?w=1000&h=563&crop=1"
+    "image": "https://gengis.ai/yam/assets/video/brand-film-16x9.jpg"
   },
   "releak-copilot-zero-click-email": {
     "src": "assets/img/news/releak-copilot-zero-click-email.jpg",
