@@ -1,5 +1,5 @@
 window.SD_NEWS = {
-  "updated": "2026-12-05T06:41:52+08:00",
+  "updated": "2026-12-05T06:42:32+08:00",
   "stories": [
     {
       "id": "seed-audio-1-5-capcut-dreamina",
@@ -17,8 +17,8 @@ window.SD_NEWS = {
       "category": "Writing",
       "title": "Singapore's Gengis AI opens an AI writing partner for microdrama scripts",
       "summary": "YAM Writer's Room builds a story from a logline or reviews a finished script, scores it and suggests fixes. Writers can also hear a table read. It is in private beta for microdrama and branded short-form teams.",
-      "source": "Marketing-Interactive",
-      "url": "https://www.marketing-interactive.com/gengis-ai-brings-ai-into-the-microdrama-writer-s-room",
+      "source": "Variety",
+      "url": "https://variety.com/2026/global/markets-festivals/microdrama-ai-script-tool-yam-writers-room-beta-singapore-1236961707/",
       "date": "2026-12-01"
     },
     {
