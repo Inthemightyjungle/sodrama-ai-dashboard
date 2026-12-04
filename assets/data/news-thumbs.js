@@ -1,5 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "e230ebc580dc96ec",
+  "_for": "4a13cc3acec44c1c",
   "seed-audio-1-5-capcut-dreamina": {
     "src": "assets/img/news/seed-audio-1-5-capcut-dreamina.jpg",
     "w": 960,
@@ -13,10 +13,10 @@ window.SD_NEWS_THUMBS = {
     "src": "assets/img/news/gengis-yam-writers-room-microdrama.jpg",
     "w": 960,
     "h": 540,
-    "v": "a503fba7",
-    "page": "https://www.marketing-interactive.com/gengis-ai-brings-ai-into-the-microdrama-writer-s-room",
+    "v": "59f7db40",
+    "page": "https://variety.com/2026/global/markets-festivals/microdrama-ai-script-tool-yam-writers-room-beta-singapore-1236961707/",
     "wanted": "",
-    "image": "https://marketing-interactive-assets.b-cdn.net/article_images/gengis-ai-brings-ai-into-the-microdrama-writer-s-room/1796106812_gengis.jpg"
+    "image": "https://variety.com/wp-content/uploads/2026/12/GengisAI.jpg?w=1000&h=563&crop=1"
   },
   "releak-copilot-zero-click-email": {
     "src": "assets/img/news/releak-copilot-zero-click-email.jpg",
