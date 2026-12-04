@@ -1,5 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "c5e9d80d08f05640",
+  "_for": "aff5a10941f23665",
   "seed-audio-1-5-capcut-dreamina": {
     "src": "assets/img/news/seed-audio-1-5-capcut-dreamina.jpg",
     "w": 960,
@@ -14,8 +14,8 @@ window.SD_NEWS_THUMBS = {
     "w": 960,
     "h": 504,
     "v": "f16cbfbd",
-    "page": "https://gengis.ai/",
-    "wanted": "",
+    "page": "https://www.marketing-interactive.com/gengis-ai-brings-ai-into-the-microdrama-writer-s-room",
+    "wanted": "https://gengis.ai/assets/og-home.jpg",
     "image": "https://gengis.ai/assets/og-home.jpg"
   },
   "releak-copilot-zero-click-email": {
