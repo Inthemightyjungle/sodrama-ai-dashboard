@@ -1,5 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "a39bd727458f1985",
+  "_for": "c5e9d80d08f05640",
   "seed-audio-1-5-capcut-dreamina": {
     "src": "assets/img/news/seed-audio-1-5-capcut-dreamina.jpg",
     "w": 960,
@@ -12,11 +12,11 @@ window.SD_NEWS_THUMBS = {
   "gengis-yam-writers-room-microdrama": {
     "src": "assets/img/news/gengis-yam-writers-room-microdrama.jpg",
     "w": 960,
-    "h": 540,
-    "v": "982d83cc",
-    "page": "https://gengis.ai/yam/",
+    "h": 504,
+    "v": "f16cbfbd",
+    "page": "https://gengis.ai/",
     "wanted": "",
-    "image": "https://gengis.ai/yam/assets/video/brand-film-16x9.jpg"
+    "image": "https://gengis.ai/assets/og-home.jpg"
   },
   "releak-copilot-zero-click-email": {
     "src": "assets/img/news/releak-copilot-zero-click-email.jpg",
