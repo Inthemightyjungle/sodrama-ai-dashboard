@@ -1,5 +1,5 @@
 window.SD_NEWS = {
-  "updated": "2026-12-05T06:40:59+08:00",
+  "updated": "2026-12-05T06:41:52+08:00",
   "stories": [
     {
       "id": "seed-audio-1-5-capcut-dreamina",
@@ -17,8 +17,8 @@ window.SD_NEWS = {
       "category": "Writing",
       "title": "Singapore's Gengis AI opens an AI writing partner for microdrama scripts",
       "summary": "YAM Writer's Room builds a story from a logline or reviews a finished script, scores it and suggests fixes. Writers can also hear a table read. It is in private beta for microdrama and branded short-form teams.",
-      "source": "Advanced Television",
-      "url": "https://www.advanced-television.com/2026/12/01/gengis-ai-launches-yam-writers-room/",
+      "source": "Marketing-Interactive",
+      "url": "https://www.marketing-interactive.com/gengis-ai-brings-ai-into-the-microdrama-writer-s-room",
       "date": "2026-12-01"
     },
     {
@@ -27,9 +27,9 @@ window.SD_NEWS = {
       "category": "Data security",
       "title": "Researchers show an unopened email could make Microsoft 365 Copilot leak company data",
       "summary": "Cato AI Labs found three ways a planted email could make Copilot send out files and mail the user can reach, with no click needed. Microsoft has fixed all three. Lesson: give AI assistants only the access they need.",
-      "source": "Infosecurity Magazine",
-      "url": "https://www.infosecurity-magazine.com/news/releak-vulnerabilities-microsoft",
-      "date": "2026-12-04"
+      "source": "Cato Networks",
+      "url": "https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/",
+      "date": "2026-12-03"
     },
     {
       "id": "chatgpt-dots-plus-worldwide",
