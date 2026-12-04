@@ -1,5 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "251e6ac9cdba4821",
+  "_for": "e230ebc580dc96ec",
   "seed-audio-1-5-capcut-dreamina": {
     "src": "assets/img/news/seed-audio-1-5-capcut-dreamina.jpg",
     "w": 960,
@@ -10,16 +10,22 @@ window.SD_NEWS_THUMBS = {
     "image": "https://p16-seeyou-useast5.capcutcdn-us.com/tos-useast5-i-2zwwjm3azk-tx/7797add443744e28b2a22461efd6f6fe~tplv-2zwwjm3azk-image.image"
   },
   "gengis-yam-writers-room-microdrama": {
-    "src": null,
-    "error": "ValueError: the page has no preview image",
-    "page": "https://www.advanced-television.com/2026/12/01/gengis-ai-launches-yam-writers-room/",
-    "wanted": ""
+    "src": "assets/img/news/gengis-yam-writers-room-microdrama.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "a503fba7",
+    "page": "https://www.marketing-interactive.com/gengis-ai-brings-ai-into-the-microdrama-writer-s-room",
+    "wanted": "",
+    "image": "https://marketing-interactive-assets.b-cdn.net/article_images/gengis-ai-brings-ai-into-the-microdrama-writer-s-room/1796106812_gengis.jpg"
   },
   "releak-copilot-zero-click-email": {
-    "src": null,
-    "error": "ValueError: the preview image is too small (300x300)",
-    "page": "https://www.infosecurity-magazine.com/news/releak-vulnerabilities-microsoft",
-    "wanted": ""
+    "src": "assets/img/news/releak-copilot-zero-click-email.jpg",
+    "w": 960,
+    "h": 635,
+    "v": "c9aa5e63",
+    "page": "https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/",
+    "wanted": "",
+    "image": "https://www.catonetworks.com/wp-content/uploads/2026/11/releak-m365-copilot-featured-1200x794-1.png"
   },
   "chatgpt-dots-plus-worldwide": {
     "src": "assets/img/news/chatgpt-dots-plus-worldwide.jpg",
