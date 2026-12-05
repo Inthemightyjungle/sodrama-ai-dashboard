@@ -1,13 +1,10 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "a6f25a8e24842ea2",
+  "_for": "fe36b102f706593d",
   "youtube-fully-ai-music-payouts-voice-detection": {
-    "src": "assets/img/news/youtube-fully-ai-music-payouts-voice-detection.jpg",
-    "w": 720,
-    "h": 720,
-    "v": "d477a3db",
-    "page": "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/",
-    "wanted": "",
-    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/youtube-logo.width-1600.format-webp.max-1440x810.png"
+    "src": null,
+    "error": "the site answered 403 Forbidden",
+    "page": "https://www.axios.com/2026/12/04/youtube-ai-music-artist-protections",
+    "wanted": ""
   },
   "flux-3-1-image-fast-editing": {
     "src": "assets/img/news/flux-3-1-image-fast-editing.jpg",
@@ -30,11 +27,11 @@ window.SD_NEWS_THUMBS = {
   "instagram-unlabelled-ai-recommendations": {
     "src": "assets/img/news/instagram-unlabelled-ai-recommendations.jpg",
     "w": 960,
-    "h": 504,
-    "v": "0b544576",
-    "page": "https://creators.instagram.com/blog/evolving-our-approach-to-labeling-ai-generated-content",
+    "h": 540,
+    "v": "a4f258ec",
+    "page": "https://thenextweb.com/news/instagram-ai-label-realistic-images-recommendations",
     "wanted": "",
-    "image": "https://www.facebook.com/business/f/2960686020956238/"
+    "image": "https://media.thenextweb.com/2026/11/instagram-app-store-page-ipad.jpg"
   },
   "openai-raw-story-appeal-revived": {
     "src": "assets/img/news/openai-raw-story-appeal-revived.jpg",
