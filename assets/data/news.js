@@ -1,5 +1,5 @@
 window.SD_NEWS = {
-  "updated": "2026-12-06T06:42:26+08:00",
+  "updated": "2026-12-06T06:43:10+08:00",
   "stories": [
     {
       "id": "youtube-fully-ai-music-payouts-voice-detection",
@@ -7,9 +7,9 @@ window.SD_NEWS = {
       "category": "Music",
       "title": "YouTube cuts fully AI-made songs out of subscription payouts and scans for cloned voices",
       "summary": "Tracks made entirely by AI no longer share in YouTube's subscription money, and artists who opt in can find AI copies of their singing voice and ask for removal. Know how any AI music in our videos was made, and label it.",
-      "source": "Axios",
-      "url": "https://www.axios.com/2026/12/04/youtube-ai-music-artist-protections",
-      "date": "2026-12-04"
+      "source": "Music Business Worldwide",
+      "url": "https://www.musicbusinessworldwide.com/youtube-is-cutting-fully-ai-generated-tracks-out-of-its-subscription-payouts-and-launching-a-tool-to-detect-ai-clones-of-artists-singing-voices/",
+      "date": "2026-12-05"
     },
     {
       "id": "flux-3-1-image-fast-editing",
