@@ -1,48 +1,48 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "aff5a10941f23665",
-  "seed-audio-1-5-capcut-dreamina": {
-    "src": "assets/img/news/seed-audio-1-5-capcut-dreamina.jpg",
-    "w": 960,
-    "h": 540,
-    "v": "31ffaa8e",
-    "page": "https://www.capcut.com/newsroom/seed-audio-1-5-launch",
+  "_for": "a6f25a8e24842ea2",
+  "youtube-fully-ai-music-payouts-voice-detection": {
+    "src": "assets/img/news/youtube-fully-ai-music-payouts-voice-detection.jpg",
+    "w": 720,
+    "h": 720,
+    "v": "d477a3db",
+    "page": "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/",
     "wanted": "",
-    "image": "https://p16-seeyou-useast5.capcutcdn-us.com/tos-useast5-i-2zwwjm3azk-tx/7797add443744e28b2a22461efd6f6fe~tplv-2zwwjm3azk-image.image"
+    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/youtube-logo.width-1600.format-webp.max-1440x810.png"
   },
-  "gengis-yam-writers-room-microdrama": {
-    "src": "assets/img/news/gengis-yam-writers-room-microdrama.jpg",
+  "flux-3-1-image-fast-editing": {
+    "src": "assets/img/news/flux-3-1-image-fast-editing.jpg",
+    "w": 960,
+    "h": 640,
+    "v": "29ea2844",
+    "page": "https://bfl.ai/blog/flux-3-1",
+    "wanted": "",
+    "image": "https://bfl.ai/blog/flux-3-1/hero-collage.webp"
+  },
+  "google-workspace-december-vids-slides": {
+    "src": "assets/img/news/google-workspace-december-vids-slides.jpg",
+    "w": 960,
+    "h": 473,
+    "v": "f36e9c97",
+    "page": "https://workspace.google.com/blog/product-announcements/december-workspace-drops-ai-inbox-in-gmail-longer-sharper-videos-in-vids-one-prompt-deck-editing-in-slides-and-more",
+    "wanted": "",
+    "image": "https://storage.googleapis.com/gweb-cloudblog-publish/images/GWS_Image_Repository_Workspace_Drops_Blog_.max-2600x2600.png"
+  },
+  "instagram-unlabelled-ai-recommendations": {
+    "src": "assets/img/news/instagram-unlabelled-ai-recommendations.jpg",
     "w": 960,
     "h": 504,
-    "v": "f16cbfbd",
-    "page": "https://www.marketing-interactive.com/gengis-ai-brings-ai-into-the-microdrama-writer-s-room",
-    "wanted": "https://gengis.ai/assets/og-home.jpg",
-    "image": "https://gengis.ai/assets/og-home.jpg"
-  },
-  "releak-copilot-zero-click-email": {
-    "src": "assets/img/news/releak-copilot-zero-click-email.jpg",
-    "w": 960,
-    "h": 635,
-    "v": "c9aa5e63",
-    "page": "https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/",
+    "v": "0b544576",
+    "page": "https://creators.instagram.com/blog/evolving-our-approach-to-labeling-ai-generated-content",
     "wanted": "",
-    "image": "https://www.catonetworks.com/wp-content/uploads/2026/11/releak-m365-copilot-featured-1200x794-1.png"
+    "image": "https://www.facebook.com/business/f/2960686020956238/"
   },
-  "chatgpt-dots-plus-worldwide": {
-    "src": "assets/img/news/chatgpt-dots-plus-worldwide.jpg",
+  "openai-raw-story-appeal-revived": {
+    "src": "assets/img/news/openai-raw-story-appeal-revived.jpg",
     "w": 960,
-    "h": 540,
-    "v": "e5057a04",
-    "page": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+    "h": 640,
+    "v": "88e32532",
+    "page": "https://www.courthousenews.com/news-outlets-score-win-in-openai-copyright-fight/",
     "wanted": "",
-    "image": "https://images.ctfassets.net/kftzwdyauwt9/5Nf5FAzYqmj5rzIShrUEd0/2f12133e0414e412e9894da98bc095bb/SEO_card.png?w=1600&h=900&fit=fill"
-  },
-  "udio-prompt-logs-sony-court-order": {
-    "src": "assets/img/news/udio-prompt-logs-sony-court-order.jpg",
-    "w": 960,
-    "h": 540,
-    "v": "52ba461e",
-    "page": "https://www.musicbusinessworldwide.com/udio-ordered-to-hand-sony-music-a-sample-of-its-prompt-and-output-logs-by-december-18/",
-    "wanted": "",
-    "image": "https://www.musicbusinessworldwide.com/files/2026/01/shutterstock_2484114167-e1788242202322.jpg"
+    "image": "https://imagedelivery.net/wKQ19LTSBT0ARz08tkssqQ/www.courthousenews.com/2023/03/chatgpt-output.jpg/w=1097,h=731,fit=scale-down"
   }
 };
