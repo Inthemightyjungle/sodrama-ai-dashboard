@@ -1,10 +1,13 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "fe36b102f706593d",
+  "_for": "0cd669bd6e40e0b5",
   "youtube-fully-ai-music-payouts-voice-detection": {
-    "src": null,
-    "error": "the site answered 403 Forbidden",
-    "page": "https://www.axios.com/2026/12/04/youtube-ai-music-artist-protections",
-    "wanted": ""
+    "src": "assets/img/news/youtube-fully-ai-music-payouts-voice-detection.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "45494236",
+    "page": "https://www.musicbusinessworldwide.com/youtube-is-cutting-fully-ai-generated-tracks-out-of-its-subscription-payouts-and-launching-a-tool-to-detect-ai-clones-of-artists-singing-voices/",
+    "wanted": "",
+    "image": "https://www.musicbusinessworldwide.com/files/2026/04/shutterstock_2687757677-e1776081483376.jpg"
   },
   "flux-3-1-image-fast-editing": {
     "src": "assets/img/news/flux-3-1-image-fast-editing.jpg",
