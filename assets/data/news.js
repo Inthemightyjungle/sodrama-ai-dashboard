@@ -1,5 +1,5 @@
 window.SD_NEWS = {
-  "updated": "2026-12-06T06:41:12+08:00",
+  "updated": "2026-12-06T06:42:26+08:00",
   "stories": [
     {
       "id": "youtube-fully-ai-music-payouts-voice-detection",
@@ -7,8 +7,8 @@ window.SD_NEWS = {
       "category": "Music",
       "title": "YouTube cuts fully AI-made songs out of subscription payouts and scans for cloned voices",
       "summary": "Tracks made entirely by AI no longer share in YouTube's subscription money, and artists who opt in can find AI copies of their singing voice and ask for removal. Know how any AI music in our videos was made, and label it.",
-      "source": "YouTube",
-      "url": "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/",
+      "source": "Axios",
+      "url": "https://www.axios.com/2026/12/04/youtube-ai-music-artist-protections",
       "date": "2026-12-04"
     },
     {
@@ -37,8 +37,8 @@ window.SD_NEWS = {
       "category": "Social media",
       "title": "Instagram stops recommending realistic AI posts that carry no AI label",
       "summary": "Realistic AI photos, video and audio must now be labelled, or the post drops out of recommendations. Repeat misses can hide a whole profile. Lesson: add the AI label before posting anything that could pass for real.",
-      "source": "Instagram",
-      "url": "https://creators.instagram.com/blog/evolving-our-approach-to-labeling-ai-generated-content",
+      "source": "The Next Web",
+      "url": "https://thenextweb.com/news/instagram-ai-label-realistic-images-recommendations",
       "date": "2026-12-02"
     },
     {
