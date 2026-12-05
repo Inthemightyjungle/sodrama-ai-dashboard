@@ -1,57 +1,55 @@
 window.SD_NEWS = {
-  "updated": "2026-12-05T06:44:07+08:00",
+  "updated": "2026-12-06T06:41:12+08:00",
   "stories": [
     {
-      "id": "seed-audio-1-5-capcut-dreamina",
+      "id": "youtube-fully-ai-music-payouts-voice-detection",
       "kind": "update",
-      "category": "Audio",
-      "title": "CapCut and Dreamina get an AI model that scores, dubs and splits a video's sound",
-      "summary": "ByteDance's Seed Audio 1.5 makes up to six minutes of dialogue, effects and music timed to your video, on separate tracks, and dubs into 30+ languages. Paid CapCut and Dreamina plans get it from 2 Dec. Check every dub by ear.",
-      "source": "CapCut",
-      "url": "https://www.capcut.com/newsroom/seed-audio-1-5-launch",
-      "date": "2026-11-30"
+      "category": "Music",
+      "title": "YouTube cuts fully AI-made songs out of subscription payouts and scans for cloned voices",
+      "summary": "Tracks made entirely by AI no longer share in YouTube's subscription money, and artists who opt in can find AI copies of their singing voice and ask for removal. Know how any AI music in our videos was made, and label it.",
+      "source": "YouTube",
+      "url": "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/",
+      "date": "2026-12-04"
     },
     {
-      "id": "gengis-yam-writers-room-microdrama",
+      "id": "flux-3-1-image-fast-editing",
       "kind": "update",
-      "category": "Writing",
-      "title": "Singapore's Gengis AI opens an AI writing partner for microdrama scripts",
-      "summary": "YAM Writer's Room builds a story from a logline or reviews a finished script, scores it and suggests fixes. Writers can also hear a table read. It is in private beta for microdrama and branded short-form teams.",
-      "source": "Marketing-Interactive",
-      "url": "https://www.marketing-interactive.com/gengis-ai-brings-ai-into-the-microdrama-writer-s-room",
-      "date": "2026-12-01",
-      "image": "https://gengis.ai/assets/og-home.jpg",
-      "credit": "Image: Gengis AI"
-    },
-    {
-      "id": "releak-copilot-zero-click-email",
-      "kind": "caution",
-      "category": "Data security",
-      "title": "Researchers show an unopened email could make Microsoft 365 Copilot leak company data",
-      "summary": "Cato AI Labs found three ways a planted email could make Copilot send out files and mail the user can reach, with no click needed. Microsoft has fixed all three. Lesson: give AI assistants only the access they need.",
-      "source": "Cato Networks",
-      "url": "https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/",
+      "category": "Images",
+      "title": "FLUX 3.1 Image makes and edits pictures in about three seconds, up to 4K",
+      "summary": "Black Forest Labs' new model lets you brush over one area to change only that part, set exact colours and combine up to 10 reference pictures. The speed figures are the company's own. It is free to try in its Image Studio.",
+      "source": "Black Forest Labs",
+      "url": "https://bfl.ai/blog/flux-3-1",
       "date": "2026-12-03"
     },
     {
-      "id": "chatgpt-dots-plus-worldwide",
+      "id": "google-workspace-december-vids-slides",
       "kind": "update",
       "category": "Assistants",
-      "title": "ChatGPT's always-on 'dots' assistants reach Plus subscribers worldwide",
-      "summary": "OpenAI's dots keep working between chats and can act across the apps you connect. They are now on Plus, Pro and Business plans globally, and on by default for Enterprise. Connect only accounts you are approved to use.",
-      "source": "OpenAI",
-      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+      "title": "Google Vids now makes 15-second AI clips and Gemini can rework a whole Slides deck",
+      "summary": "Google's December Workspace update lengthens AI video clips in Vids to 15 seconds, with three free a month, and lets one prompt restyle or rewrite every slide in a deck. Changes are listed and can be undone. Rolling out now.",
+      "source": "Google Workspace",
+      "url": "https://workspace.google.com/blog/product-announcements/december-workspace-drops-ai-inbox-in-gmail-longer-sharper-videos-in-vids-one-prompt-deck-editing-in-slides-and-more",
+      "date": "2026-12-03"
+    },
+    {
+      "id": "instagram-unlabelled-ai-recommendations",
+      "kind": "caution",
+      "category": "Social media",
+      "title": "Instagram stops recommending realistic AI posts that carry no AI label",
+      "summary": "Realistic AI photos, video and audio must now be labelled, or the post drops out of recommendations. Repeat misses can hide a whole profile. Lesson: add the AI label before posting anything that could pass for real.",
+      "source": "Instagram",
+      "url": "https://creators.instagram.com/blog/evolving-our-approach-to-labeling-ai-generated-content",
       "date": "2026-12-02"
     },
     {
-      "id": "udio-prompt-logs-sony-court-order",
+      "id": "openai-raw-story-appeal-revived",
       "kind": "caution",
       "category": "Copyright",
-      "title": "Court orders AI music maker Udio to give Sony a sample of users' prompts and outputs",
-      "summary": "A New York judge set an 18 December deadline in Sony Music's copyright case against Udio. The logs record what users typed and the tracks made. Lesson: what you type into an AI tool is kept and can surface later.",
-      "source": "Music Business Worldwide",
-      "url": "https://www.musicbusinessworldwide.com/udio-ordered-to-hand-sony-music-a-sample-of-its-prompt-and-output-logs-by-december-18/",
-      "date": "2026-12-02"
+      "title": "US appeals court revives news publishers' copyright case against OpenAI",
+      "summary": "The court said Raw Story and AlterNet can sue over claims that OpenAI stripped titles and bylines when it copied their articles to train ChatGPT. It is not a final ruling. Lesson: never remove credits from work you reuse.",
+      "source": "Courthouse News Service",
+      "url": "https://www.courthousenews.com/news-outlets-score-win-in-openai-copyright-fight/",
+      "date": "2026-12-04"
     }
   ]
 };
