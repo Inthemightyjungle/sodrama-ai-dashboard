@@ -1,48 +1,42 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "0cd669bd6e40e0b5",
-  "youtube-fully-ai-music-payouts-voice-detection": {
-    "src": "assets/img/news/youtube-fully-ai-music-payouts-voice-detection.jpg",
+  "_for": "82de3c85aed36d21",
+  "ai-video-new-camera-angles-after-filming": {
+    "src": null,
+    "error": "the site answered 403 Forbidden",
+    "page": "https://www.eweek.com/news/ai-video-new-camera-angles/",
+    "wanted": ""
+  },
+  "gods-dont-give-gifts-ai-feature-opens-cinemas": {
+    "src": "assets/img/news/gods-dont-give-gifts-ai-feature-opens-cinemas.jpg",
+    "w": 960,
+    "h": 504,
+    "v": "031bb28f",
+    "page": "https://www.cbsnews.com/news/gods-dont-give-gifts-first-fully-ai-movie-theaters",
+    "wanted": "",
+    "image": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/12/05/dbcf95b6-ced7-4276-ac11-431a9658978f/thumbnail/1200x630/849c569e34624262e2fd5bfa7573659d/1796436018209.png"
+  },
+  "claude-design-moves-into-claude": {
+    "src": "assets/img/news/claude-design-moves-into-claude.jpg",
+    "w": 960,
+    "h": 504,
+    "v": "8e5d35f3",
+    "page": "https://claude.com/changelog/claude-design-has-moved-into-claude",
+    "wanted": "",
+    "image": "https://assets.claude.com/9cfc58267afe74d7d9bf7e44fc39433085670985.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
+  },
+  "pipedream-breach-ai-connector-keys-perplexity": {
+    "src": null,
+    "error": "the site answered 403 Forbidden",
+    "page": "https://mlq.ai/news/pipedream-stays-offline-after-attackers-stole-api-keys-used-by-ai-agents/",
+    "wanted": ""
+  },
+  "pangram-ai-detector-not-infallible": {
+    "src": "assets/img/news/pangram-ai-detector-not-infallible.jpg",
     "w": 960,
     "h": 540,
-    "v": "45494236",
-    "page": "https://www.musicbusinessworldwide.com/youtube-is-cutting-fully-ai-generated-tracks-out-of-its-subscription-payouts-and-launching-a-tool-to-detect-ai-clones-of-artists-singing-voices/",
+    "v": "e3a08d02",
+    "page": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/",
     "wanted": "",
-    "image": "https://www.musicbusinessworldwide.com/files/2026/04/shutterstock_2687757677-e1776081483376.jpg"
-  },
-  "flux-3-1-image-fast-editing": {
-    "src": "assets/img/news/flux-3-1-image-fast-editing.jpg",
-    "w": 960,
-    "h": 640,
-    "v": "29ea2844",
-    "page": "https://bfl.ai/blog/flux-3-1",
-    "wanted": "",
-    "image": "https://bfl.ai/blog/flux-3-1/hero-collage.webp"
-  },
-  "google-workspace-december-vids-slides": {
-    "src": "assets/img/news/google-workspace-december-vids-slides.jpg",
-    "w": 960,
-    "h": 473,
-    "v": "f36e9c97",
-    "page": "https://workspace.google.com/blog/product-announcements/december-workspace-drops-ai-inbox-in-gmail-longer-sharper-videos-in-vids-one-prompt-deck-editing-in-slides-and-more",
-    "wanted": "",
-    "image": "https://storage.googleapis.com/gweb-cloudblog-publish/images/GWS_Image_Repository_Workspace_Drops_Blog_.max-2600x2600.png"
-  },
-  "instagram-unlabelled-ai-recommendations": {
-    "src": "assets/img/news/instagram-unlabelled-ai-recommendations.jpg",
-    "w": 960,
-    "h": 540,
-    "v": "a4f258ec",
-    "page": "https://thenextweb.com/news/instagram-ai-label-realistic-images-recommendations",
-    "wanted": "",
-    "image": "https://media.thenextweb.com/2026/11/instagram-app-store-page-ipad.jpg"
-  },
-  "openai-raw-story-appeal-revived": {
-    "src": "assets/img/news/openai-raw-story-appeal-revived.jpg",
-    "w": 960,
-    "h": 640,
-    "v": "88e32532",
-    "page": "https://www.courthousenews.com/news-outlets-score-win-in-openai-copyright-fight/",
-    "wanted": "",
-    "image": "https://imagedelivery.net/wKQ19LTSBT0ARz08tkssqQ/www.courthousenews.com/2023/03/chatgpt-output.jpg/w=1097,h=731,fit=scale-down"
+    "image": "https://techcrunch.com/wp-content/uploads/2026/09/Max-Headshot.png?resize=1200,675"
   }
 };
