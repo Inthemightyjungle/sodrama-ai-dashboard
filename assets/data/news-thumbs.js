@@ -1,5 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "6b42359c2c8e7e77",
+  "_for": "7c0ebcbbde875ed5",
   "gods-dont-give-gifts-ai-feature-opens-cinemas": {
     "src": "assets/img/news/gods-dont-give-gifts-ai-feature-opens-cinemas.jpg",
     "w": 960,
