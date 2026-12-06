@@ -1,16 +1,6 @@
 window.SD_NEWS = {
-  "updated": "2026-12-07T06:43:37+08:00",
+  "updated": "2026-12-07T06:44:50+08:00",
   "stories": [
-    {
-      "id": "ai-video-new-camera-angles-after-filming",
-      "kind": "update",
-      "category": "Video",
-      "title": "AI video tools can now add camera angles that nobody filmed",
-      "summary": "Tools such as Higgsfield can turn one phone clip into shots from new positions, but they invent what the camera never saw. Keep the original footage, label generated shots and never offer one as proof of what happened.",
-      "source": "The Verge",
-      "url": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat",
-      "date": "2026-12-04"
-    },
     {
       "id": "gods-dont-give-gifts-ai-feature-opens-cinemas",
       "kind": "update",
@@ -20,6 +10,18 @@ window.SD_NEWS = {
       "source": "CBS News",
       "url": "https://www.cbsnews.com/news/gods-dont-give-gifts-first-fully-ai-movie-theaters",
       "date": "2026-12-04"
+    },
+    {
+      "id": "ai-video-new-camera-angles-after-filming",
+      "kind": "update",
+      "category": "Video",
+      "title": "AI video tools can now add camera angles that nobody filmed",
+      "summary": "Tools such as Higgsfield can turn one phone clip into shots from new positions, but they invent what the camera never saw. Keep the original footage, label generated shots and never offer one as proof of what happened.",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat",
+      "date": "2026-12-04",
+      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/image-28.png?quality=90&strip=all&crop=0,0,100,100",
+      "credit": "Image: World Labs, via The Verge"
     },
     {
       "id": "claude-design-moves-into-claude",
@@ -49,17 +51,9 @@ window.SD_NEWS = {
       "summary": "Pangram's chief executive said the tool is weakest on text that mixes human and AI writing: in its own test it got about a third of those wrong. Lesson: never treat a detector score as proof. Ask the writer for drafts and notes.",
       "source": "The Decoder",
       "url": "https://the-decoder.com/pangrams-own-ceo-says-people-trust-the-ai-detector-more-than-they-should/",
-      "date": "2026-12-06"
-    },
-    {
-      "id": "tmp-pipedream-alt",
-      "kind": "update",
-      "category": "Test",
-      "title": "Temporary picture test, removed before publishing",
-      "summary": "Temporary picture test, removed before publishing.",
-      "source": "Elith",
-      "url": "https://www.elith.ai/en/knowledge/ai-agent-security-integration-platform-pipedream-incident",
-      "date": "2026-12-05"
+      "date": "2026-12-06",
+      "image": "https://the-decoder.com/wp-content/uploads/2026/12/pangram_mixed_results.png",
+      "credit": "Chart: Pangram, via The Decoder"
     }
   ]
 };
