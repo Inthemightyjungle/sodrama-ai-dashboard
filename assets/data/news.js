@@ -1,5 +1,5 @@
 window.SD_NEWS = {
-  "updated": "2026-12-07T06:41:55+08:00",
+  "updated": "2026-12-07T06:43:37+08:00",
   "stories": [
     {
       "id": "ai-video-new-camera-angles-after-filming",
@@ -7,8 +7,8 @@ window.SD_NEWS = {
       "category": "Video",
       "title": "AI video tools can now add camera angles that nobody filmed",
       "summary": "Tools such as Higgsfield can turn one phone clip into shots from new positions, but they invent what the camera never saw. Keep the original footage, label generated shots and never offer one as proof of what happened.",
-      "source": "eWeek",
-      "url": "https://www.eweek.com/news/ai-video-new-camera-angles/",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat",
       "date": "2026-12-04"
     },
     {
@@ -37,19 +37,29 @@ window.SD_NEWS = {
       "category": "Data security",
       "title": "Break-in at connector service Pipedream exposes keys that AI agents use",
       "summary": "Attackers took access keys stored with Pipedream, which links AI agents to apps such as Slack. Perplexity turned off the affected connectors. Lesson: connect an assistant only to apps it needs, and replace any key you pasted in.",
-      "source": "MLQ.ai",
-      "url": "https://mlq.ai/news/pipedream-stays-offline-after-attackers-stole-api-keys-used-by-ai-agents/",
-      "date": "2026-12-06"
+      "source": "i10X News",
+      "url": "https://i10x.ai/news/pipedream-breach-api-keys-perplexity-computer-slack-what-to-rotate",
+      "date": "2026-12-05"
     },
     {
       "id": "pangram-ai-detector-not-infallible",
       "kind": "caution",
       "category": "Writing",
       "title": "Maker of a leading AI-writing detector says its scores can be wrong",
-      "summary": "Pangram's chief executive said the tool is least reliable on text that mixes human and AI writing, after an author disputed a result. Lesson: never treat a detector score as proof. Ask the writer for drafts and notes instead.",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/",
+      "summary": "Pangram's chief executive said the tool is weakest on text that mixes human and AI writing: in its own test it got about a third of those wrong. Lesson: never treat a detector score as proof. Ask the writer for drafts and notes.",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/pangrams-own-ceo-says-people-trust-the-ai-detector-more-than-they-should/",
       "date": "2026-12-06"
+    },
+    {
+      "id": "tmp-pipedream-alt",
+      "kind": "update",
+      "category": "Test",
+      "title": "Temporary picture test, removed before publishing",
+      "summary": "Temporary picture test, removed before publishing.",
+      "source": "Elith",
+      "url": "https://www.elith.ai/en/knowledge/ai-agent-security-integration-platform-pipedream-incident",
+      "date": "2026-12-05"
     }
   ]
 };
