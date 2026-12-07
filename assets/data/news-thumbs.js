@@ -1,5 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "d185ecce5cb241cd",
+  "_for": "1bcdad2d9403f240",
   "elevenlabs-flows-video-editor-voice-design": {
     "src": "assets/img/news/elevenlabs-flows-video-editor-voice-design.jpg",
     "w": 960,
@@ -10,10 +10,13 @@ window.SD_NEWS_THUMBS = {
     "image": "https://eleven-public-cdn.elevenlabs.io/payloadcms/7mycpvjmpej-what-s-new-in-flows_-landscape.webp"
   },
   "youtube-ai-tracks-subscription-payouts-voice-detection": {
-    "src": null,
-    "error": "the site answered 403 Forbidden",
-    "page": "https://www.axios.com/2026/12/04/youtube-ai-music-artist-protections",
-    "wanted": ""
+    "src": "assets/img/news/youtube-ai-tracks-subscription-payouts-voice-detection.jpg",
+    "w": 960,
+    "h": 640,
+    "v": "a32917b0",
+    "page": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+    "wanted": "",
+    "image": "https://techcrunch.com/wp-content/uploads/2024/07/youtube-music-icon.jpg?resize=1200,800"
   },
   "cohere-transcribe-2-open-transcription-nano": {
     "src": "assets/img/news/cohere-transcribe-2-open-transcription-nano.jpg",
