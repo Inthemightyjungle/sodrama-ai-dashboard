@@ -1,5 +1,5 @@
 window.SD_NEWS = {
-  "updated": "2026-12-08T06:47:28+08:00",
+  "updated": "2026-12-08T06:48:03+08:00",
   "stories": [
     {
       "id": "elevenlabs-flows-video-editor-voice-design",
@@ -17,9 +17,9 @@ window.SD_NEWS = {
       "category": "Music",
       "title": "YouTube stops subscription payouts for songs made entirely by AI",
       "summary": "Fully AI-generated tracks will no longer earn a share of subscription money. A new tool also finds AI copies of a singer's voice so artists who sign up can ask for removal. Know how any music you publish was made.",
-      "source": "Axios",
-      "url": "https://www.axios.com/2026/12/04/youtube-ai-music-artist-protections",
-      "date": "2026-12-04"
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+      "date": "2026-12-05"
     },
     {
       "id": "cohere-transcribe-2-open-transcription-nano",
