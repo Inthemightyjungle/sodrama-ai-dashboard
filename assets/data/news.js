@@ -1,5 +1,5 @@
 window.SD_NEWS = {
-  "updated": "2026-12-08T06:46:09+08:00",
+  "updated": "2026-12-08T06:47:28+08:00",
   "stories": [
     {
       "id": "elevenlabs-flows-video-editor-voice-design",
@@ -17,8 +17,8 @@ window.SD_NEWS = {
       "category": "Music",
       "title": "YouTube stops subscription payouts for songs made entirely by AI",
       "summary": "Fully AI-generated tracks will no longer earn a share of subscription money. A new tool also finds AI copies of a singer's voice so artists who sign up can ask for removal. Know how any music you publish was made.",
-      "source": "YouTube Blog",
-      "url": "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/",
+      "source": "Axios",
+      "url": "https://www.axios.com/2026/12/04/youtube-ai-music-artist-protections",
       "date": "2026-12-04"
     },
     {
@@ -42,14 +42,14 @@ window.SD_NEWS = {
       "date": "2026-12-07"
     },
     {
-      "id": "fake-chatgpt-pages-paste-command-malware-warning",
+      "id": "doordash-breach-ai-tools-contact-details",
       "kind": "caution",
-      "category": "Scams",
-      "title": "Warning over fake ChatGPT pages that ask you to paste a command",
-      "summary": "A US consumer body says search ads lead to look-alike ChatGPT helpers that send people to a fake security check, which installs malware. Lesson: type chatgpt.com yourself and never paste a command to pass a check.",
-      "source": "KNOE News",
-      "url": "https://www.knoe.com/2026/12/07/bbb-new-scam-using-malware-target-chatgpt-other-ai-websites/",
-      "date": "2026-12-07"
+      "category": "Data security",
+      "title": "DoorDash says attackers used AI tools to take customers' contact details",
+      "summary": "The delivery firm says intruders used automated AI tools to get in and take names, emails, phone numbers and delivery addresses. No passwords or card details were taken. Lesson: after any leak, expect convincing scam messages.",
+      "source": "CNN",
+      "url": "https://www.cnn.com/2026/12/04/business/doordash-customer-data-breach-ai-hnk",
+      "date": "2026-12-04"
     }
   ]
 };
