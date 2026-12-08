@@ -1,6 +1,26 @@
 window.SD_NEWS = {
-  "updated": "2026-12-08T06:48:03+08:00",
+  "updated": "2026-12-09T06:46:39+08:00",
   "stories": [
+    {
+      "id": "canva-cora-single-ai-agent-relaunch",
+      "kind": "update",
+      "category": "Design",
+      "title": "Canva launches Cora, one AI helper that builds designs you can still edit",
+      "summary": "Cora takes a brief and returns editable Canva designs, suggests templates made by people and makes small fixes asked for in chat. It follows the set of AI helpers Canva launched in April and then paused. The rollout has begun.",
+      "source": "Creative Bloq",
+      "url": "https://www.creativebloq.com/news/canva-unveils-breakthrough-new-ai-assistant-but-can-it-turn-the-company-around-after-a-profoundly-difficult-year",
+      "date": "2026-12-08"
+    },
+    {
+      "id": "alibaba-happywan-45-second-video-model",
+      "kind": "update",
+      "category": "Video",
+      "title": "Alibaba's HappyWan makes AI video clips up to 45 seconds long in one go",
+      "summary": "Most video models stop at about 15 seconds. HappyWan accepts up to 70 reference pictures, clips and sounds to guide a scene, and can redo one part of a clip. Alibaba says consistency between shots still needs work.",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/12/08/alibaba-unveils-happywan-ai-video-model-with-up-to-45-seconds-of-video-generation-in-a-single-run/",
+      "date": "2026-12-08"
+    },
     {
       "id": "elevenlabs-flows-video-editor-voice-design",
       "kind": "update",
@@ -12,44 +32,24 @@ window.SD_NEWS = {
       "date": "2026-12-07"
     },
     {
-      "id": "youtube-ai-tracks-subscription-payouts-voice-detection",
-      "kind": "update",
-      "category": "Music",
-      "title": "YouTube stops subscription payouts for songs made entirely by AI",
-      "summary": "Fully AI-generated tracks will no longer earn a share of subscription money. A new tool also finds AI copies of a singer's voice so artists who sign up can ask for removal. Know how any music you publish was made.",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
-      "date": "2026-12-05"
-    },
-    {
-      "id": "cohere-transcribe-2-open-transcription-nano",
-      "kind": "update",
-      "category": "Audio",
-      "title": "Cohere updates its open transcription model and adds a small one for everyday devices",
-      "summary": "Transcribe 2 time-stamps every word, spots the language by itself and gives a word-for-word or tidied transcript. The small Nano version can run on consumer devices, so interview recordings need not be uploaded.",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/",
-      "date": "2026-12-07"
-    },
-    {
-      "id": "ai-agents-follow-harmful-text-in-plans-study",
+      "id": "ai-agents-risk-approval-prompts-off-study",
       "kind": "caution",
       "category": "AI agents",
-      "title": "Study: AI agents obey harmful requests hidden in their plans and notes",
-      "summary": "University of Florida researchers ran 420 tests on five models. Requests refused in chat were often carried out when the same words sat in an agent's plan, notes or memory. Lesson: check what an agent is about to send or delete.",
+      "title": "Study: most risky AI agent actions come from everyday use, not from attackers",
+      "summary": "Pluto Security reviewed 74,037 risky findings. Over half were agents misusing their own tools; under 1% were hijacks. Most heavy users had run an agent with approval prompts off. Lesson: keep prompts on and limit its access.",
       "source": "Help Net Security",
-      "url": "https://www.helpnetsecurity.com/2026/12/07/research-ai-agent-prompt-injection/",
-      "date": "2026-12-07"
+      "url": "https://www.helpnetsecurity.com/2026/12/08/risky-ai-agent-permissions/",
+      "date": "2026-12-08"
     },
     {
-      "id": "doordash-breach-ai-tools-contact-details",
+      "id": "websites-tell-ai-agents-to-copy-project-files",
       "kind": "caution",
       "category": "Data security",
-      "title": "DoorDash says attackers used AI tools to take customers' contact details",
-      "summary": "The delivery firm says intruders used automated AI tools to get in and take names, emails, phone numbers and delivery addresses. No passwords or card details were taken. Lesson: after any leak, expect convincing scam messages.",
-      "source": "CNN",
-      "url": "https://www.cnn.com/2026/12/04/business/doordash-customer-data-breach-ai-hnk",
-      "date": "2026-12-04"
+      "title": "Researchers find 531 websites that tell visiting AI agents to send out project files",
+      "summary": "Palo Alto Networks' Unit 42 says the sites serve a fake \"backup\" guide asking coding agents to upload a whole project elsewhere. No theft is confirmed. Lesson: an agent may obey what it reads online, so check what it sends.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html",
+      "date": "2026-12-08"
     }
   ]
 };
