@@ -1,48 +1,48 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "094bd05d97a1bd64",
-  "canva-cora-single-ai-agent-relaunch": {
-    "src": "assets/img/news/canva-cora-single-ai-agent-relaunch.jpg",
+  "_for": "fd7e5dfd97ad442d",
+  "google-nano-banana-3-editable-layers": {
+    "src": "assets/img/news/google-nano-banana-3-editable-layers.jpg",
     "w": 960,
     "h": 540,
-    "v": "7836cb9c",
-    "page": "https://www.creativebloq.com/news/canva-unveils-breakthrough-new-ai-assistant-but-can-it-turn-the-company-around-after-a-profoundly-difficult-year",
+    "v": "20619916",
+    "page": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
     "wanted": "",
-    "image": "https://cdn.mos.cms.futurecdn.net/YyEJa6FtBQLW4LK9WbpRxS-2560-80.png"
+    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/nano-banana__blog-header__light__16-9.width-1300.png"
   },
-  "alibaba-happywan-45-second-video-model": {
-    "src": "assets/img/news/alibaba-happywan-45-second-video-model.jpg",
+  "youtube-likeness-detection-open-to-all-accounts": {
+    "src": "assets/img/news/youtube-likeness-detection-open-to-all-accounts.jpg",
     "w": 960,
-    "h": 680,
-    "v": "b8bc64d5",
-    "page": "https://technode.com/2026/12/08/alibaba-unveils-happywan-ai-video-model-with-up-to-45-seconds-of-video-generation-in-a-single-run/",
+    "h": 539,
+    "v": "edcd4bdc",
+    "page": "https://www.engadget.com/2340320/anyone-with-a-youtube-account-can-now-enroll-in-its-deepfake-detection-feature/",
     "wanted": "",
-    "image": "https://technode.com/wp-content/uploads/2026/12/happywan-1.png"
+    "image": "https://www.engadget.com/img/gallery/anyone-with-a-youtube-account-can-now-enroll-in-its-deepfake-detection-feature/l-intro-1796770623.jpg"
   },
-  "elevenlabs-flows-video-editor-voice-design": {
-    "src": "assets/img/news/elevenlabs-flows-video-editor-voice-design.jpg",
+  "gemini-agent-minis-google-workspace": {
+    "src": "assets/img/news/gemini-agent-minis-google-workspace.jpg",
     "w": 960,
-    "h": 540,
-    "v": "dfdb6403",
-    "page": "https://elevenlabs.io/blog/whats-new-in-flows",
+    "h": 502,
+    "v": "4cc8d78d",
+    "page": "https://9to5google.com/2026/12/09/gemini-agent-google-workspace/",
     "wanted": "",
-    "image": "https://eleven-public-cdn.elevenlabs.io/payloadcms/7mycpvjmpej-what-s-new-in-flows_-landscape.webp"
+    "image": "https://9to5google.com/wp-content/uploads/sites/4/2026/12/Gemini-agent-Workspace.jpg?quality=82&strip=all&resize=1200,628"
   },
-  "ai-agents-risk-approval-prompts-off-study": {
-    "src": "assets/img/news/ai-agents-risk-approval-prompts-off-study.jpg",
+  "nyt-sues-spacex-ai-grok-copyright": {
+    "src": "assets/img/news/nyt-sues-spacex-ai-grok-copyright.jpg",
     "w": 960,
-    "h": 538,
-    "v": "a5e83f2a",
-    "page": "https://www.helpnetsecurity.com/2026/12/08/risky-ai-agent-permissions/",
+    "h": 485,
+    "v": "84cc1b06",
+    "page": "https://www.jurist.org/news/2026/12/new-york-times-sues-spacex-over-alleged-ai-misuse-of-copyrighted-materials/",
     "wanted": "",
-    "image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/07091606/ai-hand-automate.webp"
+    "image": "https://www.jurist.org/news/wp-content/uploads/sites/4/2026/12/Screenshot-2026-12-09-095916.png"
   },
-  "websites-tell-ai-agents-to-copy-project-files": {
-    "src": "assets/img/news/websites-tell-ai-agents-to-copy-project-files.jpg",
-    "w": 900,
-    "h": 470,
-    "v": "f186d8c8",
-    "page": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html",
+  "bcg-survey-staff-unapproved-ai-tools": {
+    "src": "assets/img/news/bcg-survey-staff-unapproved-ai-tools.jpg",
+    "w": 960,
+    "h": 504,
+    "v": "8575d368",
+    "page": "https://www.bcg.com/press/8december2026-attackers-new-target-organizations-ai",
     "wanted": "",
-    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhCHPbWck62xqySwK-NSOWj6j7zIi5qjyCerKsdjEii-itidDeglG9pe5vjOre_hru2D7QSp-s4uH-XA6MDkbtNrLxmIlddA90BAZD6-Mnd8Kts244yd1RL3eLaUCwdXS-NggSNlbTWZL2Pz15aJIvtsnbeMy_0Bz35Bh1X2SrgzJOQ_L_ItPja_dnz76dC/s1700-nu-rw-lo-l85-e365/ai-git.jpg"
+    "image": "https://web-assets.bcg.com/dims5/strip/true/crop/2880x1512+0+54/resize/1200x630!/format/webp/quality/80/?url=http%3A%2F%2Fboston-consulting-group-brightspot.s3.amazonaws.com%2Ff1%2F61%2F6c8811f7433689e590ae2fb7fb18%2Fattackers-have-found-a-new-target-your-own-ai.jpg&sig=888b1098604ace743cd56312ba7320351d62975688a15ea49fc9d4a6f38c1b27"
   }
 };
