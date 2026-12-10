@@ -1,5 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "1a35fb6ca51b569d",
+  "_for": "d6a9c142f10e080d",
   "midjourney-v9-live-previews-4k-upscaling": {
     "src": "assets/img/news/midjourney-v9-live-previews-4k-upscaling.jpg",
     "w": 960,
@@ -44,14 +44,5 @@ window.SD_NEWS_THUMBS = {
     "page": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
     "wanted": "",
     "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhko0z3lSrYJ4YOdLxJpTCcgvHnXGUVshQnkJXRa9xKe9dRG3ZhmCMaoLCuYEL1Xz3iM3VI5uLR30GmgO8ZQ_GR173PdlV9aBlkHtWOZnkQurFAwMvyXbZp2sBEz-Ze_HHqHGvhwd-nWTunvMa-jHDdwt7mKLG2y1STGoYCdXTjtRe70d45FlYHZPd1gVEE/s1700-nu-rw-lo-l85-e365/opencode.png"
-  },
-  "tmp-midjourney-alt": {
-    "src": "assets/img/news/tmp-midjourney-alt.jpg",
-    "w": 960,
-    "h": 518,
-    "v": "7e00c7f2",
-    "page": "https://alphasignal.ai/news/midjourney-v9-ships-4k-upscaling-live-previews-and-thinking-mode",
-    "wanted": "",
-    "image": "https://alphasignal.ai/api/news/preview/midjourney-v9-ships-4k-upscaling-live-previews-and-thinking-mode/v2/card.jpg"
   }
 };
