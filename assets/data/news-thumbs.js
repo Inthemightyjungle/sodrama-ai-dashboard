@@ -1,48 +1,42 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "fd7e5dfd97ad442d",
-  "google-nano-banana-3-editable-layers": {
-    "src": "assets/img/news/google-nano-banana-3-editable-layers.jpg",
-    "w": 960,
-    "h": 540,
-    "v": "20619916",
-    "page": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
-    "wanted": "",
-    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/nano-banana__blog-header__light__16-9.width-1300.png"
+  "_for": "fa49898617d6df50",
+  "midjourney-v9-live-previews-4k-upscaling": {
+    "src": null,
+    "error": "the site answered 403 Forbidden",
+    "page": "https://thedefiant.io/frontier/ai/midjourney-v9-adds-live-image-previews-and-4k-upscaling",
+    "wanted": ""
   },
-  "youtube-likeness-detection-open-to-all-accounts": {
-    "src": "assets/img/news/youtube-likeness-detection-open-to-all-accounts.jpg",
+  "magnific-report-film-tv-ai-video-credits": {
+    "src": "assets/img/news/magnific-report-film-tv-ai-video-credits.jpg",
     "w": 960,
-    "h": 539,
-    "v": "edcd4bdc",
-    "page": "https://www.engadget.com/2340320/anyone-with-a-youtube-account-can-now-enroll-in-its-deepfake-detection-feature/",
+    "h": 640,
+    "v": "411c7413",
+    "page": "https://finance.yahoo.com/technology/ai/articles/hollywood-quietly-betting-big-chinese-191724458.html",
     "wanted": "",
-    "image": "https://www.engadget.com/img/gallery/anyone-with-a-youtube-account-can-now-enroll-in-its-deepfake-detection-feature/l-intro-1796770623.jpg"
+    "image": "https://s.yimg.com/lo/mysterio/api/1dcb1b4bd5823ece35eb60f043ef7caeeaa295e03ea516d8c340f03c36bab850/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthestreet_881%2F7e994df62a7acfeedf3a7b446048bf54.jpg"
   },
-  "gemini-agent-minis-google-workspace": {
-    "src": "assets/img/news/gemini-agent-minis-google-workspace.jpg",
-    "w": 960,
-    "h": 502,
-    "v": "4cc8d78d",
-    "page": "https://9to5google.com/2026/12/09/gemini-agent-google-workspace/",
-    "wanted": "",
-    "image": "https://9to5google.com/wp-content/uploads/sites/4/2026/12/Gemini-agent-Workspace.jpg?quality=82&strip=all&resize=1200,628"
+  "claude-explore-page-shared-artifacts": {
+    "src": null,
+    "error": "the site answered 403 Forbidden",
+    "page": "https://www.androidauthority.com/claude-explore-page-artifacts-3744948/",
+    "wanted": ""
   },
-  "nyt-sues-spacex-ai-grok-copyright": {
-    "src": "assets/img/news/nyt-sues-spacex-ai-grok-copyright.jpg",
-    "w": 960,
-    "h": 485,
-    "v": "84cc1b06",
-    "page": "https://www.jurist.org/news/2026/12/new-york-times-sues-spacex-over-alleged-ai-misuse-of-copyrighted-materials/",
-    "wanted": "",
-    "image": "https://www.jurist.org/news/wp-content/uploads/sites/4/2026/12/Screenshot-2026-12-09-095916.png"
-  },
-  "bcg-survey-staff-unapproved-ai-tools": {
-    "src": "assets/img/news/bcg-survey-staff-unapproved-ai-tools.jpg",
+  "synthesia-free-detector-own-ai-videos": {
+    "src": "assets/img/news/synthesia-free-detector-own-ai-videos.jpg",
     "w": 960,
     "h": 504,
-    "v": "8575d368",
-    "page": "https://www.bcg.com/press/8december2026-attackers-new-target-organizations-ai",
+    "v": "b1fa79ec",
+    "page": "https://ai.info/news/synthesia-free-ai-video-detector",
     "wanted": "",
-    "image": "https://web-assets.bcg.com/dims5/strip/true/crop/2880x1512+0+54/resize/1200x630!/format/webp/quality/80/?url=http%3A%2F%2Fboston-consulting-group-brightspot.s3.amazonaws.com%2Ff1%2F61%2F6c8811f7433689e590ae2fb7fb18%2Fattackers-have-found-a-new-target-your-own-ai.jpg&sig=888b1098604ace743cd56312ba7320351d62975688a15ea49fc9d4a6f38c1b27"
+    "image": "https://ai.info/.netlify/images?url=%2Fmedia%2Fai-generated-images%2Fauto%2F824fd29e-7dec-4190-a0f0-61fcc18d78c5.jpg&w=1200&h=630&fit=cover&fm=jpg&q=85"
+  },
+  "opencode-fake-captcha-paste-command-attack": {
+    "src": "assets/img/news/opencode-fake-captcha-paste-command-attack.jpg",
+    "w": 900,
+    "h": 470,
+    "v": "45b88a47",
+    "page": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
+    "wanted": "",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhko0z3lSrYJ4YOdLxJpTCcgvHnXGUVshQnkJXRa9xKe9dRG3ZhmCMaoLCuYEL1Xz3iM3VI5uLR30GmgO8ZQ_GR173PdlV9aBlkHtWOZnkQurFAwMvyXbZp2sBEz-Ze_HHqHGvhwd-nWTunvMa-jHDdwt7mKLG2y1STGoYCdXTjtRe70d45FlYHZPd1gVEE/s1700-nu-rw-lo-l85-e365/opencode.png"
   }
 };
