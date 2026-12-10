@@ -1,55 +1,55 @@
 window.SD_NEWS = {
-  "updated": "2026-12-10T06:46:26+08:00",
+  "updated": "2026-12-11T06:50:13+08:00",
   "stories": [
     {
-      "id": "google-nano-banana-3-editable-layers",
+      "id": "midjourney-v9-live-previews-4k-upscaling",
       "kind": "update",
       "category": "Images",
-      "title": "Google's Nano Banana 3 lets you change one part of a picture and keep the rest",
-      "summary": "The new image model picks out single objects, splits a flat picture into layers, sets exact colours and fonts, and makes see-through backgrounds. It is rolling out in Gemini, Flow, Adobe and Figma. Images carry a hidden AI mark.",
-      "source": "Google",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
-      "date": "2026-12-08"
-    },
-    {
-      "id": "youtube-likeness-detection-open-to-all-accounts",
-      "kind": "update",
-      "category": "Deepfakes",
-      "title": "YouTube lets anyone with an account ask it to find AI fakes of their face",
-      "summary": "The likeness check was only for channel owners, on a computer. Now any signed-in user can join in the phone app, get alerts and ask for a video's removal. It needs a photo ID and a short video, and covers faces, not voices yet.",
-      "source": "Engadget",
-      "url": "https://www.engadget.com/2340320/anyone-with-a-youtube-account-can-now-enroll-in-its-deepfake-detection-feature/",
-      "date": "2026-12-08"
-    },
-    {
-      "id": "gemini-agent-minis-google-workspace",
-      "kind": "update",
-      "category": "Assistants",
-      "title": "Google puts a Gemini agent and small 'minis' helpers into Workspace",
-      "summary": "Give the agent a goal and it works across Gmail, Chat, Docs, Sheets, Slides and Drive, and you approve anything sent outside. Minis are helpers set up for one repeat job. Some Business plans get it first; more follow in weeks.",
-      "source": "9to5Google",
-      "url": "https://9to5google.com/2026/12/09/gemini-agent-google-workspace/",
+      "title": "Midjourney V9 shows the picture forming as you type and upscales to 4K",
+      "summary": "V9 came out on 9 December. The new website previews an image while you write the prompt. It takes longer prompts, can draw paragraphs of text and has a thinking mode for hard requests. It needs a paid plan. V8.2 is still there.",
+      "source": "The Defiant",
+      "url": "https://thedefiant.io/frontier/ai/midjourney-v9-adds-live-image-previews-and-4k-upscaling",
       "date": "2026-12-09"
     },
     {
-      "id": "nyt-sues-spacex-ai-grok-copyright",
-      "kind": "caution",
-      "category": "Copyright",
-      "title": "New York Times sues the maker of Grok, saying it repeats paywalled articles",
-      "summary": "The suit says Grok was built on millions of Times articles and fetches paywalled ones to answer questions. Nothing is proven yet. Lesson: an AI answer may be someone else's writing, so check the source and rewrite before use.",
-      "source": "JURIST",
-      "url": "https://www.jurist.org/news/2026/12/new-york-times-sues-spacex-over-alleged-ai-misuse-of-copyrighted-materials/",
-      "date": "2026-12-08"
+      "id": "magnific-report-film-tv-ai-video-credits",
+      "kind": "update",
+      "category": "Industry",
+      "title": "Film and TV firms are 1 in 7 of Magnific's business clients but use 56% of its AI credits",
+      "summary": "Magnific's own figures, not checked by anyone else, say film professionals now spend 86% of their credits on video. Asian-built tools such as Kling and Seedance made 93% of its videos in October. It is opening a Singapore office.",
+      "source": "TheStreet via Yahoo Finance",
+      "url": "https://finance.yahoo.com/technology/ai/articles/hollywood-quietly-betting-big-chinese-191724458.html",
+      "date": "2026-12-10"
     },
     {
-      "id": "bcg-survey-staff-unapproved-ai-tools",
+      "id": "claude-explore-page-shared-artifacts",
+      "kind": "update",
+      "category": "Assistants",
+      "title": "Claude gets an Explore page for finding and copying what other people have built",
+      "summary": "Explore lists artifacts their makers chose to share. \"Make your own\" gives you a private copy and leaves the original alone. Team and Enterprise plans also get a company page. It is a beta on web and desktop, not on phones.",
+      "source": "Android Authority",
+      "url": "https://www.androidauthority.com/claude-explore-page-artifacts-3744948/",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "synthesia-free-detector-own-ai-videos",
+      "kind": "update",
+      "category": "Video",
+      "title": "Synthesia's free checker tells you whether a video was made with its AI tool",
+      "summary": "Upload an MP4, MOV or WebM file, no account needed. It looks for Synthesia's content credentials and hidden watermark. It cannot spot videos from other AI tools, so \"no mark found\" does not mean a clip is real.",
+      "source": "ai.info",
+      "url": "https://ai.info/news/synthesia-free-ai-video-detector",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "opencode-fake-captcha-paste-command-attack",
       "kind": "caution",
-      "category": "Data security",
-      "title": "Survey: 88% of organisations have found staff using AI tools nobody approved",
-      "summary": "BCG asked 1,000 senior leaders worldwide. About a third said sensitive data had been exposed through their AI tools or data pipelines. Lesson: use the tools on our Approved list and keep client and private work out of the rest.",
-      "source": "BCG",
-      "url": "https://www.bcg.com/press/8december2026-attackers-new-target-organizations-ai",
-      "date": "2026-12-08"
+      "category": "Scams",
+      "title": "Microsoft warns of fake CAPTCHA pages that turn an AI coding agent into a spy",
+      "summary": "The page asks you to paste a command into Windows to prove you are human. It adds an extension that takes cookies and screenshots, and lets the attacker steer the OpenCode AI agent. Lesson: never paste a command from a web page.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
+      "date": "2026-12-10"
     }
   ]
 };
