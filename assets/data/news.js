@@ -7,9 +7,9 @@ window.SD_NEWS = {
       "category": "Images",
       "title": "Midjourney V9 shows the picture forming as you type and upscales to 4K",
       "summary": "V9 came out on 9 December. The new website previews an image while you write the prompt. It takes longer prompts, can draw paragraphs of text and has a thinking mode for hard requests. It needs a paid plan. V8.2 is still there.",
-      "source": "The Defiant",
-      "url": "https://thedefiant.io/frontier/ai/midjourney-v9-adds-live-image-previews-and-4k-upscaling",
-      "date": "2026-12-09"
+      "source": "TokenPost",
+      "url": "https://www.tokenpost.com/news/technology/72014",
+      "date": "2026-12-10"
     },
     {
       "id": "magnific-report-film-tv-ai-video-credits",
@@ -27,8 +27,8 @@ window.SD_NEWS = {
       "category": "Assistants",
       "title": "Claude gets an Explore page for finding and copying what other people have built",
       "summary": "Explore lists artifacts their makers chose to share. \"Make your own\" gives you a private copy and leaves the original alone. Team and Enterprise plans also get a company page. It is a beta on web and desktop, not on phones.",
-      "source": "Android Authority",
-      "url": "https://www.androidauthority.com/claude-explore-page-artifacts-3744948/",
+      "source": "Anthropic",
+      "url": "https://claude.com/resources/articles/explore-artifacts",
       "date": "2026-12-10"
     },
     {
@@ -49,6 +49,16 @@ window.SD_NEWS = {
       "summary": "The page asks you to paste a command into Windows to prove you are human. It adds an extension that takes cookies and screenshots, and lets the attacker steer the OpenCode AI agent. Lesson: never paste a command from a web page.",
       "source": "The Hacker News",
       "url": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "tmp-midjourney-alt",
+      "kind": "update",
+      "category": "Images",
+      "title": "Midjourney V9 shows the picture forming as you type and upscales to 4K",
+      "summary": "V9 came out on 9 December. The new website previews an image while you write the prompt. It takes longer prompts, can draw paragraphs of text and has a thinking mode for hard requests. It needs a paid plan. V8.2 is still there.",
+      "source": "AlphaSignal",
+      "url": "https://alphasignal.ai/news/midjourney-v9-ships-4k-upscaling-live-previews-and-thinking-mode",
       "date": "2026-12-10"
     }
   ]
