@@ -1,48 +1,45 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "d6a9c142f10e080d",
-  "midjourney-v9-live-previews-4k-upscaling": {
-    "src": "assets/img/news/midjourney-v9-live-previews-4k-upscaling.jpg",
+  "_for": "b81be35555430071",
+  "kunlun-skyproduction-dubbing-desk-38-languages": {
+    "src": "assets/img/news/kunlun-skyproduction-dubbing-desk-38-languages.jpg",
     "w": 960,
     "h": 540,
-    "v": "14cfbf47",
-    "page": "https://www.tokenpost.com/news/technology/72014",
+    "v": "6c02b579",
+    "page": "https://www.tech360.tv/kunlun-tech-adds-a-dubbing-desk-for-38-language-short-dramas",
     "wanted": "",
-    "image": "https://mzwrodgsdjfdyvnraeya.supabase.co/storage/v1/object/public/article-media/articles/339e223d9e65edbe503ec01d656f0c09606948e8733ca2de621b5d337a17a750.webp"
+    "image": "https://static.wixstatic.com/media/7cf795_4eac46a533fb45e1a82ace9c6ce5f679~mv2.jpg/v1/fill/w_1280,h_720,al_c,q_85/7cf795_4eac46a533fb45e1a82ace9c6ce5f679~mv2.jpg"
   },
-  "magnific-report-film-tv-ai-video-credits": {
-    "src": "assets/img/news/magnific-report-film-tv-ai-video-credits.jpg",
+  "flux-3-1-video-reference-clips-20-seconds": {
+    "src": "assets/img/news/flux-3-1-video-reference-clips-20-seconds.jpg",
+    "w": 772,
+    "h": 434,
+    "v": "3f1d8ccd",
+    "page": "https://gigazine.net/gsc_news/en/20261210-flux-3-1-video",
+    "wanted": "",
+    "image": "https://i.gzn.jp/img/2026/12/10/flux-3-1-video/00.png"
+  },
+  "adobe-tools-copilot-cowork-claude-image-editor": {
+    "src": null,
+    "error": "the site answered 403 Forbidden",
+    "page": "https://www.theneuron.ai/news/adobe-brings-photoshop-tools-to-copilot-cowork-and-expands-photo-editing-in-claude/",
+    "wanted": ""
+  },
+  "gemini-transcribe-1-eight-hour-recordings": {
+    "src": "assets/img/news/gemini-transcribe-1-eight-hour-recordings.jpg",
     "w": 960,
-    "h": 640,
-    "v": "411c7413",
-    "page": "https://finance.yahoo.com/technology/ai/articles/hollywood-quietly-betting-big-chinese-191724458.html",
+    "h": 540,
+    "v": "3f14a979",
+    "page": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
     "wanted": "",
-    "image": "https://s.yimg.com/lo/mysterio/api/1dcb1b4bd5823ece35eb60f043ef7caeeaa295e03ea516d8c340f03c36bab850/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthestreet_881%2F7e994df62a7acfeedf3a7b446048bf54.jpg"
+    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini_transcribe_bundle__blog-header.width-1300.jpg"
   },
-  "claude-explore-page-shared-artifacts": {
-    "src": "assets/img/news/claude-explore-page-shared-artifacts.jpg",
+  "getty-stability-ai-uk-appeal-dismissed": {
+    "src": "assets/img/news/getty-stability-ai-uk-appeal-dismissed.jpg",
     "w": 960,
-    "h": 504,
-    "v": "4d7bc134",
-    "page": "https://claude.com/resources/articles/explore-artifacts",
+    "h": 540,
+    "v": "77086602",
+    "page": "https://thenextweb.com/news/getty-images-stability-ai-uk-appeal-stable-diffusion",
     "wanted": "",
-    "image": "https://claude.com/resources/articles/explore-artifacts/opengraph-image/og"
-  },
-  "synthesia-free-detector-own-ai-videos": {
-    "src": "assets/img/news/synthesia-free-detector-own-ai-videos.jpg",
-    "w": 960,
-    "h": 504,
-    "v": "b1fa79ec",
-    "page": "https://ai.info/news/synthesia-free-ai-video-detector",
-    "wanted": "",
-    "image": "https://ai.info/.netlify/images?url=%2Fmedia%2Fai-generated-images%2Fauto%2F824fd29e-7dec-4190-a0f0-61fcc18d78c5.jpg&w=1200&h=630&fit=cover&fm=jpg&q=85"
-  },
-  "opencode-fake-captcha-paste-command-attack": {
-    "src": "assets/img/news/opencode-fake-captcha-paste-command-attack.jpg",
-    "w": 900,
-    "h": 470,
-    "v": "45b88a47",
-    "page": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
-    "wanted": "",
-    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhko0z3lSrYJ4YOdLxJpTCcgvHnXGUVshQnkJXRa9xKe9dRG3ZhmCMaoLCuYEL1Xz3iM3VI5uLR30GmgO8ZQ_GR173PdlV9aBlkHtWOZnkQurFAwMvyXbZp2sBEz-Ze_HHqHGvhwd-nWTunvMa-jHDdwt7mKLG2y1STGoYCdXTjtRe70d45FlYHZPd1gVEE/s1700-nu-rw-lo-l85-e365/opencode.png"
+    "image": "https://media.thenextweb.com/2026/10/getty-images-logo-smartphone-website-screen.jpg"
   }
 };
