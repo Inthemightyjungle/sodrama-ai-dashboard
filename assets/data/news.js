@@ -1,54 +1,54 @@
 window.SD_NEWS = {
-  "updated": "2026-12-11T06:52:50+08:00",
+  "updated": "2026-12-12T06:48:17+08:00",
   "stories": [
     {
-      "id": "midjourney-v9-live-previews-4k-upscaling",
+      "id": "kunlun-skyproduction-dubbing-desk-38-languages",
       "kind": "update",
-      "category": "Images",
-      "title": "Midjourney V9 shows the picture forming as you type and upscales to 4K",
-      "summary": "V9 came out on 9 December. The new website previews an image while you write the prompt. It takes longer prompts, can draw paragraphs of text and has a thinking mode for hard requests. It needs a paid plan. V8.2 is still there.",
-      "source": "TokenPost",
-      "url": "https://www.tokenpost.com/news/technology/72014",
+      "category": "Dubbing",
+      "title": "Kunlun Tech's new dubbing desk puts a short drama into 38 languages in one run",
+      "summary": "SkyProduction now translates a finished episode and dubs it with AI, keeping the cast's voices, music and background sound. You check each language beside the original. It is aimed at Chinese short dramas. From 2 yuan a minute.",
+      "source": "tech360.tv",
+      "url": "https://www.tech360.tv/kunlun-tech-adds-a-dubbing-desk-for-38-language-short-dramas",
       "date": "2026-12-10"
     },
     {
-      "id": "magnific-report-film-tv-ai-video-credits",
-      "kind": "update",
-      "category": "Industry",
-      "title": "Film and TV firms are 1 in 7 of Magnific's business clients but use 56% of its AI credits",
-      "summary": "Magnific's own figures, not checked by anyone else, say film professionals now spend 86% of their credits on video. Asian-built tools such as Kling and Seedance made 93% of its videos in October. It is opening a Singapore office.",
-      "source": "TheStreet via Yahoo Finance",
-      "url": "https://finance.yahoo.com/technology/ai/articles/hollywood-quietly-betting-big-chinese-191724458.html",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "claude-explore-page-shared-artifacts",
-      "kind": "update",
-      "category": "Assistants",
-      "title": "Claude gets an Explore page for finding and copying what other people have built",
-      "summary": "Explore lists artifacts their makers chose to share. \"Make your own\" gives you a private copy and leaves the original alone. Team and Enterprise plans also get a company page. It is a beta on web and desktop, not on phones.",
-      "source": "Anthropic",
-      "url": "https://claude.com/resources/articles/explore-artifacts",
-      "date": "2026-12-09"
-    },
-    {
-      "id": "synthesia-free-detector-own-ai-videos",
+      "id": "flux-3-1-video-reference-clips-20-seconds",
       "kind": "update",
       "category": "Video",
-      "title": "Synthesia's free checker tells you whether a video was made with its AI tool",
-      "summary": "Upload an MP4, MOV or WebM file, no account needed. It looks for Synthesia's content credentials and hidden watermark. It cannot spot videos from other AI tools, so \"no mark found\" does not mean a clip is real.",
-      "source": "ai.info",
-      "url": "https://ai.info/news/synthesia-free-ai-video-detector",
-      "date": "2026-12-09"
+      "title": "FLUX 3.1 Video builds clips of up to 20 seconds from your own pictures, video and sound",
+      "summary": "Black Forest Labs' new model keeps a character, product or place looking the way it does in the references you give it. The maker says it works best with one to three references and short clips. It is sold per second of video.",
+      "source": "GIGAZINE",
+      "url": "https://gigazine.net/gsc_news/en/20261210-flux-3-1-video",
+      "date": "2026-12-10"
     },
     {
-      "id": "opencode-fake-captcha-paste-command-attack",
+      "id": "adobe-tools-copilot-cowork-claude-image-editor",
+      "kind": "update",
+      "category": "Creative tools",
+      "title": "Adobe puts Photoshop and Premiere tools in Microsoft Copilot and widens its Claude editor",
+      "summary": "Copilot Cowork can adjust a batch of photos, resize them for each channel and cut footage into short clips, once an admin turns it on. In Claude, Adobe's image editor gains colour, light and tone controls and new effects.",
+      "source": "The Neuron",
+      "url": "https://www.theneuron.ai/news/adobe-brings-photoshop-tools-to-copilot-cowork-and-expands-photo-editing-in-claude/",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "gemini-transcribe-1-eight-hour-recordings",
+      "kind": "update",
+      "category": "Audio",
+      "title": "Google's Gemini Transcribe 1 turns recordings of up to eight hours into timed text",
+      "summary": "It marks the time of every word, which helps with subtitles, and tells up to eight speakers apart in clips under 15 minutes. You can give it 1,000 names or terms to spell right. It is in the Gemini app and YouTube captions.",
+      "source": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "getty-stability-ai-uk-appeal-dismissed",
       "kind": "caution",
-      "category": "Scams",
-      "title": "Microsoft warns of fake CAPTCHA pages that turn an AI coding agent into a spy",
-      "summary": "The page asks you to paste a command into Windows to prove you are human. It adds an extension that takes cookies and screenshots, and lets the attacker steer the OpenCode AI agent. Lesson: never paste a command from a web page.",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
+      "category": "Copyright",
+      "title": "Getty Images loses its UK appeal against the maker of Stable Diffusion",
+      "summary": "The Court of Appeal said the AI model is not a copy of Getty's photos because it stores none of them. It did not rule on training, or on the pictures the tool makes. Lesson: an AI image can still copy someone's work. Check first.",
+      "source": "The Next Web",
+      "url": "https://thenextweb.com/news/getty-images-stability-ai-uk-appeal-stable-diffusion",
       "date": "2026-12-10"
     }
   ]
