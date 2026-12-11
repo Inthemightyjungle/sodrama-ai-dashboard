@@ -1,5 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "b81be35555430071",
+  "_for": "e6f88393818df2fb",
   "kunlun-skyproduction-dubbing-desk-38-languages": {
     "src": "assets/img/news/kunlun-skyproduction-dubbing-desk-38-languages.jpg",
     "w": 960,
@@ -19,10 +19,13 @@ window.SD_NEWS_THUMBS = {
     "image": "https://i.gzn.jp/img/2026/12/10/flux-3-1-video/00.png"
   },
   "adobe-tools-copilot-cowork-claude-image-editor": {
-    "src": null,
-    "error": "the site answered 403 Forbidden",
+    "src": "assets/img/news/adobe-tools-copilot-cowork-claude-image-editor.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "bbd9b541",
     "page": "https://www.theneuron.ai/news/adobe-brings-photoshop-tools-to-copilot-cowork-and-expands-photo-editing-in-claude/",
-    "wanted": ""
+    "wanted": "https://cdn.theneuron.ai/adobe-copilot-cowork-claude-featured.png",
+    "image": "https://cdn.theneuron.ai/adobe-copilot-cowork-claude-featured.png"
   },
   "gemini-transcribe-1-eight-hour-recordings": {
     "src": "assets/img/news/gemini-transcribe-1-eight-hour-recordings.jpg",
