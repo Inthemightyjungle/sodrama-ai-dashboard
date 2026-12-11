@@ -29,7 +29,8 @@ window.SD_NEWS = {
       "summary": "Copilot Cowork can adjust a batch of photos, resize them for each channel and cut footage into short clips, once an admin turns it on. In Claude, Adobe's image editor gains colour, light and tone controls and new effects.",
       "source": "The Neuron",
       "url": "https://www.theneuron.ai/news/adobe-brings-photoshop-tools-to-copilot-cowork-and-expands-photo-editing-in-claude/",
-      "date": "2026-12-10"
+      "date": "2026-12-10",
+      "image": "https://cdn.theneuron.ai/adobe-copilot-cowork-claude-featured.png"
     },
     {
       "id": "gemini-transcribe-1-eight-hour-recordings",
