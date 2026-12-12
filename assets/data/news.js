@@ -1,5 +1,5 @@
 window.SD_NEWS = {
-  "updated": "2026-12-13T06:52:30+08:00",
+  "updated": "2026-12-13T06:53:41+08:00",
   "stories": [
     {
       "id": "midjourney-v9-live-previews-4k-upscaler",
@@ -27,9 +27,9 @@ window.SD_NEWS = {
       "kind": "update",
       "category": "Video",
       "title": "Meta's Edits video app adds cloud storage and a US$4.99 Plus plan with higher AI limits",
-      "summary": "Everyone gets 10GB free to back up the projects they choose and carry on from another phone of the same kind. Plus gives 200GB and higher limits on some AI tools. It is rolling out, and Meta says benefits may vary by country.",
-      "source": "Business Standard",
-      "url": "https://www.business-standard.com/technology/tech-news/meta-brings-cloud-storage-paid-ai-features-to-edits-video-editing-app-126121100365_1.html",
+      "summary": "Everyone gets 10GB free to back up the projects they choose and carry on from another phone of the same kind. Plus gives 200GB and more use of AI transitions and restyling, in the US only for now. It is rolling out gradually.",
+      "source": "Tech Times",
+      "url": "https://techtimes.com/articles/332476/20261211/instagram-edits-adds-free-cloud-storage-paid-plus-plan-more-ai-features.htm",
       "date": "2026-12-11"
     },
     {
