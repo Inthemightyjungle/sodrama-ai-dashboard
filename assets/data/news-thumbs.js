@@ -1,10 +1,13 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "922d6fa51a810c66",
+  "_for": "41316e15dceb0e22",
   "midjourney-v9-live-previews-4k-upscaler": {
-    "src": null,
-    "error": "the site answered 403 Forbidden",
+    "src": "assets/img/news/midjourney-v9-live-previews-4k-upscaler.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "ed43adc1",
     "page": "https://www.theneuron.ai/news/midjourney-v9-live-image-previews/",
-    "wanted": ""
+    "wanted": "https://cdn.theneuron.ai/midjourney-v9-live-image-preview.png",
+    "image": "https://cdn.theneuron.ai/midjourney-v9-live-image-preview.png"
   },
   "gpt-6-3-astra-audio-video-chatgpt": {
     "src": "assets/img/news/gpt-6-3-astra-audio-video-chatgpt.jpg",
@@ -16,27 +19,27 @@ window.SD_NEWS_THUMBS = {
     "image": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/d04bac52-f7d9-4cdb-8046-d4de651ee1ea.318c52cd.jpg"
   },
   "meta-edits-plus-cloud-storage-ai-limits": {
-    "src": "assets/img/news/meta-edits-plus-cloud-storage-ai-limits.jpg",
-    "w": 960,
-    "h": 540,
-    "v": "b01c749c",
-    "page": "https://www.androidheadlines.com/2026/12/meta-edits-plus-subscription-200gb-cloud-storage.html",
-    "wanted": "",
-    "image": "https://www.androidheadlines.com/wp-content/uploads/2026/12/Meta-Edits-Plus-subscription-logo-featured-scaled.jpeg"
+    "src": null,
+    "error": "the site answered 403 Forbidden",
+    "page": "https://www.business-standard.com/technology/tech-news/meta-brings-cloud-storage-paid-ai-features-to-edits-video-editing-app-126121100365_1.html",
+    "wanted": ""
   },
   "synthid-detector-content-credentials-check": {
     "src": "assets/img/news/synthid-detector-content-credentials-check.jpg",
     "w": 960,
     "h": 540,
-    "v": "a82f81cf",
-    "page": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+    "v": "7967582f",
+    "page": "https://www.androidauthority.com/google-synthid-detector-c2pa-update-3745435/",
     "wanted": "",
-    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/SynthID_Detector_-_Content_Credentials.max-1440x810.png"
+    "image": "https://www.androidauthority.com/wp-content/uploads/2026/12/SynthID-Detector-C2PA-Content-Credentials.jpg"
   },
-  "stony-brook-ai-chat-sites-leak-titles-trackers": {
-    "src": null,
-    "error": "RemoteDisconnected: Remote end closed connection without response",
-    "page": "https://news.stonybrook.edu/computer-science/study-finds-half-of-42-ai-chat-platforms-leak-conversation-titles-to-third-party-trackers",
-    "wanted": ""
+  "google-scam-advisory-live-video-deepfakes": {
+    "src": "assets/img/news/google-scam-advisory-live-video-deepfakes.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "e1bdda86",
+    "page": "https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/",
+    "wanted": "",
+    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/OnlineScamsAdvisory.width-1300.png"
   }
 };
