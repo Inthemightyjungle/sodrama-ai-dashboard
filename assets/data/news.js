@@ -1,55 +1,54 @@
 window.SD_NEWS = {
-  "updated": "2026-12-12T06:48:17+08:00",
+  "updated": "2026-12-13T06:52:00+08:00",
   "stories": [
     {
-      "id": "kunlun-skyproduction-dubbing-desk-38-languages",
+      "id": "midjourney-v9-live-previews-4k-upscaler",
       "kind": "update",
-      "category": "Dubbing",
-      "title": "Kunlun Tech's new dubbing desk puts a short drama into 38 languages in one run",
-      "summary": "SkyProduction now translates a finished episode and dubs it with AI, keeping the cast's voices, music and background sound. You check each language beside the original. It is aimed at Chinese short dramas. From 2 yuan a minute.",
-      "source": "tech360.tv",
-      "url": "https://www.tech360.tv/kunlun-tech-adds-a-dubbing-desk-for-38-language-short-dramas",
-      "date": "2026-12-10"
+      "category": "Image tools",
+      "title": "Midjourney V9 shows a preview of your picture while you are still typing the prompt",
+      "summary": "V9 is now the default. It takes prompts four times as long, is said to get longer text in a picture right more often, and enlarges images to 4,096 pixels. The preview is a sketch, not the final picture. Edits still use V8.2.",
+      "source": "The Neuron",
+      "url": "https://www.theneuron.ai/news/midjourney-v9-live-image-previews/",
+      "date": "2026-12-11"
     },
     {
-      "id": "flux-3-1-video-reference-clips-20-seconds",
+      "id": "gpt-6-3-astra-audio-video-chatgpt",
+      "kind": "update",
+      "category": "Assistants",
+      "title": "ChatGPT's new model, GPT-6.3 Astra, can watch a video or listen to a recording you give it",
+      "summary": "Drop in a clip or an audio file and ask questions about it. It is rolling out to Plus, Pro, Business, Edu and Enterprise accounts. Plus, Pro and Business get three times the usage. Check what it tells you against the footage.",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "meta-edits-plus-cloud-storage-ai-limits",
       "kind": "update",
       "category": "Video",
-      "title": "FLUX 3.1 Video builds clips of up to 20 seconds from your own pictures, video and sound",
-      "summary": "Black Forest Labs' new model keeps a character, product or place looking the way it does in the references you give it. The maker says it works best with one to three references and short clips. It is sold per second of video.",
-      "source": "GIGAZINE",
-      "url": "https://gigazine.net/gsc_news/en/20261210-flux-3-1-video",
-      "date": "2026-12-10"
+      "title": "Meta's Edits video app adds cloud storage and a US$4.99 Plus plan with higher AI limits",
+      "summary": "Everyone gets 10GB free to back up the projects they choose and carry on from another phone of the same kind. Plus gives 200GB and more use of AI transitions and restyling. The extra AI use is reported to be US-only for now.",
+      "source": "Android Headlines",
+      "url": "https://www.androidheadlines.com/2026/12/meta-edits-plus-subscription-200gb-cloud-storage.html",
+      "date": "2026-12-11"
     },
     {
-      "id": "adobe-tools-copilot-cowork-claude-image-editor",
+      "id": "synthid-detector-content-credentials-check",
       "kind": "update",
-      "category": "Creative tools",
-      "title": "Adobe puts Photoshop and Premiere tools in Microsoft Copilot and widens its Claude editor",
-      "summary": "Copilot Cowork can adjust a batch of photos, resize them for each channel and cut footage into short clips, once an admin turns it on. In Claude, Adobe's image editor gains colour, light and tone controls and new effects.",
-      "source": "The Neuron",
-      "url": "https://www.theneuron.ai/news/adobe-brings-photoshop-tools-to-copilot-cowork-and-expands-photo-editing-in-claude/",
-      "date": "2026-12-10",
-      "image": "https://cdn.theneuron.ai/adobe-copilot-cowork-claude-featured.png"
-    },
-    {
-      "id": "gemini-transcribe-1-eight-hour-recordings",
-      "kind": "update",
-      "category": "Audio",
-      "title": "Google's Gemini Transcribe 1 turns recordings of up to eight hours into timed text",
-      "summary": "It marks the time of every word, which helps with subtitles, and tells up to eight speakers apart in clips under 15 minutes. You can give it 1,000 names or terms to spell right. It is in the Gemini app and YouTube captions.",
+      "category": "Verification",
+      "title": "Google's SynthID Detector now reads Content Credentials on pictures, video and audio",
+      "summary": "Upload a file and it looks for the hidden SynthID watermark and for Content Credentials, the label that records how a file was made. Useful for checking material people send you. A file with no mark can still be AI-made.",
       "source": "Google",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
       "date": "2026-12-10"
     },
     {
-      "id": "getty-stability-ai-uk-appeal-dismissed",
+      "id": "stony-brook-ai-chat-sites-leak-titles-trackers",
       "kind": "caution",
-      "category": "Copyright",
-      "title": "Getty Images loses its UK appeal against the maker of Stable Diffusion",
-      "summary": "The Court of Appeal said the AI model is not a copy of Getty's photos because it stores none of them. It did not rule on training, or on the pictures the tool makes. Lesson: an AI image can still copy someone's work. Check first.",
-      "source": "The Next Web",
-      "url": "https://thenextweb.com/news/getty-images-stability-ai-uk-appeal-stable-diffusion",
+      "category": "Privacy",
+      "title": "Half of 42 free AI chat sites sent chat titles to ad trackers, Stony Brook study finds",
+      "summary": "Nine also sent the words people typed, and 14 sent the user's email address. ChatGPT and Grok removed their trackers before the study ended. Lesson: keep names, client details and health or legal matters out of free chatbots.",
+      "source": "Stony Brook University",
+      "url": "https://news.stonybrook.edu/computer-science/study-finds-half-of-42-ai-chat-platforms-leak-conversation-titles-to-third-party-trackers",
       "date": "2026-12-10"
     }
   ]
