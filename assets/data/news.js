@@ -1,5 +1,5 @@
 window.SD_NEWS = {
-  "updated": "2026-12-13T06:52:00+08:00",
+  "updated": "2026-12-13T06:52:30+08:00",
   "stories": [
     {
       "id": "midjourney-v9-live-previews-4k-upscaler",
@@ -9,7 +9,8 @@ window.SD_NEWS = {
       "summary": "V9 is now the default. It takes prompts four times as long, is said to get longer text in a picture right more often, and enlarges images to 4,096 pixels. The preview is a sketch, not the final picture. Edits still use V8.2.",
       "source": "The Neuron",
       "url": "https://www.theneuron.ai/news/midjourney-v9-live-image-previews/",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "image": "https://cdn.theneuron.ai/midjourney-v9-live-image-preview.png"
     },
     {
       "id": "gpt-6-3-astra-audio-video-chatgpt",
@@ -26,9 +27,9 @@ window.SD_NEWS = {
       "kind": "update",
       "category": "Video",
       "title": "Meta's Edits video app adds cloud storage and a US$4.99 Plus plan with higher AI limits",
-      "summary": "Everyone gets 10GB free to back up the projects they choose and carry on from another phone of the same kind. Plus gives 200GB and more use of AI transitions and restyling. The extra AI use is reported to be US-only for now.",
-      "source": "Android Headlines",
-      "url": "https://www.androidheadlines.com/2026/12/meta-edits-plus-subscription-200gb-cloud-storage.html",
+      "summary": "Everyone gets 10GB free to back up the projects they choose and carry on from another phone of the same kind. Plus gives 200GB and higher limits on some AI tools. It is rolling out, and Meta says benefits may vary by country.",
+      "source": "Business Standard",
+      "url": "https://www.business-standard.com/technology/tech-news/meta-brings-cloud-storage-paid-ai-features-to-edits-video-editing-app-126121100365_1.html",
       "date": "2026-12-11"
     },
     {
@@ -37,18 +38,18 @@ window.SD_NEWS = {
       "category": "Verification",
       "title": "Google's SynthID Detector now reads Content Credentials on pictures, video and audio",
       "summary": "Upload a file and it looks for the hidden SynthID watermark and for Content Credentials, the label that records how a file was made. Useful for checking material people send you. A file with no mark can still be AI-made.",
-      "source": "Google",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+      "source": "Android Authority",
+      "url": "https://www.androidauthority.com/google-synthid-detector-c2pa-update-3745435/",
       "date": "2026-12-10"
     },
     {
-      "id": "stony-brook-ai-chat-sites-leak-titles-trackers",
+      "id": "google-scam-advisory-live-video-deepfakes",
       "kind": "caution",
-      "category": "Privacy",
-      "title": "Half of 42 free AI chat sites sent chat titles to ad trackers, Stony Brook study finds",
-      "summary": "Nine also sent the words people typed, and 14 sent the user's email address. ChatGPT and Grok removed their trackers before the study ended. Lesson: keep names, client details and health or legal matters out of free chatbots.",
-      "source": "Stony Brook University",
-      "url": "https://news.stonybrook.edu/computer-science/study-finds-half-of-42-ai-chat-platforms-leak-conversation-titles-to-third-party-trackers",
+      "category": "Scams",
+      "title": "Google warns of scammers using live face-swaps and cloned voices on video calls",
+      "summary": "Its holiday advisory also covers AI-made copycat shops and fake helpline numbers planted on real websites. Lesson: a short video call does not prove who someone is. Get phone numbers from the official site or app, not a forum.",
+      "source": "Google",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/",
       "date": "2026-12-10"
     }
   ]
