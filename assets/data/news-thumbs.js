@@ -1,5 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "41316e15dceb0e22",
+  "_for": "ffc8bb29bf38cb7b",
   "midjourney-v9-live-previews-4k-upscaler": {
     "src": "assets/img/news/midjourney-v9-live-previews-4k-upscaler.jpg",
     "w": 960,
@@ -19,10 +19,13 @@ window.SD_NEWS_THUMBS = {
     "image": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/d04bac52-f7d9-4cdb-8046-d4de651ee1ea.318c52cd.jpg"
   },
   "meta-edits-plus-cloud-storage-ai-limits": {
-    "src": null,
-    "error": "the site answered 403 Forbidden",
-    "page": "https://www.business-standard.com/technology/tech-news/meta-brings-cloud-storage-paid-ai-features-to-edits-video-editing-app-126121100365_1.html",
-    "wanted": ""
+    "src": "assets/img/news/meta-edits-plus-cloud-storage-ai-limits.jpg",
+    "w": 881,
+    "h": 530,
+    "v": "fe51083f",
+    "page": "https://techtimes.com/articles/332476/20261211/instagram-edits-adds-free-cloud-storage-paid-plus-plan-more-ai-features.htm",
+    "wanted": "",
+    "image": "https://d.techtimes.com/en/full/479908/instagram-edits.png"
   },
   "synthid-detector-content-credentials-check": {
     "src": "assets/img/news/synthid-detector-content-credentials-check.jpg",
