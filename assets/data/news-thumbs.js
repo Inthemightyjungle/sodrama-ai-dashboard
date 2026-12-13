@@ -1,48 +1,48 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "ffc8bb29bf38cb7b",
-  "midjourney-v9-live-previews-4k-upscaler": {
-    "src": "assets/img/news/midjourney-v9-live-previews-4k-upscaler.jpg",
+  "_for": "649e7c12bef98beb",
+  "born-of-the-tide-directors-ai-rework-story-late": {
+    "src": "assets/img/news/born-of-the-tide-directors-ai-rework-story-late.jpg",
     "w": 960,
     "h": 540,
-    "v": "ed43adc1",
-    "page": "https://www.theneuron.ai/news/midjourney-v9-live-image-previews/",
-    "wanted": "https://cdn.theneuron.ai/midjourney-v9-live-image-preview.png",
-    "image": "https://cdn.theneuron.ai/midjourney-v9-live-image-preview.png"
+    "v": "a340bb13",
+    "page": "https://variety.com/2026/film/asia/born-of-the-tide-directors-ai-changes-animated-filmmaking-1236971425/",
+    "wanted": "",
+    "image": "https://variety.com/wp-content/uploads/2026/12/Born-of-the-Tide-Screening.jpg?w=1000&h=563&crop=1"
   },
-  "gpt-6-3-astra-audio-video-chatgpt": {
-    "src": "assets/img/news/gpt-6-3-astra-audio-video-chatgpt.jpg",
+  "youtube-dynamic-thumbnails-three-per-video": {
+    "src": "assets/img/news/youtube-dynamic-thumbnails-three-per-video.jpg",
     "w": 960,
-    "h": 540,
-    "v": "058b8d2c",
-    "page": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "h": 543,
+    "v": "a93dd299",
+    "page": "https://www.tubefilter.com/2026/12/10/youtube-dynamic-thumbnails-launch/",
     "wanted": "",
-    "image": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/d04bac52-f7d9-4cdb-8046-d4de651ee1ea.318c52cd.jpg"
+    "image": "https://www.tubefilter.com/wp-content/uploads/2026/12/Screenshot-2026-12-10-at-3.05.58-PM-1.png"
   },
-  "meta-edits-plus-cloud-storage-ai-limits": {
-    "src": "assets/img/news/meta-edits-plus-cloud-storage-ai-limits.jpg",
-    "w": 881,
-    "h": 530,
-    "v": "fe51083f",
-    "page": "https://techtimes.com/articles/332476/20261211/instagram-edits-adds-free-cloud-storage-paid-plus-plan-more-ai-features.htm",
+  "claude-duet-out-of-preview-150-countries": {
+    "src": "assets/img/news/claude-duet-out-of-preview-150-countries.jpg",
+    "w": 764,
+    "h": 401,
+    "v": "798039eb",
+    "page": "https://siliconangle.com/2026/12/10/anthropics-claude-duet-ai-agent-for-work-leaves-research-preview-and-drops-its-waitlist/",
     "wanted": "",
-    "image": "https://d.techtimes.com/en/full/479908/instagram-edits.png"
+    "image": "https://images.siliconangle.com/blogs.dir/1/files/2026/12/claudeduet.png"
   },
-  "synthid-detector-content-credentials-check": {
-    "src": "assets/img/news/synthid-detector-content-credentials-check.jpg",
+  "south-korea-broadcast-ai-principles-news-evidence": {
+    "src": "assets/img/news/south-korea-broadcast-ai-principles-news-evidence.jpg",
     "w": 960,
-    "h": 540,
-    "v": "7967582f",
-    "page": "https://www.androidauthority.com/google-synthid-detector-c2pa-update-3745435/",
+    "h": 504,
+    "v": "cfde3f43",
+    "page": "https://world.medianama.com/south-korea-bars-ai-generated-evidence-in-news-broadcasts-requires-journalists-to-gather-and-verify-information/",
     "wanted": "",
-    "image": "https://www.androidauthority.com/wp-content/uploads/2026/12/SynthID-Detector-C2PA-Content-Credentials.jpg"
+    "image": "https://world.medianama.com/content/images/2026/10/mnw-share.jpg"
   },
-  "google-scam-advisory-live-video-deepfakes": {
-    "src": "assets/img/news/google-scam-advisory-live-video-deepfakes.jpg",
+  "notion-ai-chat-leak-japan-companies-supplier": {
+    "src": "assets/img/news/notion-ai-chat-leak-japan-companies-supplier.jpg",
     "w": 960,
-    "h": 540,
-    "v": "e1bdda86",
-    "page": "https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/",
+    "h": 480,
+    "v": "ccdd4139",
+    "page": "https://asia.nikkei.com/business/technology/artificial-intelligence/japan-s-kirin-mercari-hit-by-leak-of-ai-chats-from-us-platform-notion",
     "wanted": "",
-    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/OnlineScamsAdvisory.width-1300.png"
+    "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fcms-image-bucket-productionv3-ap-northeast-1-a7d2.s3.ap-northeast-1.amazonaws.com%2Fimages%2F6%2F6%2F7%2F0%2F13560766-2-eng-GB%2F41aa6cb52d8d-photo_SXM2023020200003053.jpg?fit=cover&gravity=faces&dpr=2&quality=medium&source=nar-cms&format=jpg&width=1260&height=630"
   }
 };
