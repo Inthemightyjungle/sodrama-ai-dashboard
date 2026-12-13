@@ -1,5 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "649e7c12bef98beb",
+  "_for": "37933b67b065d9b0",
   "born-of-the-tide-directors-ai-rework-story-late": {
     "src": "assets/img/news/born-of-the-tide-directors-ai-rework-story-late.jpg",
     "w": 960,
@@ -8,6 +8,15 @@ window.SD_NEWS_THUMBS = {
     "page": "https://variety.com/2026/film/asia/born-of-the-tide-directors-ai-changes-animated-filmmaking-1236971425/",
     "wanted": "",
     "image": "https://variety.com/wp-content/uploads/2026/12/Born-of-the-Tide-Screening.jpg?w=1000&h=563&crop=1"
+  },
+  "microdrama-apps-two-thirds-ai-made-owl-co": {
+    "src": "assets/img/news/microdrama-apps-two-thirds-ai-made-owl-co.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "787a61c0",
+    "page": "https://www.thewrap.com/media-platforms/tv/microdrama-bubble-burst-live-action-productions-decline/",
+    "wanted": "",
+    "image": "https://www.thewrap.com/wp-content/uploads/2026/12/120826-Microdramas-Image.jpg"
   },
   "youtube-dynamic-thumbnails-three-per-video": {
     "src": "assets/img/news/youtube-dynamic-thumbnails-three-per-video.jpg",
@@ -26,15 +35,6 @@ window.SD_NEWS_THUMBS = {
     "page": "https://siliconangle.com/2026/12/10/anthropics-claude-duet-ai-agent-for-work-leaves-research-preview-and-drops-its-waitlist/",
     "wanted": "",
     "image": "https://images.siliconangle.com/blogs.dir/1/files/2026/12/claudeduet.png"
-  },
-  "south-korea-broadcast-ai-principles-news-evidence": {
-    "src": "assets/img/news/south-korea-broadcast-ai-principles-news-evidence.jpg",
-    "w": 960,
-    "h": 504,
-    "v": "cfde3f43",
-    "page": "https://world.medianama.com/south-korea-bars-ai-generated-evidence-in-news-broadcasts-requires-journalists-to-gather-and-verify-information/",
-    "wanted": "",
-    "image": "https://world.medianama.com/content/images/2026/10/mnw-share.jpg"
   },
   "notion-ai-chat-leak-japan-companies-supplier": {
     "src": "assets/img/news/notion-ai-chat-leak-japan-companies-supplier.jpg",
