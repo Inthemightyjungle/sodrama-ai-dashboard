@@ -1,5 +1,5 @@
 window.SD_NEWS = {
-  "updated": "2026-12-14T06:46:12+08:00",
+  "updated": "2026-12-14T06:47:44+08:00",
   "stories": [
     {
       "id": "born-of-the-tide-directors-ai-rework-story-late",
@@ -10,6 +10,16 @@ window.SD_NEWS = {
       "source": "Variety",
       "url": "https://variety.com/2026/film/asia/born-of-the-tide-directors-ai-changes-animated-filmmaking-1236971425/",
       "date": "2026-12-10"
+    },
+    {
+      "id": "microdrama-apps-two-thirds-ai-made-owl-co",
+      "kind": "update",
+      "category": "Microdrama",
+      "title": "Two-thirds of new titles on the big microdrama apps outside China are now AI-made",
+      "summary": "Consultancy Owl & Co puts the share at 67% for July to September, up from 3% at the start of the year. An AI series costs US$60,000 to US$100,000; a shoot can reach US$250,000. Live-action titles still hold the top 10 longer.",
+      "source": "TheWrap",
+      "url": "https://www.thewrap.com/media-platforms/tv/microdrama-bubble-burst-live-action-productions-decline/",
+      "date": "2026-12-09"
     },
     {
       "id": "youtube-dynamic-thumbnails-three-per-video",
@@ -30,16 +40,6 @@ window.SD_NEWS = {
       "source": "SiliconANGLE",
       "url": "https://siliconangle.com/2026/12/10/anthropics-claude-duet-ai-agent-for-work-leaves-research-preview-and-drops-its-waitlist/",
       "date": "2026-12-10"
-    },
-    {
-      "id": "south-korea-broadcast-ai-principles-news-evidence",
-      "kind": "update",
-      "category": "Broadcast rules",
-      "title": "South Korea tells broadcasters not to use AI-made footage as evidence in news programmes",
-      "summary": "Principles adopted on 9 December also ask for a label on AI-made material, a human check before it airs and prompt corrections. Entertainment shows give notice at the start and end. A sign of where rules for AI on air are going.",
-      "source": "MediaNama",
-      "url": "https://world.medianama.com/south-korea-bars-ai-generated-evidence-in-news-broadcasts-requires-journalists-to-gather-and-verify-information/",
-      "date": "2026-12-11"
     },
     {
       "id": "notion-ai-chat-leak-japan-companies-supplier",
