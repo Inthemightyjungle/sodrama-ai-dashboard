@@ -1,10 +1,13 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "4f5de7e2a609f561",
+  "_for": "a9d65252fa30ac6d",
   "kling-4-5-preview-45-second-shots-draft-mode": {
-    "src": null,
-    "error": "the site answered 403 Forbidden",
-    "page": "https://www.media-outreach.com/news/china/2026/12/14/508146/",
-    "wanted": ""
+    "src": "assets/img/news/kling-4-5-preview-45-second-shots-draft-mode.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "c7a245a0",
+    "page": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access",
+    "wanted": "",
+    "image": "https://static-44.klingai-cdn-aws.com/kling-blog/file/c9b0714088d7dcb8b5c2d0881f403940d8d250b4752b3e1d4b0c0446d6138850.png"
   },
   "chatgpt-chat-work-tabs-merged-shared-allowance": {
     "src": "assets/img/news/chatgpt-chat-work-tabs-merged-shared-allowance.jpg",
