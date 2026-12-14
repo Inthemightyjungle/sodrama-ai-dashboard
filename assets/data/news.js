@@ -1,55 +1,55 @@
 window.SD_NEWS = {
-  "updated": "2026-12-14T06:47:44+08:00",
+  "updated": "2026-12-15T06:47:27+08:00",
   "stories": [
     {
-      "id": "born-of-the-tide-directors-ai-rework-story-late",
+      "id": "kling-4-5-preview-45-second-shots-draft-mode",
       "kind": "update",
-      "category": "Animation",
-      "title": "Directors of animated film Born of the Tide say AI let them rework the story late on",
-      "summary": "At the film's Singapore premiere on 7 December, the makers of the Chinese feature said generative AI let them keep changing the story deep into production, when animation normally locks it in place. It is streaming in China.",
-      "source": "Variety",
-      "url": "https://variety.com/2026/film/asia/born-of-the-tide-directors-ai-changes-animated-filmmaking-1236971425/",
-      "date": "2026-12-10"
+      "category": "Video",
+      "title": "Kling 4.5 Preview makes 45-second video shots and adds a cheap draft mode",
+      "summary": "Kling's new video model makes up to 45 seconds in one go, up from 30, with sound and dialogue in more than 18 languages. A new Draft Mode tests ideas at 480p for less before you pay for the 1080p final. Open to subscribers now.",
+      "source": "Kling AI",
+      "url": "https://www.media-outreach.com/news/china/2026/12/14/508146/",
+      "date": "2026-12-14"
     },
     {
-      "id": "microdrama-apps-two-thirds-ai-made-owl-co",
+      "id": "chatgpt-chat-work-tabs-merged-shared-allowance",
       "kind": "update",
-      "category": "Microdrama",
-      "title": "Two-thirds of new titles on the big microdrama apps outside China are now AI-made",
-      "summary": "Consultancy Owl & Co puts the share at 67% for July to September, up from 3% at the start of the year. An AI series costs US$60,000 to US$100,000; a shoot can reach US$250,000. Live-action titles still hold the top 10 longer.",
-      "source": "TheWrap",
-      "url": "https://www.thewrap.com/media-platforms/tv/microdrama-bubble-burst-live-action-productions-decline/",
+      "category": "Assistants",
+      "title": "ChatGPT drops its separate Work tab and now decides when to act on its own",
+      "summary": "Agent jobs such as building slides or using the browser now start inside a normal chat on Plus, Pro and Business plans, sometimes without asking. To be asked first, turn off Automatic Higher intelligence in Settings, General.",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/openai-is-folding-chatgpts-work-agent-mode-into-regular-chatopenai-merges-chatgpts-work-agent-features-into-regular-chat/",
+      "date": "2026-12-14"
+    },
+    {
+      "id": "gemini-notebook-gemini-4-web-search-off-switch",
+      "kind": "update",
+      "category": "Research",
+      "title": "Gemini Notebook gets Gemini 4 and a switch that keeps answers to your own files",
+      "summary": "Google says the upgrade cut made-up answers by 93% in its own tests; that part is for paying subscribers. Everyone gets a new switch that turns web search off in chat. Still check quotes and figures against the source.",
+      "source": "Google",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook/",
       "date": "2026-12-09"
     },
     {
-      "id": "youtube-dynamic-thumbnails-three-per-video",
+      "id": "whatsapp-scam-alert-on-device-opt-in",
       "kind": "update",
-      "category": "Video",
-      "title": "YouTube now takes three thumbnails per video and shows each viewer the one that fits best",
-      "summary": "The old test picked one winner for everyone. This one keeps running and matches the picture to the viewer, to raise watch time. YouTube's advice: upload two or three clearly different ideas, not small tweaks. Rolling out now.",
-      "source": "Tubefilter",
-      "url": "https://www.tubefilter.com/2026/12/10/youtube-dynamic-thumbnails-launch/",
-      "date": "2026-12-10"
+      "category": "Scam safety",
+      "title": "WhatsApp can now warn you when a stranger's message looks like a scam",
+      "summary": "Scam Alert stays off until you switch it on: Settings, Account, Scam Alert. A small AI model on your phone checks messages from unknown senders and pauses suspect chats. It is not perfect, so no warning does not mean safe.",
+      "source": "Help Net Security",
+      "url": "https://www.helpnetsecurity.com/2026/12/08/whatsapp-scam-alert-feature/",
+      "date": "2026-12-08"
     },
     {
-      "id": "claude-duet-out-of-preview-150-countries",
-      "kind": "update",
-      "category": "Assistants",
-      "title": "Claude Duet, the assistant that works through your email and calendar, drops its waitlist",
-      "summary": "Anthropic's work agent is now open to Pro, Max, Ultra and Team plans in more than 150 countries. It sends a morning brief and still asks before paying or deleting. Connect work accounts only if the tool is approved for that.",
-      "source": "SiliconANGLE",
-      "url": "https://siliconangle.com/2026/12/10/anthropics-claude-duet-ai-agent-for-work-leaves-research-preview-and-drops-its-waitlist/",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "notion-ai-chat-leak-japan-companies-supplier",
+      "id": "korea-publishers-undisclosed-ai-translation-art",
       "kind": "caution",
-      "category": "Data security",
-      "title": "Staff chats with Notion AI leaked from a supplier, hitting about 20 Japanese companies",
-      "summary": "Kirin, Mercari and others found names, email addresses and system logins in the leaked chats. Kirin's rule against entering personal data was not followed. Lesson: never paste passwords or people's details into an AI chat.",
-      "source": "Nikkei Asia",
-      "url": "https://asia.nikkei.com/business/technology/artificial-intelligence/japan-s-kirin-mercari-hit-by-leak-of-ai-chats-from-us-platform-notion",
-      "date": "2026-12-10"
+      "category": "Disclosure",
+      "title": "Korean publishers under fire for using AI without telling authors or readers",
+      "summary": "One sold an AI translation under a made-up translator's name and has paused its new books. Another added 25 AI pictures to a novelist's proofs unasked; she ended the contract. Lesson: tell clients before AI touches their work.",
+      "source": "Asia Business Daily",
+      "url": "https://view.asiae.co.kr/en/article/2026121409223375109",
+      "date": "2026-12-14"
     }
   ]
 };
