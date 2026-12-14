@@ -8,7 +8,7 @@ window.SD_NEWS = {
       "title": "Kling 4.5 Preview makes 45-second video shots and adds a cheap draft mode",
       "summary": "Kling's new video model makes up to 45 seconds in one go, up from 30, with sound and dialogue in more than 18 languages. A new Draft Mode tests ideas at 480p for less before you pay for the 1080p final. Open to subscribers now.",
       "source": "Kling AI",
-      "url": "https://www.media-outreach.com/news/china/2026/12/14/508146/",
+      "url": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access",
       "date": "2026-12-14"
     },
     {
