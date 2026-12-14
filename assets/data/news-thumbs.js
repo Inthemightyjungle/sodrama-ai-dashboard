@@ -1,48 +1,45 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "37933b67b065d9b0",
-  "born-of-the-tide-directors-ai-rework-story-late": {
-    "src": "assets/img/news/born-of-the-tide-directors-ai-rework-story-late.jpg",
+  "_for": "4f5de7e2a609f561",
+  "kling-4-5-preview-45-second-shots-draft-mode": {
+    "src": null,
+    "error": "the site answered 403 Forbidden",
+    "page": "https://www.media-outreach.com/news/china/2026/12/14/508146/",
+    "wanted": ""
+  },
+  "chatgpt-chat-work-tabs-merged-shared-allowance": {
+    "src": "assets/img/news/chatgpt-chat-work-tabs-merged-shared-allowance.jpg",
     "w": 960,
     "h": 540,
-    "v": "a340bb13",
-    "page": "https://variety.com/2026/film/asia/born-of-the-tide-directors-ai-changes-animated-filmmaking-1236971425/",
+    "v": "a7836bb6",
+    "page": "https://the-decoder.com/openai-is-folding-chatgpts-work-agent-mode-into-regular-chatopenai-merges-chatgpts-work-agent-features-into-regular-chat/",
     "wanted": "",
-    "image": "https://variety.com/wp-content/uploads/2026/12/Born-of-the-Tide-Screening.jpg?w=1000&h=563&crop=1"
+    "image": "https://the-decoder.com/wp-content/uploads/2026/12/openai_chatgpt-3.png"
   },
-  "microdrama-apps-two-thirds-ai-made-owl-co": {
-    "src": "assets/img/news/microdrama-apps-two-thirds-ai-made-owl-co.jpg",
+  "gemini-notebook-gemini-4-web-search-off-switch": {
+    "src": "assets/img/news/gemini-notebook-gemini-4-web-search-off-switch.jpg",
     "w": 960,
     "h": 540,
-    "v": "787a61c0",
-    "page": "https://www.thewrap.com/media-platforms/tv/microdrama-bubble-burst-live-action-productions-decline/",
+    "v": "de3d8b96",
+    "page": "https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook/",
     "wanted": "",
-    "image": "https://www.thewrap.com/wp-content/uploads/2026/12/120826-Microdramas-Image.jpg"
+    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/01_Hero_Agentic_RAG_Four_Stage_Trace_2784x156.width-1300.png"
   },
-  "youtube-dynamic-thumbnails-three-per-video": {
-    "src": "assets/img/news/youtube-dynamic-thumbnails-three-per-video.jpg",
+  "whatsapp-scam-alert-on-device-opt-in": {
+    "src": "assets/img/news/whatsapp-scam-alert-on-device-opt-in.jpg",
     "w": 960,
-    "h": 543,
-    "v": "a93dd299",
-    "page": "https://www.tubefilter.com/2026/12/10/youtube-dynamic-thumbnails-launch/",
+    "h": 538,
+    "v": "94ca88b9",
+    "page": "https://www.helpnetsecurity.com/2026/12/08/whatsapp-scam-alert-feature/",
     "wanted": "",
-    "image": "https://www.tubefilter.com/wp-content/uploads/2026/12/Screenshot-2026-12-10-at-3.05.58-PM-1.png"
+    "image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/09/14095902/whatsapp-1500.webp"
   },
-  "claude-duet-out-of-preview-150-countries": {
-    "src": "assets/img/news/claude-duet-out-of-preview-150-countries.jpg",
-    "w": 764,
-    "h": 401,
-    "v": "798039eb",
-    "page": "https://siliconangle.com/2026/12/10/anthropics-claude-duet-ai-agent-for-work-leaves-research-preview-and-drops-its-waitlist/",
+  "korea-publishers-undisclosed-ai-translation-art": {
+    "src": "assets/img/news/korea-publishers-undisclosed-ai-translation-art.jpg",
+    "w": 600,
+    "h": 400,
+    "v": "94bd39bc",
+    "page": "https://view.asiae.co.kr/en/article/2026121409223375109",
     "wanted": "",
-    "image": "https://images.siliconangle.com/blogs.dir/1/files/2026/12/claudeduet.png"
-  },
-  "notion-ai-chat-leak-japan-companies-supplier": {
-    "src": "assets/img/news/notion-ai-chat-leak-japan-companies-supplier.jpg",
-    "w": 960,
-    "h": 480,
-    "v": "ccdd4139",
-    "page": "https://asia.nikkei.com/business/technology/artificial-intelligence/japan-s-kirin-mercari-hit-by-leak-of-ai-chats-from-us-platform-notion",
-    "wanted": "",
-    "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fcms-image-bucket-productionv3-ap-northeast-1-a7d2.s3.ap-northeast-1.amazonaws.com%2Fimages%2F6%2F6%2F7%2F0%2F13560766-2-eng-GB%2F41aa6cb52d8d-photo_SXM2023020200003053.jpg?fit=cover&gravity=faces&dpr=2&quality=medium&source=nar-cms&format=jpg&width=1260&height=630"
+    "image": "https://cphoto.asiae.co.kr/listimglink/1/2026121409392744672_1797208767.png"
   }
 };
