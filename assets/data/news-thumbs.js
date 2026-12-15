@@ -1,48 +1,45 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "a9d65252fa30ac6d",
-  "kling-4-5-preview-45-second-shots-draft-mode": {
-    "src": "assets/img/news/kling-4-5-preview-45-second-shots-draft-mode.jpg",
+  "_for": "1e119106b4cdcbba",
+  "canva-dream-lab-video-audio-15-models": {
+    "src": null,
+    "error": "the site answered 403 Forbidden",
+    "page": "https://www.canva.com/newsroom/news/dream-lab-video-generation/",
+    "wanted": ""
+  },
+  "google-flow-agent-60-second-multi-shot-videos": {
+    "src": "assets/img/news/google-flow-agent-60-second-multi-shot-videos.jpg",
     "w": 960,
     "h": 540,
-    "v": "c7a245a0",
-    "page": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access",
+    "v": "88750d7a",
+    "page": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
     "wanted": "",
-    "image": "https://static-44.klingai-cdn-aws.com/kling-blog/file/c9b0714088d7dcb8b5c2d0881f403940d8d250b4752b3e1d4b0c0446d6138850.png"
+    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/GoogleFlowAgent_BlogHero_FINAL_2784x1566.width-1300.png"
   },
-  "chatgpt-chat-work-tabs-merged-shared-allowance": {
-    "src": "assets/img/news/chatgpt-chat-work-tabs-merged-shared-allowance.jpg",
+  "elevenlabs-dubbing-v2-5-sings-90-languages": {
+    "src": "assets/img/news/elevenlabs-dubbing-v2-5-sings-90-languages.jpg",
     "w": 960,
     "h": 540,
-    "v": "a7836bb6",
-    "page": "https://the-decoder.com/openai-is-folding-chatgpts-work-agent-mode-into-regular-chatopenai-merges-chatgpts-work-agent-features-into-regular-chat/",
+    "v": "cf2943b4",
+    "page": "https://elevenlabs.io/blog/eleven-dubbing-v2-5",
     "wanted": "",
-    "image": "https://the-decoder.com/wp-content/uploads/2026/12/openai_chatgpt-3.png"
+    "image": "https://eleven-public-cdn.elevenlabs.io/payloadcms/z7j25syff0s-Blog-cover.webp"
   },
-  "gemini-notebook-gemini-4-web-search-off-switch": {
-    "src": "assets/img/news/gemini-notebook-gemini-4-web-search-off-switch.jpg",
+  "pixverse-v7-60-second-video-lower-cost": {
+    "src": "assets/img/news/pixverse-v7-60-second-video-lower-cost.jpg",
     "w": 960,
     "h": 540,
-    "v": "de3d8b96",
-    "page": "https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook/",
+    "v": "c1fcf0d9",
+    "page": "https://pixverse.ai/en/blog/pixverse-unveils-v7",
     "wanted": "",
-    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/01_Hero_Agentic_RAG_Four_Stage_Trace_2784x156.width-1300.png"
+    "image": "https://media.pixverse.ai/asset/blog/pixverse-v7-press-cover.png?x-oss-process=style/cover-webp-large"
   },
-  "whatsapp-scam-alert-on-device-opt-in": {
-    "src": "assets/img/news/whatsapp-scam-alert-on-device-opt-in.jpg",
+  "getty-loses-uk-appeal-stability-ai-watermarks": {
+    "src": "assets/img/news/getty-loses-uk-appeal-stability-ai-watermarks.jpg",
     "w": 960,
-    "h": 538,
-    "v": "94ca88b9",
-    "page": "https://www.helpnetsecurity.com/2026/12/08/whatsapp-scam-alert-feature/",
+    "h": 504,
+    "v": "37c18615",
+    "page": "https://petapixel.com/2026/12/14/uk-court-rejects-gettys-appeal-over-stability-ai-lawsuit",
     "wanted": "",
-    "image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/09/14095902/whatsapp-1500.webp"
-  },
-  "korea-publishers-undisclosed-ai-translation-art": {
-    "src": "assets/img/news/korea-publishers-undisclosed-ai-translation-art.jpg",
-    "w": 600,
-    "h": 400,
-    "v": "94bd39bc",
-    "page": "https://view.asiae.co.kr/en/article/2026121409223375109",
-    "wanted": "",
-    "image": "https://cphoto.asiae.co.kr/listimglink/1/2026121409392744672_1797208767.png"
+    "image": "https://petapixel.com/assets/uploads/2026/10/Getty-Images.jpg"
   }
 };
