@@ -1,5 +1,5 @@
 window.SD_NEWS = {
-  "updated": "2026-12-16T06:47:24+08:00",
+  "updated": "2026-12-16T06:48:44+08:00",
   "stories": [
     {
       "id": "canva-dream-lab-video-audio-15-models",
@@ -7,8 +7,8 @@ window.SD_NEWS = {
       "category": "Creative tools",
       "title": "Canva's new Dream Lab makes AI video, images and music with 15+ models in one place",
       "summary": "Pick from models such as Seedance, Kling, GPT Image and Eleven Music, compare takes side by side, then open the result in the Canva editor. Ready-made recipes set up formats like unboxing videos. Out now on Free, Pro and Business.",
-      "source": "Canva",
-      "url": "https://www.canva.com/newsroom/news/dream-lab-video-generation/",
+      "source": "PetaPixel",
+      "url": "https://petapixel.com/2026/12/15/canva-relaunches-dream-lab-for-ai-video-generation/",
       "date": "2026-12-15"
     },
     {
@@ -47,9 +47,9 @@ window.SD_NEWS = {
       "category": "Copyright",
       "title": "Getty loses UK appeal against Stability AI, but AI pictures are not risk-free",
       "summary": "UK judges ruled the Stable Diffusion model is not itself an infringing copy of Getty's photos. An earlier finding that AI images showing Getty watermarks broke trade mark law stands. Check AI pictures for logos and watermarks.",
-      "source": "PetaPixel",
-      "url": "https://petapixel.com/2026/12/14/uk-court-rejects-gettys-appeal-over-stability-ai-lawsuit",
-      "date": "2026-12-14"
+      "source": "Hackread",
+      "url": "https://hackread.com/getty-images-loses-uk-copyright-appeal-stability-ai",
+      "date": "2026-12-11"
     }
   ]
 };
