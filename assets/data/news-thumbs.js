@@ -1,10 +1,13 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "1e119106b4cdcbba",
+  "_for": "0c74bfdd511a6b8f",
   "canva-dream-lab-video-audio-15-models": {
-    "src": null,
-    "error": "the site answered 403 Forbidden",
-    "page": "https://www.canva.com/newsroom/news/dream-lab-video-generation/",
-    "wanted": ""
+    "src": "assets/img/news/canva-dream-lab-video-audio-15-models.jpg",
+    "w": 960,
+    "h": 504,
+    "v": "371a0f37",
+    "page": "https://petapixel.com/2026/12/15/canva-relaunches-dream-lab-for-ai-video-generation/",
+    "wanted": "",
+    "image": "https://petapixel.com/assets/uploads/2026/12/Canva-Dreamlab-PetaPixel-Cover.jpg"
   },
   "google-flow-agent-60-second-multi-shot-videos": {
     "src": "assets/img/news/google-flow-agent-60-second-multi-shot-videos.jpg",
@@ -36,10 +39,10 @@ window.SD_NEWS_THUMBS = {
   "getty-loses-uk-appeal-stability-ai-watermarks": {
     "src": "assets/img/news/getty-loses-uk-appeal-stability-ai-watermarks.jpg",
     "w": 960,
-    "h": 504,
-    "v": "37c18615",
-    "page": "https://petapixel.com/2026/12/14/uk-court-rejects-gettys-appeal-over-stability-ai-lawsuit",
+    "h": 540,
+    "v": "7bfe32be",
+    "page": "https://hackread.com/getty-images-loses-uk-copyright-appeal-stability-ai",
     "wanted": "",
-    "image": "https://petapixel.com/assets/uploads/2026/10/Getty-Images.jpg"
+    "image": "https://hackread.com/wp-content/uploads/2026/12/getty-images-loses-uk-copyright-appeal-stability-ai.jpg"
   }
 };
