@@ -1,55 +1,55 @@
 window.SD_NEWS = {
-  "updated": "2026-12-16T06:48:44+08:00",
+  "updated": "2026-12-17T06:46:42+08:00",
   "stories": [
     {
-      "id": "canva-dream-lab-video-audio-15-models",
+      "id": "google-lyria-4-edits-songs-part-by-part",
       "kind": "update",
-      "category": "Creative tools",
-      "title": "Canva's new Dream Lab makes AI video, images and music with 15+ models in one place",
-      "summary": "Pick from models such as Seedance, Kling, GPT Image and Eleven Music, compare takes side by side, then open the result in the Canva editor. Ready-made recipes set up formats like unboxing videos. Out now on Free, Pro and Business.",
-      "source": "PetaPixel",
-      "url": "https://petapixel.com/2026/12/15/canva-relaunches-dream-lab-for-ai-video-generation/",
+      "category": "Music",
+      "title": "Google's Lyria 4 makes songs up to five minutes long and lets you redo one part at a time",
+      "summary": "The music model plans the song first, so you can change a verse, swap an instrument or switch genre without starting over. It can build on your own beat or a hummed tune. Out now in Google Flow Music; every track is watermarked.",
+      "source": "Music Business Worldwide",
+      "url": "https://www.musicbusinessworldwide.com/google-launches-lyria-4-an-ai-music-model-built-to-work-like-a-collaborator-in-the-studio/",
       "date": "2026-12-15"
     },
     {
-      "id": "google-flow-agent-60-second-multi-shot-videos",
+      "id": "adobe-switch-off-generative-ai-photoshop-lightroom",
       "kind": "update",
-      "category": "Video",
-      "title": "Google Flow's new agent plans, makes and edits a 60-second video in one chat",
-      "summary": "Describe the idea and it drafts a shot list, makes the clips, adds voiceover and music, and fixes one shot or title without redoing the rest. Early access is for Google AI Ultra subscribers on desktop; wider release in early 2027.",
-      "source": "Google",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
-      "date": "2026-12-15"
+      "category": "Design",
+      "title": "Adobe adds one switch that turns off all generative AI in Photoshop and Lightroom",
+      "summary": "In Photoshop 28.1, untick \"Enable generative AI features\" in Settings and Generative Fill, Remove and Expand are off; Select Subject and masking still work. Handy when a client bans AI. Illustrator and InDesign follow in January.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
+      "date": "2026-12-16"
     },
     {
-      "id": "elevenlabs-dubbing-v2-5-sings-90-languages",
-      "kind": "update",
-      "category": "Audio",
-      "title": "ElevenLabs' new dubbing model keeps the speaker's voice in 90+ languages, and can sing",
-      "summary": "Dubbing v2.5 translates films, ads and songs while keeping the original voice and delivery, and leaves the backing music alone. ElevenLabs says errors fell 60% in its own tests. Have a native speaker check each dub first.",
-      "source": "ElevenLabs",
-      "url": "https://elevenlabs.io/blog/eleven-dubbing-v2-5",
-      "date": "2026-12-15"
-    },
-    {
-      "id": "pixverse-v7-60-second-video-lower-cost",
+      "id": "bytedance-seedance-2-6-native-4k-capcut",
       "kind": "update",
       "category": "Video",
-      "title": "PixVerse V7 makes 60-second videos with sound in one pass, faster and for less",
-      "summary": "PixVerse says V7 can make up to 60 seconds across as many as 40 shots at up to 2K, in about a fifth of the time of most flagship models and for about 75% less than some. These are its own figures. On web, mobile and API now.",
-      "source": "PixVerse",
-      "url": "https://pixverse.ai/en/blog/pixverse-unveils-v7",
-      "date": "2026-12-15"
+      "title": "ByteDance unveils Seedance 2.6 video model with native 4K, coming first to CapCut",
+      "summary": "Shown in Shanghai on 16 Dec in two versions: Flagship for finished shots at up to 4K and Flash for quick drafts. CapCut promises steadier characters and finer camera control. No release date or price yet, so don't plan around it.",
+      "source": "TestingCatalog",
+      "url": "https://www.testingcatalog.com/capcut-says-bytedances-seedance-2-6-is-coming-soon/",
+      "date": "2026-12-16"
     },
     {
-      "id": "getty-loses-uk-appeal-stability-ai-watermarks",
+      "id": "openai-skydive-voice-controls-computer",
+      "kind": "update",
+      "category": "Assistants",
+      "title": "OpenAI's Skydive lets ChatGPT Pro users run their computer by talking to it",
+      "summary": "A new mode in the ChatGPT desktop app clicks and types for you as you speak. OpenAI says it is about 17 times faster than its earlier voice tool. Pro plans only, with a weekly cap on hours. Watch the screen while it works.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
+      "date": "2026-12-14"
+    },
+    {
+      "id": "fake-captcha-installs-ai-agent-steals-data",
       "kind": "caution",
-      "category": "Copyright",
-      "title": "Getty loses UK appeal against Stability AI, but AI pictures are not risk-free",
-      "summary": "UK judges ruled the Stable Diffusion model is not itself an infringing copy of Getty's photos. An earlier finding that AI images showing Getty watermarks broke trade mark law stands. Check AI pictures for logos and watermarks.",
-      "source": "Hackread",
-      "url": "https://hackread.com/getty-images-loses-uk-copyright-appeal-stability-ai",
-      "date": "2026-12-11"
+      "category": "Security",
+      "title": "Fake CAPTCHA tricks people into installing an AI agent that steals their data",
+      "summary": "A fake \"prove you are human\" page asks visitors to paste a command into Windows. It installs the OpenCode AI agent and a bogus PDF extension that take cookies, history and form data. Never run a command a web page tells you to.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/",
+      "date": "2026-12-09"
     }
   ]
 };
