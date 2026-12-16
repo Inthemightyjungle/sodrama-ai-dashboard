@@ -19,7 +19,9 @@ window.SD_NEWS = {
       "summary": "In Photoshop 28.1, untick \"Enable generative AI features\" in Settings and Generative Fill, Remove and Expand are off; Select Subject and masking still work. Handy when a client bans AI. Illustrator and InDesign follow in January.",
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
-      "date": "2026-12-16"
+      "date": "2026-12-16",
+      "image": "https://techcrunch.com/wp-content/uploads/2026/12/Adobe-Gen-AI-Preference-inside-setting.jpeg",
+      "credit": "Image: Adobe, via TechCrunch"
     },
     {
       "id": "bytedance-seedance-2-6-native-4k-capcut",
