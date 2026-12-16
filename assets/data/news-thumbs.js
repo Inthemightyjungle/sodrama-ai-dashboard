@@ -1,48 +1,48 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "0c74bfdd511a6b8f",
-  "canva-dream-lab-video-audio-15-models": {
-    "src": "assets/img/news/canva-dream-lab-video-audio-15-models.jpg",
-    "w": 960,
-    "h": 504,
-    "v": "371a0f37",
-    "page": "https://petapixel.com/2026/12/15/canva-relaunches-dream-lab-for-ai-video-generation/",
-    "wanted": "",
-    "image": "https://petapixel.com/assets/uploads/2026/12/Canva-Dreamlab-PetaPixel-Cover.jpg"
-  },
-  "google-flow-agent-60-second-multi-shot-videos": {
-    "src": "assets/img/news/google-flow-agent-60-second-multi-shot-videos.jpg",
+  "_for": "f66668293656b01b",
+  "google-lyria-4-edits-songs-part-by-part": {
+    "src": "assets/img/news/google-lyria-4-edits-songs-part-by-part.jpg",
     "w": 960,
     "h": 540,
-    "v": "88750d7a",
-    "page": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+    "v": "be5e37bc",
+    "page": "https://www.musicbusinessworldwide.com/google-launches-lyria-4-an-ai-music-model-built-to-work-like-a-collaborator-in-the-studio/",
     "wanted": "",
-    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/GoogleFlowAgent_BlogHero_FINAL_2784x1566.width-1300.png"
+    "image": "https://www.musicbusinessworldwide.com/files/2026/12/Lyria-4-Flow-Music.webp"
   },
-  "elevenlabs-dubbing-v2-5-sings-90-languages": {
-    "src": "assets/img/news/elevenlabs-dubbing-v2-5-sings-90-languages.jpg",
+  "adobe-switch-off-generative-ai-photoshop-lightroom": {
+    "src": "assets/img/news/adobe-switch-off-generative-ai-photoshop-lightroom.jpg",
+    "w": 960,
+    "h": 421,
+    "v": "325329b8",
+    "page": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
+    "wanted": "",
+    "image": "https://techcrunch.com/wp-content/uploads/2026/12/Adobe-Gen-AI-Preference-12.16.jpeg?resize=1200,526"
+  },
+  "bytedance-seedance-2-6-native-4k-capcut": {
+    "src": "assets/img/news/bytedance-seedance-2-6-native-4k-capcut.jpg",
     "w": 960,
     "h": 540,
-    "v": "cf2943b4",
-    "page": "https://elevenlabs.io/blog/eleven-dubbing-v2-5",
+    "v": "f19dd506",
+    "page": "https://www.testingcatalog.com/capcut-says-bytedances-seedance-2-6-is-coming-soon/",
     "wanted": "",
-    "image": "https://eleven-public-cdn.elevenlabs.io/payloadcms/z7j25syff0s-Blog-cover.webp"
+    "image": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/size/w1200/2026/12/capcut.jpg"
   },
-  "pixverse-v7-60-second-video-lower-cost": {
-    "src": "assets/img/news/pixverse-v7-60-second-video-lower-cost.jpg",
+  "openai-skydive-voice-controls-computer": {
+    "src": "assets/img/news/openai-skydive-voice-controls-computer.jpg",
     "w": 960,
     "h": 540,
-    "v": "c1fcf0d9",
-    "page": "https://pixverse.ai/en/blog/pixverse-unveils-v7",
+    "v": "a8d6bc3b",
+    "page": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
     "wanted": "",
-    "image": "https://media.pixverse.ai/asset/blog/pixverse-v7-press-cover.png?x-oss-process=style/cover-webp-large"
+    "image": "https://techcrunch.com/wp-content/uploads/2026/12/Hero-Video-Thumnail-e1797274362137.png?w=1024"
   },
-  "getty-loses-uk-appeal-stability-ai-watermarks": {
-    "src": "assets/img/news/getty-loses-uk-appeal-stability-ai-watermarks.jpg",
+  "fake-captcha-installs-ai-agent-steals-data": {
+    "src": "assets/img/news/fake-captcha-installs-ai-agent-steals-data.jpg",
     "w": 960,
     "h": 540,
-    "v": "7bfe32be",
-    "page": "https://hackread.com/getty-images-loses-uk-copyright-appeal-stability-ai",
+    "v": "288d5ab3",
+    "page": "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/",
     "wanted": "",
-    "image": "https://hackread.com/wp-content/uploads/2026/12/getty-images-loses-uk-copyright-appeal-stability-ai.jpg"
+    "image": "https://www.bleepstatic.com/content/hl-images/2026/10/21/robot.jpg"
   }
 };
