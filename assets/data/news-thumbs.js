@@ -1,5 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "7e9052e2cc0792b0",
+  "_for": "0b055d01cbd45971",
   "meta-muse-video-2-30-second-clips-with-sound": {
     "src": "assets/img/news/meta-muse-video-2-30-second-clips-with-sound.jpg",
     "w": 960,
@@ -36,10 +36,10 @@ window.SD_NEWS_THUMBS = {
     "wanted": "",
     "image": "https://images.macrumors.com/t/XEHnW2Opq2jUl2T2CxpUSKtPXls=/1920x/article-new/2026/12/claude-widgets-ios.jpg"
   },
-  "chatgpt-memory-saved-sensitive-details-bloomberg": {
+  "google-limits-ai-tools-gmail-drive-data": {
     "src": null,
     "error": "the site answered 403 Forbidden",
-    "page": "https://letsdatascience.com/news/bloomberg-analysis-finds-chatgpt-memory-saves-sensitive-data-5af53b17",
+    "page": "https://www.newsbytesapp.com/news/science/google-sets-new-ai-access-rules-for-gmail-and-drive/tldr",
     "wanted": ""
   }
 };
