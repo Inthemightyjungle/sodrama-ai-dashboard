@@ -1,5 +1,5 @@
 window.SD_NEWS = {
-  "updated": "2026-12-18T06:49:35+08:00",
+  "updated": "2026-12-18T06:52:27+08:00",
   "stories": [
     {
       "id": "meta-muse-video-2-30-second-clips-with-sound",
@@ -42,14 +42,14 @@ window.SD_NEWS = {
       "date": "2026-12-14"
     },
     {
-      "id": "chatgpt-memory-saved-sensitive-details-bloomberg",
+      "id": "google-limits-ai-tools-gmail-drive-data",
       "kind": "caution",
       "category": "Privacy",
-      "title": "ChatGPT's memory saved health and other sensitive details for 37% of people in a study",
-      "summary": "Bloomberg analysed chats from 581 people: over a third had details such as health, religion or politics saved, mostly unasked. Ask ChatGPT what it remembers, delete what you don't want or turn memory off. Keep client data out.",
-      "source": "Let's Data Science",
-      "url": "https://letsdatascience.com/news/bloomberg-analysis-finds-chatgpt-memory-saves-sensitive-data-5af53b17",
-      "date": "2026-12-16"
+      "title": "Google to limit what outside AI tools can keep from your Gmail and Drive",
+      "summary": "From 1 Feb 2027, AI tools connected to Gmail, Drive or Calendar may not keep notes or profiles built from your data beyond 30 days, or train on it. Check which tools can reach your Google account and remove any you don't use.",
+      "source": "NewsBytes",
+      "url": "https://www.newsbytesapp.com/news/science/google-sets-new-ai-access-rules-for-gmail-and-drive/tldr",
+      "date": "2026-12-17"
     }
   ]
 };
