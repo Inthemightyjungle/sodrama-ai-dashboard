@@ -1,48 +1,45 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "8960233e67eac778",
-  "google-lyria-4-edits-songs-part-by-part": {
-    "src": "assets/img/news/google-lyria-4-edits-songs-part-by-part.jpg",
+  "_for": "7e9052e2cc0792b0",
+  "meta-muse-video-2-30-second-clips-with-sound": {
+    "src": "assets/img/news/meta-muse-video-2-30-second-clips-with-sound.jpg",
+    "w": 960,
+    "h": 539,
+    "v": "da6def75",
+    "page": "https://www.engadget.com/2348799/muse-can-now-create-and-edit-longer-videos/",
+    "wanted": "",
+    "image": "https://www.engadget.com/img/gallery/muse-can-now-create-and-edit-longer-videos/l-intro-1797464736.jpg"
+  },
+  "gemini-notebook-immersive-audio-overviews": {
+    "src": "assets/img/news/gemini-notebook-immersive-audio-overviews.jpg",
+    "w": 960,
+    "h": 502,
+    "v": "8171f620",
+    "page": "https://9to5google.com/2026/12/16/gemini-notebook-immersive-audio-overviews/",
+    "wanted": "",
+    "image": "https://9to5google.com/wp-content/uploads/sites/4/2026/12/Gemini-Notebook-Immersive-Audio-Overviews.jpg?quality=82&strip=all&resize=1200,628"
+  },
+  "bafta-production-guild-aimici-ai-disclosure-standard": {
+    "src": "assets/img/news/bafta-production-guild-aimici-ai-disclosure-standard.jpg",
     "w": 960,
     "h": 540,
-    "v": "be5e37bc",
-    "page": "https://www.musicbusinessworldwide.com/google-launches-lyria-4-an-ai-music-model-built-to-work-like-a-collaborator-in-the-studio/",
+    "v": "4c23f8a7",
+    "page": "https://www.tvbeurope.com/artificial-intelligence/new-standard-aims-to-bring-ai-transparency-to-film-and-tv-production",
     "wanted": "",
-    "image": "https://www.musicbusinessworldwide.com/files/2026/12/Lyria-4-Flow-Music.webp"
+    "image": "https://www.tvbeurope.com/wp-content/uploads/2020/10/artificial-intelligence-scaled.jpg"
   },
-  "adobe-switch-off-generative-ai-photoshop-lightroom": {
-    "src": "assets/img/news/adobe-switch-off-generative-ai-photoshop-lightroom.jpg",
-    "w": 960,
-    "h": 501,
-    "v": "f9b4c93a",
-    "page": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
-    "wanted": "https://techcrunch.com/wp-content/uploads/2026/12/Adobe-Gen-AI-Preference-inside-setting.jpeg",
-    "image": "https://techcrunch.com/wp-content/uploads/2026/12/Adobe-Gen-AI-Preference-inside-setting.jpeg"
-  },
-  "bytedance-seedance-2-6-native-4k-capcut": {
-    "src": "assets/img/news/bytedance-seedance-2-6-native-4k-capcut.jpg",
+  "claude-builds-home-screen-widgets": {
+    "src": "assets/img/news/claude-builds-home-screen-widgets.jpg",
     "w": 960,
     "h": 540,
-    "v": "f19dd506",
-    "page": "https://www.testingcatalog.com/capcut-says-bytedances-seedance-2-6-is-coming-soon/",
+    "v": "05fb96c5",
+    "page": "https://www.macrumors.com/2026/12/14/claude-custom-home-screen-widgets-iphone/",
     "wanted": "",
-    "image": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/size/w1200/2026/12/capcut.jpg"
+    "image": "https://images.macrumors.com/t/XEHnW2Opq2jUl2T2CxpUSKtPXls=/1920x/article-new/2026/12/claude-widgets-ios.jpg"
   },
-  "openai-skydive-voice-controls-computer": {
-    "src": "assets/img/news/openai-skydive-voice-controls-computer.jpg",
-    "w": 960,
-    "h": 540,
-    "v": "a8d6bc3b",
-    "page": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
-    "wanted": "",
-    "image": "https://techcrunch.com/wp-content/uploads/2026/12/Hero-Video-Thumnail-e1797274362137.png?w=1024"
-  },
-  "fake-captcha-installs-ai-agent-steals-data": {
-    "src": "assets/img/news/fake-captcha-installs-ai-agent-steals-data.jpg",
-    "w": 960,
-    "h": 540,
-    "v": "288d5ab3",
-    "page": "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/",
-    "wanted": "",
-    "image": "https://www.bleepstatic.com/content/hl-images/2026/10/21/robot.jpg"
+  "chatgpt-memory-saved-sensitive-details-bloomberg": {
+    "src": null,
+    "error": "the site answered 403 Forbidden",
+    "page": "https://letsdatascience.com/news/bloomberg-analysis-finds-chatgpt-memory-saves-sensitive-data-5af53b17",
+    "wanted": ""
   }
 };
