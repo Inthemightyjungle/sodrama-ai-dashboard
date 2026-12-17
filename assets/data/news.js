@@ -1,5 +1,5 @@
 window.SD_NEWS = {
-  "updated": "2026-12-18T06:52:27+08:00",
+  "updated": "2026-12-18T06:53:00+08:00",
   "stories": [
     {
       "id": "meta-muse-video-2-30-second-clips-with-sound",
@@ -47,9 +47,10 @@ window.SD_NEWS = {
       "category": "Privacy",
       "title": "Google to limit what outside AI tools can keep from your Gmail and Drive",
       "summary": "From 1 Feb 2027, AI tools connected to Gmail, Drive or Calendar may not keep notes or profiles built from your data beyond 30 days, or train on it. Check which tools can reach your Google account and remove any you don't use.",
-      "source": "NewsBytes",
-      "url": "https://www.newsbytesapp.com/news/science/google-sets-new-ai-access-rules-for-gmail-and-drive/tldr",
-      "date": "2026-12-17"
+      "source": "ProPakistani",
+      "url": "https://propakistani.pk/2026/12/17/google-will-stop-ai-agents-from-keeping-notes-on-your-gmail-and-drive-for-over-30-days/",
+      "date": "2026-12-17",
+      "image": "https://propakistani.pk/wp-content/uploads/2026/12/google-ai-agents-gmail-drive-workspace.jpg"
     }
   ]
 };
