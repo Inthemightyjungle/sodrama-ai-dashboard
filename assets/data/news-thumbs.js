@@ -1,5 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "0b055d01cbd45971",
+  "_for": "9f06080f90accbb1",
   "meta-muse-video-2-30-second-clips-with-sound": {
     "src": "assets/img/news/meta-muse-video-2-30-second-clips-with-sound.jpg",
     "w": 960,
@@ -37,9 +37,12 @@ window.SD_NEWS_THUMBS = {
     "image": "https://images.macrumors.com/t/XEHnW2Opq2jUl2T2CxpUSKtPXls=/1920x/article-new/2026/12/claude-widgets-ios.jpg"
   },
   "google-limits-ai-tools-gmail-drive-data": {
-    "src": null,
-    "error": "the site answered 403 Forbidden",
-    "page": "https://www.newsbytesapp.com/news/science/google-sets-new-ai-access-rules-for-gmail-and-drive/tldr",
-    "wanted": ""
+    "src": "assets/img/news/google-limits-ai-tools-gmail-drive-data.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "5175401a",
+    "page": "https://propakistani.pk/2026/12/17/google-will-stop-ai-agents-from-keeping-notes-on-your-gmail-and-drive-for-over-30-days/",
+    "wanted": "https://propakistani.pk/wp-content/uploads/2026/12/google-ai-agents-gmail-drive-workspace.jpg",
+    "image": "https://propakistani.pk/wp-content/uploads/2026/12/google-ai-agents-gmail-drive-workspace.jpg"
   }
 };
