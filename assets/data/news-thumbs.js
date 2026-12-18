@@ -1,13 +1,13 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "6d79022c85bc73ea",
+  "_for": "7deac8f7cf2a3b39",
   "heygen-identity-vault-consent-video-avatars": {
     "src": "assets/img/news/heygen-identity-vault-consent-video-avatars.jpg",
     "w": 960,
-    "h": 499,
-    "v": "a7793cd0",
-    "page": "https://www.theverge.com/ai-artificial-intelligence/1058093/heygen-says-it-will-now-block-other-people-from-generating-ai-avatars-with-your-face",
+    "h": 540,
+    "v": "04face77",
+    "page": "https://www.heygen.com/identity-vault",
     "wanted": "",
-    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/01/verge-placeholder_f212b3.png?quality=90&strip=all&crop=0,0.13712291199202,100,99.725754176016"
+    "image": "https://cdn.sanity.io/images/pdhqcmb1/production/b40fc975e46feca45c258e2f768f27606aee5dc5-1444x812.png?fit=max&fm=png"
   },
   "claude-voice-tasks-quick-write-dictation": {
     "src": "assets/img/news/claude-voice-tasks-quick-write-dictation.jpg",
