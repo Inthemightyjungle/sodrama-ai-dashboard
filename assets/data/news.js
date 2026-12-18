@@ -6,9 +6,9 @@ window.SD_NEWS = {
       "kind": "update",
       "category": "Video",
       "title": "HeyGen now blocks AI avatars of a real face unless that person records consent",
-      "summary": "Identity Vault, rolling out over the next few weeks, checks uploaded faces against people who have verified themselves. To make an avatar of a colleague, client or talent, they must read a code on camera. Plan that step early.",
-      "source": "The Verge",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1058093/heygen-says-it-will-now-block-other-people-from-generating-ai-avatars-with-your-face",
+      "summary": "Identity Vault, rolling out over the next few weeks, checks uploaded faces against people who have verified themselves. To make an avatar of a host, client or colleague, they must record consent on camera. A signed form won't do.",
+      "source": "HeyGen",
+      "url": "https://www.heygen.com/identity-vault",
       "date": "2026-12-17"
     },
     {
