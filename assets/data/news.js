@@ -1,15 +1,15 @@
 window.SD_NEWS = {
-  "updated": "2026-12-19T06:47:00+08:00",
+  "updated": "2026-12-19T06:50:00+08:00",
   "stories": [
     {
-      "id": "heygen-identity-vault-consent-video-avatars",
+      "id": "youtube-music-ai-label-now-playing",
       "kind": "update",
-      "category": "Video",
-      "title": "HeyGen now blocks AI avatars of a real face unless that person records consent",
-      "summary": "Identity Vault, rolling out over the next few weeks, checks uploaded faces against people who have verified themselves. To make an avatar of a host, client or colleague, they must record consent on camera. A signed form won't do.",
-      "source": "HeyGen",
-      "url": "https://heygen.noticeable.news/publications/introducing-identity-vault",
-      "date": "2026-12-17"
+      "category": "Music",
+      "title": "YouTube Music starts showing an AI label on AI-generated songs",
+      "summary": "A small AI tag now appears beside the artist name on the now-playing screen. Not every AI track is tagged yet and there is no filter. Check for the tag when choosing music for a video, but a missing tag proves nothing.",
+      "source": "9to5Google",
+      "url": "https://9to5google.com/2026/12/16/youtube-music-finally-makes-it-possible-to-identify-ai-generated-music-but-we-really-just-want-to-remove-it-entirely/",
+      "date": "2026-12-16"
     },
     {
       "id": "claude-voice-tasks-quick-write-dictation",
@@ -22,16 +22,6 @@ window.SD_NEWS = {
       "date": "2026-12-17"
     },
     {
-      "id": "youtube-music-ai-label-now-playing",
-      "kind": "update",
-      "category": "Music",
-      "title": "YouTube Music starts showing an AI label on AI-generated songs",
-      "summary": "A small AI tag now appears beside the artist name on the now-playing screen. Not every AI track is tagged yet and there is no filter. Check for the tag when choosing music for a video, but a missing tag proves nothing.",
-      "source": "9to5Google",
-      "url": "https://9to5google.com/2026/12/16/youtube-music-finally-makes-it-possible-to-identify-ai-generated-music-but-we-really-just-want-to-remove-it-entirely/",
-      "date": "2026-12-16"
-    },
-    {
       "id": "gemini-live-1-tasks-while-you-talk",
       "kind": "update",
       "category": "Voice",
@@ -40,6 +30,17 @@ window.SD_NEWS = {
       "source": "Google",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
       "date": "2026-12-16"
+    },
+    {
+      "id": "heygen-identity-vault-consent-video-avatars",
+      "kind": "update",
+      "category": "Video",
+      "title": "HeyGen now blocks AI avatars of a real face unless that person records consent",
+      "summary": "Identity Vault, rolling out over the next few weeks, checks uploaded faces against people who have verified themselves. To make an avatar of a host, client or colleague, they must record consent on camera. A signed form won't do.",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1058093/heygen-says-it-will-now-block-other-people-from-generating-ai-avatars-with-your-face",
+      "date": "2026-12-17",
+      "thumb": "none"
     },
     {
       "id": "gpt-astra-reads-handwriting-from-pen-video",
