@@ -1,56 +1,55 @@
 window.SD_NEWS = {
-  "updated": "2026-12-18T06:53:00+08:00",
+  "updated": "2026-12-19T06:47:00+08:00",
   "stories": [
     {
-      "id": "meta-muse-video-2-30-second-clips-with-sound",
+      "id": "heygen-identity-vault-consent-video-avatars",
       "kind": "update",
       "category": "Video",
-      "title": "Meta's Muse Video 2 makes 30-second clips with sound and edits them when you ask",
-      "summary": "Out since 16 Dec in the Muse app and Meta's API. Type a prompt for a clip of up to 30 seconds with matching audio, ask for changes, then join clips into a longer video. Output carries a Content Seal watermark. No country list yet.",
-      "source": "Engadget",
-      "url": "https://www.engadget.com/2348799/muse-can-now-create-and-edit-longer-videos/",
-      "date": "2026-12-16"
+      "title": "HeyGen now blocks AI avatars of a real face unless that person records consent",
+      "summary": "Identity Vault, rolling out over the next few weeks, checks uploaded faces against people who have verified themselves. To make an avatar of a colleague, client or talent, they must read a code on camera. Plan that step early.",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1058093/heygen-says-it-will-now-block-other-people-from-generating-ai-avatars-with-your-face",
+      "date": "2026-12-17"
     },
     {
-      "id": "gemini-notebook-immersive-audio-overviews",
-      "kind": "update",
-      "category": "Audio",
-      "title": "Gemini Notebook can now turn your notes into an audio show with music and several voices",
-      "summary": "Immersive Audio Overviews, a beta in Gemini Notebook (the former NotebookLM), build a show from your sources with music, sound effects and up to 10 speakers. Arriving over the coming weeks. Check the facts: it can make mistakes.",
-      "source": "9to5Google",
-      "url": "https://9to5google.com/2026/12/16/gemini-notebook-immersive-audio-overviews/",
-      "date": "2026-12-16"
-    },
-    {
-      "id": "bafta-production-guild-aimici-ai-disclosure-standard",
-      "kind": "update",
-      "category": "Industry",
-      "title": "BAFTA and UK production bodies start work on a standard for declaring AI use on screen",
-      "summary": "AIMICI, the Production Guild UK and BAFTA will turn AIMICI's AI disclosure standard into a framework that can be checked, covering copyright, consent, human oversight and provenance. No dates yet. Worth logging the AI you use.",
-      "source": "TVBEurope",
-      "url": "https://www.tvbeurope.com/artificial-intelligence/new-standard-aims-to-bring-ai-transparency-to-film-and-tv-production",
-      "date": "2026-12-16"
-    },
-    {
-      "id": "claude-builds-home-screen-widgets",
+      "id": "claude-voice-tasks-quick-write-dictation",
       "kind": "update",
       "category": "Assistants",
-      "title": "Claude can now build custom home screen widgets for iPhone and Android from a description",
-      "summary": "Describe the widget and Claude builds it, with live data from one connected app or approved websites. Beta on Pro, Max and Ultra plans; needs iOS 26.4 or Android 12. Widgets count towards your usage limit.",
-      "source": "MacRumors",
-      "url": "https://www.macrumors.com/2026/12/14/claude-custom-home-screen-widgets-iphone/",
-      "date": "2026-12-14"
+      "title": "Claude now takes spoken tasks and types what you dictate into other apps",
+      "summary": "Ask Claude aloud for a document, deck or spreadsheet and keep talking while it works (Pro, Max, Ultra, Team). Dictation and Quick Write on Mac, Windows and Linux turn speech into text or a draft reply, on Free plans too.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
+      "date": "2026-12-17"
     },
     {
-      "id": "google-limits-ai-tools-gmail-drive-data",
+      "id": "youtube-music-ai-label-now-playing",
+      "kind": "update",
+      "category": "Music",
+      "title": "YouTube Music starts showing an AI label on AI-generated songs",
+      "summary": "A small AI tag now appears beside the artist name on the now-playing screen. Not every AI track is tagged yet and there is no filter. Check for the tag when choosing music for a video, but a missing tag proves nothing.",
+      "source": "9to5Google",
+      "url": "https://9to5google.com/2026/12/16/youtube-music-finally-makes-it-possible-to-identify-ai-generated-music-but-we-really-just-want-to-remove-it-entirely/",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "gemini-live-1-tasks-while-you-talk",
+      "kind": "update",
+      "category": "Voice",
+      "title": "Gemini Live gets a new voice model that carries on with tasks while you talk",
+      "summary": "Gemini Live 1 is rolling out in the Gemini mobile app: more natural speech, and it can act on what you show it or finish a job after you hang up. A second model that listens and speaks at once is in Google AI Studio only.",
+      "source": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "gpt-astra-reads-handwriting-from-pen-video",
       "kind": "caution",
       "category": "Privacy",
-      "title": "Google to limit what outside AI tools can keep from your Gmail and Drive",
-      "summary": "From 1 Feb 2027, AI tools connected to Gmail, Drive or Calendar may not keep notes or profiles built from your data beyond 30 days, or train on it. Check which tools can reach your Google account and remove any you don't use.",
-      "source": "ProPakistani",
-      "url": "https://propakistani.pk/2026/12/17/google-will-stop-ai-agents-from-keeping-notes-on-your-gmail-and-drive-for-over-30-days/",
-      "date": "2026-12-17",
-      "image": "https://propakistani.pk/wp-content/uploads/2026/12/google-ai-agents-gmail-drive-workspace.jpg"
+      "title": "Tests show ChatGPT's new model can read handwriting from video of a moving pen",
+      "summary": "heise gave GPT-6.3 Astra six clips of people writing with the page out of view; it got all six texts right. It now refuses to guess phone PINs. Lesson: never write or type passwords or codes on camera, in calls or on set.",
+      "source": "heise online",
+      "url": "https://www.heise.de/en/news/Fact-check-OpenAI-s-new-Astra-model-recognizes-writing-without-seeing-it-11566751.html",
+      "date": "2026-12-18"
     }
   ]
 };
