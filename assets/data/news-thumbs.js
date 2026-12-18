@@ -1,10 +1,13 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "f4ae4803a362457b",
-  "heygen-identity-vault-consent-video-avatars": {
-    "src": null,
-    "error": "ValueError: the page has no preview image",
-    "page": "https://heygen.noticeable.news/publications/introducing-identity-vault",
-    "wanted": ""
+  "_for": "7fe0eb54c18d615e",
+  "youtube-music-ai-label-now-playing": {
+    "src": "assets/img/news/youtube-music-ai-label-now-playing.jpg",
+    "w": 960,
+    "h": 502,
+    "v": "e3e6408c",
+    "page": "https://9to5google.com/2026/12/16/youtube-music-finally-makes-it-possible-to-identify-ai-generated-music-but-we-really-just-want-to-remove-it-entirely/",
+    "wanted": "",
+    "image": "https://9to5google.com/wp-content/uploads/sites/4/2026/12/youtube-music-ai-label.jpg?quality=82&strip=all&resize=1200,628"
   },
   "claude-voice-tasks-quick-write-dictation": {
     "src": "assets/img/news/claude-voice-tasks-quick-write-dictation.jpg",
@@ -15,15 +18,6 @@ window.SD_NEWS_THUMBS = {
     "wanted": "",
     "image": "https://techcrunch.com/wp-content/uploads/2026/12/Claude_Voice_Work.jpeg?resize=1200,675"
   },
-  "youtube-music-ai-label-now-playing": {
-    "src": "assets/img/news/youtube-music-ai-label-now-playing.jpg",
-    "w": 960,
-    "h": 502,
-    "v": "e3e6408c",
-    "page": "https://9to5google.com/2026/12/16/youtube-music-finally-makes-it-possible-to-identify-ai-generated-music-but-we-really-just-want-to-remove-it-entirely/",
-    "wanted": "",
-    "image": "https://9to5google.com/wp-content/uploads/sites/4/2026/12/youtube-music-ai-label.jpg?quality=82&strip=all&resize=1200,628"
-  },
   "gemini-live-1-tasks-while-you-talk": {
     "src": "assets/img/news/gemini-live-1-tasks-while-you-talk.jpg",
     "w": 960,
@@ -32,6 +26,10 @@ window.SD_NEWS_THUMBS = {
     "page": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
     "wanted": "",
     "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-duplex-1-and-gemini-live-1-bundle.width-1300_xoCI79j.png"
+  },
+  "heygen-identity-vault-consent-video-avatars": {
+    "src": null,
+    "note": "thumbnail switched off for this story"
   },
   "gpt-astra-reads-handwriting-from-pen-video": {
     "src": "assets/img/news/gpt-astra-reads-handwriting-from-pen-video.jpg",
