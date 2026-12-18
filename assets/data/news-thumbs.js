@@ -1,48 +1,48 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "9f06080f90accbb1",
-  "meta-muse-video-2-30-second-clips-with-sound": {
-    "src": "assets/img/news/meta-muse-video-2-30-second-clips-with-sound.jpg",
+  "_for": "6d79022c85bc73ea",
+  "heygen-identity-vault-consent-video-avatars": {
+    "src": "assets/img/news/heygen-identity-vault-consent-video-avatars.jpg",
     "w": 960,
-    "h": 539,
-    "v": "da6def75",
-    "page": "https://www.engadget.com/2348799/muse-can-now-create-and-edit-longer-videos/",
+    "h": 499,
+    "v": "a7793cd0",
+    "page": "https://www.theverge.com/ai-artificial-intelligence/1058093/heygen-says-it-will-now-block-other-people-from-generating-ai-avatars-with-your-face",
     "wanted": "",
-    "image": "https://www.engadget.com/img/gallery/muse-can-now-create-and-edit-longer-videos/l-intro-1797464736.jpg"
+    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/01/verge-placeholder_f212b3.png?quality=90&strip=all&crop=0,0.13712291199202,100,99.725754176016"
   },
-  "gemini-notebook-immersive-audio-overviews": {
-    "src": "assets/img/news/gemini-notebook-immersive-audio-overviews.jpg",
+  "claude-voice-tasks-quick-write-dictation": {
+    "src": "assets/img/news/claude-voice-tasks-quick-write-dictation.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "d76931ec",
+    "page": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
+    "wanted": "",
+    "image": "https://techcrunch.com/wp-content/uploads/2026/12/Claude_Voice_Work.jpeg?resize=1200,675"
+  },
+  "youtube-music-ai-label-now-playing": {
+    "src": "assets/img/news/youtube-music-ai-label-now-playing.jpg",
     "w": 960,
     "h": 502,
-    "v": "8171f620",
-    "page": "https://9to5google.com/2026/12/16/gemini-notebook-immersive-audio-overviews/",
+    "v": "e3e6408c",
+    "page": "https://9to5google.com/2026/12/16/youtube-music-finally-makes-it-possible-to-identify-ai-generated-music-but-we-really-just-want-to-remove-it-entirely/",
     "wanted": "",
-    "image": "https://9to5google.com/wp-content/uploads/sites/4/2026/12/Gemini-Notebook-Immersive-Audio-Overviews.jpg?quality=82&strip=all&resize=1200,628"
+    "image": "https://9to5google.com/wp-content/uploads/sites/4/2026/12/youtube-music-ai-label.jpg?quality=82&strip=all&resize=1200,628"
   },
-  "bafta-production-guild-aimici-ai-disclosure-standard": {
-    "src": "assets/img/news/bafta-production-guild-aimici-ai-disclosure-standard.jpg",
+  "gemini-live-1-tasks-while-you-talk": {
+    "src": "assets/img/news/gemini-live-1-tasks-while-you-talk.jpg",
     "w": 960,
     "h": 540,
-    "v": "4c23f8a7",
-    "page": "https://www.tvbeurope.com/artificial-intelligence/new-standard-aims-to-bring-ai-transparency-to-film-and-tv-production",
+    "v": "d00c232e",
+    "page": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
     "wanted": "",
-    "image": "https://www.tvbeurope.com/wp-content/uploads/2020/10/artificial-intelligence-scaled.jpg"
+    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-duplex-1-and-gemini-live-1-bundle.width-1300_xoCI79j.png"
   },
-  "claude-builds-home-screen-widgets": {
-    "src": "assets/img/news/claude-builds-home-screen-widgets.jpg",
+  "gpt-astra-reads-handwriting-from-pen-video": {
+    "src": "assets/img/news/gpt-astra-reads-handwriting-from-pen-video.jpg",
     "w": 960,
-    "h": 540,
-    "v": "05fb96c5",
-    "page": "https://www.macrumors.com/2026/12/14/claude-custom-home-screen-widgets-iphone/",
+    "h": 486,
+    "v": "0c5a9ad0",
+    "page": "https://www.heise.de/en/news/Fact-check-OpenAI-s-new-Astra-model-recognizes-writing-without-seeing-it-11566751.html",
     "wanted": "",
-    "image": "https://images.macrumors.com/t/XEHnW2Opq2jUl2T2CxpUSKtPXls=/1920x/article-new/2026/12/claude-widgets-ios.jpg"
-  },
-  "google-limits-ai-tools-gmail-drive-data": {
-    "src": "assets/img/news/google-limits-ai-tools-gmail-drive-data.jpg",
-    "w": 960,
-    "h": 540,
-    "v": "5175401a",
-    "page": "https://propakistani.pk/2026/12/17/google-will-stop-ai-agents-from-keeping-notes-on-your-gmail-and-drive-for-over-30-days/",
-    "wanted": "https://propakistani.pk/wp-content/uploads/2026/12/google-ai-agents-gmail-drive-workspace.jpg",
-    "image": "https://propakistani.pk/wp-content/uploads/2026/12/google-ai-agents-gmail-drive-workspace.jpg"
+    "image": "https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/2/2/6/5/9/Screenshot_2026-12-18_161227-02f3d6dbf551ac76.png?func=bound&height=1200&org_if_sml=1&q=85&width=1200"
   }
 };
