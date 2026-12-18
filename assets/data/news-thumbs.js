@@ -1,13 +1,10 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "7deac8f7cf2a3b39",
+  "_for": "f4ae4803a362457b",
   "heygen-identity-vault-consent-video-avatars": {
-    "src": "assets/img/news/heygen-identity-vault-consent-video-avatars.jpg",
-    "w": 960,
-    "h": 540,
-    "v": "04face77",
-    "page": "https://www.heygen.com/identity-vault",
-    "wanted": "",
-    "image": "https://cdn.sanity.io/images/pdhqcmb1/production/b40fc975e46feca45c258e2f768f27606aee5dc5-1444x812.png?fit=max&fm=png"
+    "src": null,
+    "error": "ValueError: the page has no preview image",
+    "page": "https://heygen.noticeable.news/publications/introducing-identity-vault",
+    "wanted": ""
   },
   "claude-voice-tasks-quick-write-dictation": {
     "src": "assets/img/news/claude-voice-tasks-quick-write-dictation.jpg",
