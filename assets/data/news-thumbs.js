@@ -1,10 +1,13 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "0a69d3bbbfa4f8bb",
+  "_for": "3471701aacd24500",
   "capcut-massive-three-ai-assisted-christmas-specials": {
-    "src": null,
-    "error": "ValueError: more than 15 MB",
-    "page": "https://www.capcut.com/newsroom/capcut-massive",
-    "wanted": ""
+    "src": "assets/img/news/capcut-massive-three-ai-assisted-christmas-specials.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "ac4779fa",
+    "page": "https://www.awn.com/news/3-free-ai-assisted-christmas-specials-massive-capcut-hit-roku",
+    "wanted": "",
+    "image": "https://www.awn.com/sites/default/files/styles/og_1200/public/image/attached/1082073-roku1-1280.jpg?itok=W3TujqkM"
   },
   "chatgpt-voice-live-video-screen-sharing": {
     "src": "assets/img/news/chatgpt-voice-live-video-screen-sharing.jpg",
