@@ -1,43 +1,45 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "7fe0eb54c18d615e",
-  "youtube-music-ai-label-now-playing": {
-    "src": "assets/img/news/youtube-music-ai-label-now-playing.jpg",
-    "w": 960,
-    "h": 502,
-    "v": "e3e6408c",
-    "page": "https://9to5google.com/2026/12/16/youtube-music-finally-makes-it-possible-to-identify-ai-generated-music-but-we-really-just-want-to-remove-it-entirely/",
-    "wanted": "",
-    "image": "https://9to5google.com/wp-content/uploads/sites/4/2026/12/youtube-music-ai-label.jpg?quality=82&strip=all&resize=1200,628"
-  },
-  "claude-voice-tasks-quick-write-dictation": {
-    "src": "assets/img/news/claude-voice-tasks-quick-write-dictation.jpg",
-    "w": 960,
-    "h": 540,
-    "v": "d76931ec",
-    "page": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
-    "wanted": "",
-    "image": "https://techcrunch.com/wp-content/uploads/2026/12/Claude_Voice_Work.jpeg?resize=1200,675"
-  },
-  "gemini-live-1-tasks-while-you-talk": {
-    "src": "assets/img/news/gemini-live-1-tasks-while-you-talk.jpg",
-    "w": 960,
-    "h": 540,
-    "v": "d00c232e",
-    "page": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
-    "wanted": "",
-    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-duplex-1-and-gemini-live-1-bundle.width-1300_xoCI79j.png"
-  },
-  "heygen-identity-vault-consent-video-avatars": {
+  "_for": "0a69d3bbbfa4f8bb",
+  "capcut-massive-three-ai-assisted-christmas-specials": {
     "src": null,
-    "note": "thumbnail switched off for this story"
+    "error": "ValueError: more than 15 MB",
+    "page": "https://www.capcut.com/newsroom/capcut-massive",
+    "wanted": ""
   },
-  "gpt-astra-reads-handwriting-from-pen-video": {
-    "src": "assets/img/news/gpt-astra-reads-handwriting-from-pen-video.jpg",
+  "chatgpt-voice-live-video-screen-sharing": {
+    "src": "assets/img/news/chatgpt-voice-live-video-screen-sharing.jpg",
     "w": 960,
-    "h": 486,
-    "v": "0c5a9ad0",
-    "page": "https://www.heise.de/en/news/Fact-check-OpenAI-s-new-Astra-model-recognizes-writing-without-seeing-it-11566751.html",
+    "h": 540,
+    "v": "9b5b7556",
+    "page": "https://openai.com/index/introducing-gpt-live-1-2/",
     "wanted": "",
-    "image": "https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/2/2/6/5/9/Screenshot_2026-12-18_161227-02f3d6dbf551ac76.png?func=bound&height=1200&org_if_sml=1&q=85&width=1200"
+    "image": "https://images.ctfassets.net/kftzwdyauwt9/6ovMGFKAgBbIuf1Mm3ScD0/1df26d1f3c8dad304b3451ec3dee6e3f/chatgpt-voice-cup-social.png?w=1600&h=900&fit=fill"
+  },
+  "chatgpt-for-marketing-plugin-canva-adobe-hubspot": {
+    "src": "assets/img/news/chatgpt-for-marketing-plugin-canva-adobe-hubspot.jpg",
+    "w": 960,
+    "h": 720,
+    "v": "07467fa5",
+    "page": "https://www.cmswire.com/digital-marketing/openai-launches-chatgpt-for-marketing-with-plugin-for-hubspot-canva-and-more/",
+    "wanted": "",
+    "image": "https://www.cmswire.com/-/media/1819eab65a09453cbf973bdb9bc6d230.ashx?mw=1200"
+  },
+  "risingjoy-sockets-manga-vertical-micro-anime": {
+    "src": "assets/img/news/risingjoy-sockets-manga-vertical-micro-anime.jpg",
+    "w": 620,
+    "h": 349,
+    "v": "cfc54b0c",
+    "page": "https://www.c21media.net/news/risingjoy-allies-with-japanese-data-firm-sockets-to-create-vertical-anime",
+    "wanted": "",
+    "image": "https://cdn.c21media.net/wp-content/uploads/2026/12/risingjoy-micro-anime.jpg"
+  },
+  "fake-meta-muse-apps-app-store-facebook-logins": {
+    "src": "assets/img/news/fake-meta-muse-apps-app-store-facebook-logins.jpg",
+    "w": 900,
+    "h": 470,
+    "v": "af356638",
+    "page": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
+    "wanted": "",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjwoo4Wap-jwbcwy1IStNORHtrjfliSjkLrvdKoOZqfdkJCcMMbxAtjht0QEt5aD-3CUw2cKFgQEBGR6_UJ0ECE_K2mygff9o5wnkkaTnDz9jfM7lhGJ2dwfjHj3xP-L7TEESsFHNb7ighp6pICPDj66UMQeHl5hNmIVOgTJzFyHXQi8HUpidty6rS0w0E/s1700-nu-rw-lo-l85-e365/muse-agen.png"
   }
 };
