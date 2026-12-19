@@ -7,9 +7,9 @@ window.SD_NEWS = {
       "category": "Animation",
       "title": "Three 22-minute Christmas cartoons made with CapCut's AI tools stream free on 24 Dec",
       "summary": "MASSIVE Studios made them with over 50 artists, writers, actors and musicians, using CapCut's editing and generation tools to fit a short schedule and budget. Free on Roku and Fairground TV from Christmas Eve, where available.",
-      "source": "CapCut",
-      "url": "https://www.capcut.com/newsroom/capcut-massive",
-      "date": "2026-12-17"
+      "source": "Animation World Network",
+      "url": "https://www.awn.com/news/3-free-ai-assisted-christmas-specials-massive-capcut-hit-roku",
+      "date": "2026-12-16"
     },
     {
       "id": "chatgpt-voice-live-video-screen-sharing",
