@@ -1,48 +1,45 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "3471701aacd24500",
-  "capcut-massive-three-ai-assisted-christmas-specials": {
-    "src": "assets/img/news/capcut-massive-three-ai-assisted-christmas-specials.jpg",
+  "_for": "ffefb97e6e9fb2d1",
+  "google-flow-agent-60-second-multi-shot-video": {
+    "src": "assets/img/news/google-flow-agent-60-second-multi-shot-video.jpg",
     "w": 960,
     "h": 540,
-    "v": "ac4779fa",
-    "page": "https://www.awn.com/news/3-free-ai-assisted-christmas-specials-massive-capcut-hit-roku",
+    "v": "88750d7a",
+    "page": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
     "wanted": "",
-    "image": "https://www.awn.com/sites/default/files/styles/og_1200/public/image/attached/1082073-roku1-1280.jpg?itok=W3TujqkM"
+    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/GoogleFlowAgent_BlogHero_FINAL_2784x1566.width-1300.png"
   },
-  "chatgpt-voice-live-video-screen-sharing": {
-    "src": "assets/img/news/chatgpt-voice-live-video-screen-sharing.jpg",
+  "adobe-generative-ai-off-switch-photoshop-lightroom": {
+    "src": "assets/img/news/adobe-generative-ai-off-switch-photoshop-lightroom.jpg",
     "w": 960,
+    "h": 502,
+    "v": "d5af2d73",
+    "page": "https://www.macrumors.com/2026/12/16/adobe-disable-generative-ai/",
+    "wanted": "",
+    "image": "https://images.macrumors.com/t/S5GgYVcBKcSHOm0hiynj8voBVeE=/2000x/article-new/2026/12/adobe-generative-ai-toggle.jpg"
+  },
+  "gemini-helium-replaces-hydrogen-gemini-app": {
+    "src": "assets/img/news/gemini-helium-replaces-hydrogen-gemini-app.jpg",
+    "w": 960,
+    "h": 502,
+    "v": "1d79f24f",
+    "page": "https://9to5google.com/2026/12/18/gemini-helium/",
+    "wanted": "",
+    "image": "https://9to5google.com/wp-content/uploads/sites/4/2026/12/Gemini-Helium-cover2.jpg?quality=82&strip=all&resize=1200,628"
+  },
+  "bytedance-seedance-2-6-video-editing-extension": {
+    "src": "assets/img/news/bytedance-seedance-2-6-video-editing-extension.jpg",
+    "w": 540,
     "h": 540,
-    "v": "9b5b7556",
-    "page": "https://openai.com/index/introducing-gpt-live-1-2/",
+    "v": "e439fba2",
+    "page": "https://technode.com/2026/12/16/bytedance-launches-seedance-2-6-with-improved-video-editing-and-extension/",
     "wanted": "",
-    "image": "https://images.ctfassets.net/kftzwdyauwt9/6ovMGFKAgBbIuf1Mm3ScD0/1df26d1f3c8dad304b3451ec3dee6e3f/chatgpt-voice-cup-social.png?w=1600&h=900&fit=fill"
+    "image": "https://i0.wp.com/technode.com/wp-content/uploads/2021/08/technode-news-feed-1-1.png?fit=540%2C540&ssl=1"
   },
-  "chatgpt-for-marketing-plugin-canva-adobe-hubspot": {
-    "src": "assets/img/news/chatgpt-for-marketing-plugin-canva-adobe-hubspot.jpg",
-    "w": 960,
-    "h": 720,
-    "v": "07467fa5",
-    "page": "https://www.cmswire.com/digital-marketing/openai-launches-chatgpt-for-marketing-with-plugin-for-hubspot-canva-and-more/",
-    "wanted": "",
-    "image": "https://www.cmswire.com/-/media/1819eab65a09453cbf973bdb9bc6d230.ashx?mw=1200"
-  },
-  "risingjoy-sockets-manga-vertical-micro-anime": {
-    "src": "assets/img/news/risingjoy-sockets-manga-vertical-micro-anime.jpg",
-    "w": 620,
-    "h": 349,
-    "v": "cfc54b0c",
-    "page": "https://www.c21media.net/news/risingjoy-allies-with-japanese-data-firm-sockets-to-create-vertical-anime",
-    "wanted": "",
-    "image": "https://cdn.c21media.net/wp-content/uploads/2026/12/risingjoy-micro-anime.jpg"
-  },
-  "fake-meta-muse-apps-app-store-facebook-logins": {
-    "src": "assets/img/news/fake-meta-muse-apps-app-store-facebook-logins.jpg",
-    "w": 900,
-    "h": 470,
-    "v": "af356638",
-    "page": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
-    "wanted": "",
-    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjwoo4Wap-jwbcwy1IStNORHtrjfliSjkLrvdKoOZqfdkJCcMMbxAtjht0QEt5aD-3CUw2cKFgQEBGR6_UJ0ECE_K2mygff9o5wnkkaTnDz9jfM7lhGJ2dwfjHj3xP-L7TEESsFHNb7ighp6pICPDj66UMQeHl5hNmIVOgTJzFyHXQi8HUpidty6rS0w0E/s1700-nu-rw-lo-l85-e365/muse-agen.png"
+  "deepfake-video-calls-fake-help-lines-scams": {
+    "src": null,
+    "error": "the site answered 403 Forbidden",
+    "page": "https://securityboulevard.com/2026/12/a-video-call-no-longer-proves-who-youre-talking-to-how-to-spot-this-seasons-ai-scams/",
+    "wanted": ""
   }
 };
