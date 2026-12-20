@@ -1,55 +1,55 @@
 window.SD_NEWS = {
-  "updated": "2026-12-20T06:50:39+08:00",
+  "updated": "2026-12-21T06:48:54+08:00",
   "stories": [
     {
-      "id": "capcut-massive-three-ai-assisted-christmas-specials",
+      "id": "google-flow-agent-60-second-multi-shot-video",
       "kind": "update",
-      "category": "Animation",
-      "title": "Three 22-minute Christmas cartoons made with CapCut's AI tools stream free on 24 Dec",
-      "summary": "MASSIVE Studios made them with over 50 artists, writers, actors and musicians, using CapCut's editing and generation tools to fit a short schedule and budget. Free on Roku and Fairground TV from Christmas Eve, where available.",
-      "source": "Animation World Network",
-      "url": "https://www.awn.com/news/3-free-ai-assisted-christmas-specials-massive-capcut-hit-roku",
+      "category": "Video",
+      "title": "Google's Flow agent plans, makes, scores and edits a 60-second video in one chat",
+      "summary": "It writes the shot list, makes the pictures, adds voiceover, music and motion graphics, and resizes for 16:9, 9:16 and 1:1. Early access is for Google AI Ultra subscribers on desktop; wider access is due in early 2027.",
+      "source": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "adobe-generative-ai-off-switch-photoshop-lightroom",
+      "kind": "update",
+      "category": "Creative tools",
+      "title": "Photoshop and Lightroom get one switch that turns off every generative AI tool",
+      "summary": "With it off, Generative Fill, Expand and Remove are disabled, while Select Subject and other non-generative tools still work. Useful on jobs where generative AI is not allowed. Illustrator and InDesign follow in January.",
+      "source": "MacRumors",
+      "url": "https://www.macrumors.com/2026/12/16/adobe-disable-generative-ai/",
       "date": "2026-12-16"
     },
     {
-      "id": "chatgpt-voice-live-video-screen-sharing",
+      "id": "gemini-helium-replaces-hydrogen-gemini-app",
       "kind": "update",
       "category": "Assistants",
-      "title": "ChatGPT's voice mode can now watch your camera or phone screen while it talks",
-      "summary": "The new GPT-Live-1.2 voice model adds live video and screen sharing on iPhone and Android for Plus, Pro, Business and Enterprise plans. The camera is on only when you switch it on. Check what is on screen before you share.",
-      "source": "OpenAI",
-      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "title": "Google's Gemini app moves to a faster model, Helium, a month after Hydrogen",
+      "summary": "Google says Helium replies faster, uses fresher information and handles multi-step tasks better. AI Pro and Ultra subscribers get it worldwide and free users reach it through Auto. It is also coming to Google Workspace apps.",
+      "source": "9to5Google",
+      "url": "https://9to5google.com/2026/12/18/gemini-helium/",
       "date": "2026-12-18"
     },
     {
-      "id": "chatgpt-for-marketing-plugin-canva-adobe-hubspot",
+      "id": "bytedance-seedance-2-6-video-editing-extension",
       "kind": "update",
-      "category": "Marketing",
-      "title": "ChatGPT for Marketing links ChatGPT to Canva, Adobe, HubSpot and other campaign tools",
-      "summary": "OpenAI's new Marketing plugin draws on brand guides, research and past campaigns to help with briefs, emails, ads, video and results. Availability varies by plan and region. Get approval before connecting any company account.",
-      "source": "CMSWire",
-      "url": "https://www.cmswire.com/digital-marketing/openai-launches-chatgpt-for-marketing-with-plugin-for-hubspot-canva-and-more/",
-      "date": "2026-12-18"
+      "category": "Video",
+      "title": "ByteDance's Seedance 2.6 video model gets better at editing and extending clips",
+      "summary": "Shown in Shanghai in full and faster Flash versions, it promises steadier motion, closer prompt following and more consistency from shot to shot. Check the Approved tools list before trying it on company work.",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/12/16/bytedance-launches-seedance-2-6-with-improved-video-editing-and-extension/",
+      "date": "2026-12-16"
     },
     {
-      "id": "risingjoy-sockets-manga-vertical-micro-anime",
-      "kind": "update",
-      "category": "Microdrama",
-      "title": "Singapore's RisingJoy teams up with Japan's Sockets to turn manga into vertical anime",
-      "summary": "They will use Sockets' audience data to pick manga and light novels to adapt, with first titles due abroad in 2027. RisingJoy is already using AI to make 30 vertical anime series by the end of March.",
-      "source": "C21Media",
-      "url": "https://www.c21media.net/news/risingjoy-allies-with-japanese-data-firm-sockets-to-create-vertical-anime",
-      "date": "2026-12-17"
-    },
-    {
-      "id": "fake-meta-muse-apps-app-store-facebook-logins",
+      "id": "deepfake-video-calls-fake-help-lines-scams",
       "kind": "caution",
       "category": "Scam",
-      "title": "Five fake Meta Muse apps on Apple's App Store stole Facebook logins, even with 2FA on",
-      "summary": "They passed review as AI helpers, then showed a Facebook sign-in and kept the session. Apple has removed them. If you run a page or ad account: check the publisher is Meta, and never log in to Facebook inside another app.",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
-      "date": "2026-12-19"
+      "title": "A live video call no longer proves who you are talking to, scam warning says",
+      "summary": "Scammers now swap faces and clone voices on live calls, and plant fake helpline numbers in search results. Hang up and call back on a number you already have. Get a second approver for any payment or bank-detail change.",
+      "source": "Security Boulevard",
+      "url": "https://securityboulevard.com/2026/12/a-video-call-no-longer-proves-who-youre-talking-to-how-to-spot-this-seasons-ai-scams/",
+      "date": "2026-12-18"
     }
   ]
 };
