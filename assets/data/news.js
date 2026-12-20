@@ -1,5 +1,5 @@
 window.SD_NEWS = {
-  "updated": "2026-12-21T06:48:54+08:00",
+  "updated": "2026-12-21T06:50:31+08:00",
   "stories": [
     {
       "id": "google-flow-agent-60-second-multi-shot-video",
@@ -32,24 +32,24 @@ window.SD_NEWS = {
       "date": "2026-12-18"
     },
     {
-      "id": "bytedance-seedance-2-6-video-editing-extension",
+      "id": "seedance-2-6-video-model-editing-extension",
       "kind": "update",
       "category": "Video",
       "title": "ByteDance's Seedance 2.6 video model gets better at editing and extending clips",
-      "summary": "Shown in Shanghai in full and faster Flash versions, it promises steadier motion, closer prompt following and more consistency from shot to shot. Check the Approved tools list before trying it on company work.",
-      "source": "TechNode",
-      "url": "https://technode.com/2026/12/16/bytedance-launches-seedance-2-6-with-improved-video-editing-and-extension/",
+      "summary": "It can change movement or scene details in existing footage, and continue a clip while keeping characters and style consistent. It comes in full and faster Flash versions. Check the Approved tools list before using it for work.",
+      "source": "Pandaily",
+      "url": "https://pandaily.com/bytedance-volcano-engine-seedance-2-6-video-model-editing-extension",
       "date": "2026-12-16"
     },
     {
-      "id": "deepfake-video-calls-fake-help-lines-scams",
+      "id": "google-scam-advisory-deepfake-video-calls-fake-helplines",
       "kind": "caution",
       "category": "Scam",
-      "title": "A live video call no longer proves who you are talking to, scam warning says",
-      "summary": "Scammers now swap faces and clone voices on live calls, and plant fake helpline numbers in search results. Hang up and call back on a number you already have. Get a second approver for any payment or bank-detail change.",
-      "source": "Security Boulevard",
-      "url": "https://securityboulevard.com/2026/12/a-video-call-no-longer-proves-who-youre-talking-to-how-to-spot-this-seasons-ai-scams/",
-      "date": "2026-12-18"
+      "title": "Google warns: a live video call no longer proves who you are talking to",
+      "summary": "Scammers now swap faces and clone voices on live calls, and plant fake helpline numbers on real websites. End any call that pushes you to share your screen or send money. Get support numbers only from the official site or app.",
+      "source": "Google Safety",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/",
+      "date": "2026-12-10"
     }
   ]
 };
