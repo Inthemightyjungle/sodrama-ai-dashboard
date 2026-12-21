@@ -1,48 +1,48 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "d15eb5c7654e5a6d",
-  "google-flow-agent-60-second-multi-shot-video": {
-    "src": "assets/img/news/google-flow-agent-60-second-multi-shot-video.jpg",
+  "_for": "14e6764135078272",
+  "singapore-creative-industry-split-generative-ai": {
+    "src": "assets/img/news/singapore-creative-industry-split-generative-ai.jpg",
+    "w": 960,
+    "h": 504,
+    "v": "4e728f48",
+    "page": "https://www.straitstimes.com/tech/where-to-draw-the-line-singapores-creative-industry-splits-over-generative-ai",
+    "wanted": "",
+    "image": "https://cassette.sphdigital.com.sg/image/straitstimes/93923e062fdc2bc5bdff90261e138030f17e8b7b83d5018828916d53bfe307ba?t=og"
+  },
+  "claude-opus-5-6-sonnet-5-6-holiday-double-usage": {
+    "src": "assets/img/news/claude-opus-5-6-sonnet-5-6-holiday-double-usage.jpg",
+    "w": 960,
+    "h": 504,
+    "v": "7a70c24c",
+    "page": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "wanted": "",
+    "image": "https://assets.claude.com/a39e96880e09f416deea71dc0fb832b6be3aab3a.jpg"
+  },
+  "suno-studio-2-1-video-tracks-vocal-tune": {
+    "src": "assets/img/news/suno-studio-2-1-video-tracks-vocal-tune.jpg",
+    "w": 960,
+    "h": 504,
+    "v": "7f723817",
+    "page": "https://suno.com/blog/studio-2-1",
+    "wanted": "",
+    "image": "https://cdn.sanity.io/images/cl7b1q1i/production/14f9ed56056e336a1bd864b37f839bc2077ba999-1920x1080.png?rect=0,36,1920,1008&w=1200&h=630&fit=crop&auto=format"
+  },
+  "elevenlabs-eleven-lipsync-dubbed-video": {
+    "src": "assets/img/news/elevenlabs-eleven-lipsync-dubbed-video.jpg",
     "w": 960,
     "h": 540,
-    "v": "88750d7a",
-    "page": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+    "v": "b42a52b6",
+    "page": "https://elevenlabs.io/blog/eleven-lipsync",
     "wanted": "",
-    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/GoogleFlowAgent_BlogHero_FINAL_2784x1566.width-1300.png"
+    "image": "https://eleven-public-cdn.elevenlabs.io/payloadcms/ctbj8g7so9u-eleven-lipsync-blog-cover-16x9.webp"
   },
-  "adobe-generative-ai-off-switch-photoshop-lightroom": {
-    "src": "assets/img/news/adobe-generative-ai-off-switch-photoshop-lightroom.jpg",
-    "w": 960,
-    "h": 502,
-    "v": "d5af2d73",
-    "page": "https://www.macrumors.com/2026/12/16/adobe-disable-generative-ai/",
-    "wanted": "",
-    "image": "https://images.macrumors.com/t/S5GgYVcBKcSHOm0hiynj8voBVeE=/2000x/article-new/2026/12/adobe-generative-ai-toggle.jpg"
-  },
-  "gemini-helium-replaces-hydrogen-gemini-app": {
-    "src": "assets/img/news/gemini-helium-replaces-hydrogen-gemini-app.jpg",
-    "w": 960,
-    "h": 502,
-    "v": "1d79f24f",
-    "page": "https://9to5google.com/2026/12/18/gemini-helium/",
-    "wanted": "",
-    "image": "https://9to5google.com/wp-content/uploads/sites/4/2026/12/Gemini-Helium-cover2.jpg?quality=82&strip=all&resize=1200,628"
-  },
-  "seedance-2-6-video-model-editing-extension": {
-    "src": "assets/img/news/seedance-2-6-video-model-editing-extension.jpg",
+  "fake-fixes-github-claude-code-codex-malware": {
+    "src": "assets/img/news/fake-fixes-github-claude-code-codex-malware.jpg",
     "w": 960,
     "h": 540,
-    "v": "70a7076d",
-    "page": "https://pandaily.com/bytedance-volcano-engine-seedance-2-6-video-model-editing-extension",
+    "v": "9d24c4c2",
+    "page": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
     "wanted": "",
-    "image": "https://cms-image.pandaily.com/1/seedance26_ce9ef77a27.png"
-  },
-  "google-scam-advisory-deepfake-video-calls-fake-helplines": {
-    "src": "assets/img/news/google-scam-advisory-deepfake-video-calls-fake-helplines.jpg",
-    "w": 960,
-    "h": 540,
-    "v": "e1bdda86",
-    "page": "https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/",
-    "wanted": "",
-    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/OnlineScamsAdvisory.width-1300.png"
+    "image": "https://www.bleepstatic.com/content/hl-images/2026/12/11/GitHub.jpg"
   }
 };
