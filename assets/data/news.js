@@ -28,7 +28,7 @@ window.SD_NEWS = {
       "title": "Suno Studio 2.1 lets you score a video on the same timeline as the music",
       "summary": "Import a clip and arrange music against the picture. Also new: pitch correction for vocals and one-click actions such as splitting stems. Premier and Platinum plans only. Check the Approved tools list before using it for work.",
       "source": "Suno",
-      "url": "https://suno.com/blog/studio-2-1",
+      "url": "https://suno.com/release-notes/studio-2-1",
       "date": "2026-12-21"
     },
     {
