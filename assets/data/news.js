@@ -1,55 +1,55 @@
 window.SD_NEWS = {
-  "updated": "2026-12-21T06:50:31+08:00",
+  "updated": "2026-12-22T06:40:30+08:00",
   "stories": [
     {
-      "id": "google-flow-agent-60-second-multi-shot-video",
+      "id": "singapore-creative-industry-split-generative-ai",
       "kind": "update",
-      "category": "Video",
-      "title": "Google's Flow agent plans, makes, scores and edits a 60-second video in one chat",
-      "summary": "It writes the shot list, makes the pictures, adds voiceover, music and motion graphics, and resizes for 16:9, 9:16 and 1:1. Early access is for Google AI Ultra subscribers on desktop; wider access is due in early 2027.",
-      "source": "Google",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
-      "date": "2026-12-15"
+      "category": "Industry",
+      "title": "Singapore producers draw their own lines on AI: backdrops yes, actors and scripts no",
+      "summary": "The Straits Times asked local studios. Crooks, an AI-hybrid drama, used AI for 1940s backdrops and relighting but kept real actors. NoonTalk Media says AI cut about 20% off a microdrama's cost. Several keep scripts human-written.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/tech/where-to-draw-the-line-singapores-creative-industry-splits-over-generative-ai",
+      "date": "2026-12-19"
     },
     {
-      "id": "adobe-generative-ai-off-switch-photoshop-lightroom",
-      "kind": "update",
-      "category": "Creative tools",
-      "title": "Photoshop and Lightroom get one switch that turns off every generative AI tool",
-      "summary": "With it off, Generative Fill, Expand and Remove are disabled, while Select Subject and other non-generative tools still work. Useful on jobs where generative AI is not allowed. Illustrator and InDesign follow in January.",
-      "source": "MacRumors",
-      "url": "https://www.macrumors.com/2026/12/16/adobe-disable-generative-ai/",
-      "date": "2026-12-16"
-    },
-    {
-      "id": "gemini-helium-replaces-hydrogen-gemini-app",
+      "id": "claude-opus-5-6-sonnet-5-6-holiday-double-usage",
       "kind": "update",
       "category": "Assistants",
-      "title": "Google's Gemini app moves to a faster model, Helium, a month after Hydrogen",
-      "summary": "Google says Helium replies faster, uses fresher information and handles multi-step tasks better. AI Pro and Ultra subscribers get it worldwide and free users reach it through Auto. It is also coming to Google Workspace apps.",
-      "source": "9to5Google",
-      "url": "https://9to5google.com/2026/12/18/gemini-helium/",
-      "date": "2026-12-18"
+      "title": "Claude gets two new models, and paid plans get up to double usage until 3 January",
+      "summary": "Anthropic says Opus 5.6 reads sources more closely, checks its own work more and is better with charts, documents and 3D models. Sonnet 5.6 is now the Free plan default. Eligible paid plans get up to twice the usage until 3 Jan.",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "date": "2026-12-21"
     },
     {
-      "id": "seedance-2-6-video-model-editing-extension",
+      "id": "suno-studio-2-1-video-tracks-vocal-tune",
       "kind": "update",
-      "category": "Video",
-      "title": "ByteDance's Seedance 2.6 video model gets better at editing and extending clips",
-      "summary": "It can change movement or scene details in existing footage, and continue a clip while keeping characters and style consistent. It comes in full and faster Flash versions. Check the Approved tools list before using it for work.",
-      "source": "Pandaily",
-      "url": "https://pandaily.com/bytedance-volcano-engine-seedance-2-6-video-model-editing-extension",
-      "date": "2026-12-16"
+      "category": "Music",
+      "title": "Suno Studio 2.1 lets you score a video on the same timeline as the music",
+      "summary": "Import a clip and arrange music against the picture. Also new: pitch correction for vocals and one-click actions such as splitting stems. Premier and Platinum plans only. Check the Approved tools list before using it for work.",
+      "source": "Suno",
+      "url": "https://suno.com/blog/studio-2-1",
+      "date": "2026-12-21"
     },
     {
-      "id": "google-scam-advisory-deepfake-video-calls-fake-helplines",
+      "id": "elevenlabs-eleven-lipsync-dubbed-video",
+      "kind": "update",
+      "category": "Dubbing",
+      "title": "ElevenLabs' first lip sync model makes speakers' mouths match a dubbed voice track",
+      "summary": "Give it a video and a new voice track and it reshapes the lips of whoever is speaking, leaving listeners as filmed. It can also replace a line in finished footage if the length stays the same. In ElevenCreative and the API.",
+      "source": "ElevenLabs",
+      "url": "https://elevenlabs.io/blog/eleven-lipsync",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "fake-fixes-github-claude-code-codex-malware",
       "kind": "caution",
-      "category": "Scam",
-      "title": "Google warns: a live video call no longer proves who you are talking to",
-      "summary": "Scammers now swap faces and clone voices on live calls, and plant fake helpline numbers on real websites. End any call that pushes you to share your screen or send money. Get support numbers only from the official site or app.",
-      "source": "Google Safety",
-      "url": "https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/",
-      "date": "2026-12-10"
+      "category": "Security",
+      "title": "Fake 'fixes' under bug reports for Claude Code and Codex install malware",
+      "summary": "Replies on GitHub, written to match each bug report, tell people to paste one command into PowerShell. A researcher found 50 across 45 projects, Audacity among them. Never run a command from a stranger's reply. Ask IT instead.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+      "date": "2026-12-19"
     }
   ]
 };
