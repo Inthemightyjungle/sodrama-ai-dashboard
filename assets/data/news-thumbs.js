@@ -1,5 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "14e6764135078272",
+  "_for": "b4fa503d3f9d3f81",
   "singapore-creative-industry-split-generative-ai": {
     "src": "assets/img/news/singapore-creative-industry-split-generative-ai.jpg",
     "w": 960,
@@ -22,10 +22,10 @@ window.SD_NEWS_THUMBS = {
     "src": "assets/img/news/suno-studio-2-1-video-tracks-vocal-tune.jpg",
     "w": 960,
     "h": 504,
-    "v": "7f723817",
-    "page": "https://suno.com/blog/studio-2-1",
+    "v": "04c3dea0",
+    "page": "https://suno.com/release-notes/studio-2-1",
     "wanted": "",
-    "image": "https://cdn.sanity.io/images/cl7b1q1i/production/14f9ed56056e336a1bd864b37f839bc2077ba999-1920x1080.png?rect=0,36,1920,1008&w=1200&h=630&fit=crop&auto=format"
+    "image": "https://suno.com/release-notes/studio-2-1/opengraph-image-f8e9i4?1521dd5c00097cb8"
   },
   "elevenlabs-eleven-lipsync-dubbed-video": {
     "src": "assets/img/news/elevenlabs-eleven-lipsync-dubbed-video.jpg",
