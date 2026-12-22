@@ -1,55 +1,55 @@
 window.SD_NEWS = {
-  "updated": "2026-12-22T06:40:30+08:00",
+  "updated": "2026-12-23T06:47:28+08:00",
   "stories": [
     {
-      "id": "singapore-creative-industry-split-generative-ai",
+      "id": "openai-gpt-ada-critterz-film-playable-game",
+      "kind": "update",
+      "category": "Film & games",
+      "title": "OpenAI turns an animated film's island into a playable game in about two weeks",
+      "summary": "A small OpenAI team used footage and concept art from Native Foreign's CRITTERZ to rebuild its world in Unreal Engine with a new model, GPT-Ada. Only selected studios can use the model for now. The game is a research preview.",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/next-generation-game-development/",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "prime-video-amazon-mgm-ai-lip-sync-hd-upgrades",
       "kind": "update",
       "category": "Industry",
-      "title": "Singapore producers draw their own lines on AI: backdrops yes, actors and scripts no",
-      "summary": "The Straits Times asked local studios. Crooks, an AI-hybrid drama, used AI for 1940s backdrops and relighting but kept real actors. NoonTalk Media says AI cut about 20% off a microdrama's cost. Several keep scripts human-written.",
-      "source": "The Straits Times",
-      "url": "https://www.straitstimes.com/tech/where-to-draw-the-line-singapores-creative-industry-splits-over-generative-ai",
-      "date": "2026-12-19"
+      "title": "Amazon sets out where Prime Video and MGM use AI: dub lip sync, HD upgrades, edit suite",
+      "summary": "AI matches actors' lips to human-dubbed audio, has lifted over 60 older MGM titles to HD with specialists checking the result, and runs a shared workspace for making and editing video. Amazon's line: people lead, AI supports.",
+      "source": "About Amazon",
+      "url": "https://www.aboutamazon.com/news/entertainment/prime-video-amazon-mgm-studios-ai",
+      "date": "2026-12-21"
     },
     {
-      "id": "claude-opus-5-6-sonnet-5-6-holiday-double-usage",
+      "id": "meta-muse-network-agents-shared-spaces",
       "kind": "update",
       "category": "Assistants",
-      "title": "Claude gets two new models, and paid plans get up to double usage until 3 January",
-      "summary": "Anthropic says Opus 5.6 reads sources more closely, checks its own work more and is better with charts, documents and 3D models. Sonnet 5.6 is now the Free plan default. Eligible paid plans get up to twice the usage until 3 Jan.",
-      "source": "Anthropic",
-      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "title": "Meta's Muse assistants can now work with other people's, and share planning spaces",
+      "summary": "Muse Network links your Meta AI agent to a colleague's once they accept an invite, in the Muse app with WhatsApp to follow. Shared spaces can hold a campaign mood board. Check the Approved tools list before using it for work.",
+      "source": "Meta",
+      "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
       "date": "2026-12-21"
     },
     {
-      "id": "suno-studio-2-1-video-tracks-vocal-tune",
+      "id": "google-70-ai-tips-prompts-2026",
       "kind": "update",
-      "category": "Music",
-      "title": "Suno Studio 2.1 lets you score a video on the same timeline as the music",
-      "summary": "Import a clip and arrange music against the picture. Also new: pitch correction for vocals and one-click actions such as splitting stems. Premier and Platinum plans only. Check the Approved tools list before using it for work.",
-      "source": "Suno",
-      "url": "https://suno.com/release-notes/studio-2-1",
+      "category": "How-to",
+      "title": "Google gathers its 70 most useful AI tips and prompts of 2026 in one list",
+      "summary": "It covers Gemini, Search, Workspace and more. Two for our work: dictate drafts and pull details from your inbox by voice in Gmail, Docs and Keep, and live speech translation in Google Meet across 63 languages. A quick read.",
+      "source": "Google",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
       "date": "2026-12-21"
     },
     {
-      "id": "elevenlabs-eleven-lipsync-dubbed-video",
-      "kind": "update",
-      "category": "Dubbing",
-      "title": "ElevenLabs' first lip sync model makes speakers' mouths match a dubbed voice track",
-      "summary": "Give it a video and a new voice track and it reshapes the lips of whoever is speaking, leaving listeners as filmed. It can also replace a line in finished footage if the length stays the same. In ElevenCreative and the API.",
-      "source": "ElevenLabs",
-      "url": "https://elevenlabs.io/blog/eleven-lipsync",
-      "date": "2026-12-17"
-    },
-    {
-      "id": "fake-fixes-github-claude-code-codex-malware",
+      "id": "wise-music-sues-suno-anthropic-songs-lyrics",
       "kind": "caution",
-      "category": "Security",
-      "title": "Fake 'fixes' under bug reports for Claude Code and Codex install malware",
-      "summary": "Replies on GitHub, written to match each bug report, tell people to paste one command into PowerShell. A researcher found 50 across 45 projects, Audacity among them. Never run a command from a stranger's reply. Ask IT instead.",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
-      "date": "2026-12-19"
+      "category": "Copyright",
+      "title": "Publisher of 'Tainted Love' sues Suno and Anthropic over songs and lyrics used for AI",
+      "summary": "Wise Music filed two US suits on 18 Dec, saying thousands of its songs trained the tools and that some AI outputs copy them. No court has ruled. Lesson: AI-made music or lyrics need a rights check before they go into client work.",
+      "source": "Digital Music News",
+      "url": "https://www.digitalmusicnews.com/2026/12/20/wise-music-group-suno-anthropic-lawsuit/",
+      "date": "2026-12-20"
     }
   ]
 };
