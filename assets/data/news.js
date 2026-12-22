@@ -1,5 +1,5 @@
 window.SD_NEWS = {
-  "updated": "2026-12-23T06:47:28+08:00",
+  "updated": "2026-12-23T06:48:07+08:00",
   "stories": [
     {
       "id": "openai-gpt-ada-critterz-film-playable-game",
@@ -47,9 +47,9 @@ window.SD_NEWS = {
       "category": "Copyright",
       "title": "Publisher of 'Tainted Love' sues Suno and Anthropic over songs and lyrics used for AI",
       "summary": "Wise Music filed two US suits on 18 Dec, saying thousands of its songs trained the tools and that some AI outputs copy them. No court has ruled. Lesson: AI-made music or lyrics need a rights check before they go into client work.",
-      "source": "Digital Music News",
-      "url": "https://www.digitalmusicnews.com/2026/12/20/wise-music-group-suno-anthropic-lawsuit/",
-      "date": "2026-12-20"
+      "source": "PPC Land",
+      "url": "https://ppc.land/wise-music-sues-anthropic-and-suno-seeking-up-to-875m-for-songs/",
+      "date": "2026-12-22"
     }
   ]
 };
