@@ -1,5 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "6f6ebf73052f882e",
+  "_for": "bb9d6a84b4682871",
   "openai-gpt-ada-critterz-film-playable-game": {
     "src": "assets/img/news/openai-gpt-ada-critterz-film-playable-game.jpg",
     "w": 960,
@@ -37,9 +37,12 @@ window.SD_NEWS_THUMBS = {
     "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/tips-2026-social-share-helpful-tips-2784x1566.width-1300.jpg"
   },
   "wise-music-sues-suno-anthropic-songs-lyrics": {
-    "src": null,
-    "error": "the site answered 520 <none>",
-    "page": "https://www.digitalmusicnews.com/2026/12/20/wise-music-group-suno-anthropic-lawsuit/",
-    "wanted": ""
+    "src": "assets/img/news/wise-music-sues-suno-anthropic-songs-lyrics.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "b67613e9",
+    "page": "https://ppc.land/wise-music-sues-anthropic-and-suno-seeking-up-to-875m-for-songs/",
+    "wanted": "",
+    "image": "https://ppc.land/content/images/2026/12/wise-music-sues-anthropic-suno-875m-claude-lyrics-jukebox-typewriter-bill-ribbon.jpg"
   }
 };
