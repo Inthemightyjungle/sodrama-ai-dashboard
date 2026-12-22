@@ -1,48 +1,45 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "b4fa503d3f9d3f81",
-  "singapore-creative-industry-split-generative-ai": {
-    "src": "assets/img/news/singapore-creative-industry-split-generative-ai.jpg",
-    "w": 960,
-    "h": 504,
-    "v": "4e728f48",
-    "page": "https://www.straitstimes.com/tech/where-to-draw-the-line-singapores-creative-industry-splits-over-generative-ai",
-    "wanted": "",
-    "image": "https://cassette.sphdigital.com.sg/image/straitstimes/93923e062fdc2bc5bdff90261e138030f17e8b7b83d5018828916d53bfe307ba?t=og"
-  },
-  "claude-opus-5-6-sonnet-5-6-holiday-double-usage": {
-    "src": "assets/img/news/claude-opus-5-6-sonnet-5-6-holiday-double-usage.jpg",
-    "w": 960,
-    "h": 504,
-    "v": "7a70c24c",
-    "page": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-    "wanted": "",
-    "image": "https://assets.claude.com/a39e96880e09f416deea71dc0fb832b6be3aab3a.jpg"
-  },
-  "suno-studio-2-1-video-tracks-vocal-tune": {
-    "src": "assets/img/news/suno-studio-2-1-video-tracks-vocal-tune.jpg",
-    "w": 960,
-    "h": 504,
-    "v": "04c3dea0",
-    "page": "https://suno.com/release-notes/studio-2-1",
-    "wanted": "",
-    "image": "https://suno.com/release-notes/studio-2-1/opengraph-image-f8e9i4?1521dd5c00097cb8"
-  },
-  "elevenlabs-eleven-lipsync-dubbed-video": {
-    "src": "assets/img/news/elevenlabs-eleven-lipsync-dubbed-video.jpg",
+  "_for": "6f6ebf73052f882e",
+  "openai-gpt-ada-critterz-film-playable-game": {
+    "src": "assets/img/news/openai-gpt-ada-critterz-film-playable-game.jpg",
     "w": 960,
     "h": 540,
-    "v": "b42a52b6",
-    "page": "https://elevenlabs.io/blog/eleven-lipsync",
+    "v": "7f4824b3",
+    "page": "https://openai.com/index/next-generation-game-development/",
     "wanted": "",
-    "image": "https://eleven-public-cdn.elevenlabs.io/payloadcms/ctbj8g7so9u-eleven-lipsync-blog-cover-16x9.webp"
+    "image": "https://images.ctfassets.net/kftzwdyauwt9/5gUYmbRL63L1rg0yTMaaS3/8e0c41df6661f49aa6bf3475dbbc2595/f39aa83f7f4f43e29e9637ef10bdc9fe.png?w=1600&h=900&fit=fill"
   },
-  "fake-fixes-github-claude-code-codex-malware": {
-    "src": "assets/img/news/fake-fixes-github-claude-code-codex-malware.jpg",
+  "prime-video-amazon-mgm-ai-lip-sync-hd-upgrades": {
+    "src": "assets/img/news/prime-video-amazon-mgm-ai-lip-sync-hd-upgrades.jpg",
+    "w": 960,
+    "h": 480,
+    "v": "8d9ba762",
+    "page": "https://www.aboutamazon.com/news/entertainment/prime-video-amazon-mgm-studios-ai",
+    "wanted": "",
+    "image": "https://assets.aboutamazon.com/dims4/default/0d1548d/2147483647/strip/true/crop/2000x1000+0+63/resize/1200x600!/quality/90/?url=https%3A%2F%2Fassets.aboutamazon.com%2F2f%2F6a%2Faaa889a34c0ead5260ef7cbe62cf%2Fprime-video-mgm-logo-hero.png"
+  },
+  "meta-muse-network-agents-shared-spaces": {
+    "src": "assets/img/news/meta-muse-network-agents-shared-spaces.jpg",
     "w": 960,
     "h": 540,
-    "v": "9d24c4c2",
-    "page": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+    "v": "83cc6a4a",
+    "page": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
     "wanted": "",
-    "image": "https://www.bleepstatic.com/content/hl-images/2026/12/11/GitHub.jpg"
+    "image": "https://about.fb.com/wp-content/uploads/2026/12/Muse-Network-x-Shared-Spaces_Social-Share.jpg?w=1200"
+  },
+  "google-70-ai-tips-prompts-2026": {
+    "src": "assets/img/news/google-70-ai-tips-prompts-2026.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "5091601e",
+    "page": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+    "wanted": "",
+    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/tips-2026-social-share-helpful-tips-2784x1566.width-1300.jpg"
+  },
+  "wise-music-sues-suno-anthropic-songs-lyrics": {
+    "src": null,
+    "error": "the site answered 520 <none>",
+    "page": "https://www.digitalmusicnews.com/2026/12/20/wise-music-group-suno-anthropic-lawsuit/",
+    "wanted": ""
   }
 };
