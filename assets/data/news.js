@@ -9,7 +9,8 @@ window.SD_NEWS = {
       "summary": "Five lessons with real projects: Veo animating an artist's childhood memories, a film set part built and part generated, models tuned on a director's own paintings. Flow is being turned into a shared studio with one timeline.",
       "source": "Google",
       "url": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
-      "date": "2026-12-17"
+      "date": "2026-12-17",
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/bitcoin-killing-satoshi-set-imag.width-1200.format-webp.webp"
     },
     {
       "id": "anthropic-claude-opus-sonnet-5-6-3d-builds",
