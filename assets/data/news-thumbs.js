@@ -1,13 +1,13 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "65b3c4a8ff66ec75",
+  "_for": "075f44631403e370",
   "google-artists-lessons-creative-tools-2026": {
     "src": "assets/img/news/google-artists-lessons-creative-tools-2026.jpg",
     "w": 960,
-    "h": 540,
-    "v": "d9b2343b",
+    "h": 640,
+    "v": "b00cd1f1",
     "page": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
-    "wanted": "",
-    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Carousel_2784x1566px_Cropped.width-1300.jpg"
+    "wanted": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/bitcoin-killing-satoshi-set-imag.width-1200.format-webp.webp",
+    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/bitcoin-killing-satoshi-set-imag.width-1200.format-webp.webp"
   },
   "anthropic-claude-opus-sonnet-5-6-3d-builds": {
     "src": "assets/img/news/anthropic-claude-opus-sonnet-5-6-3d-builds.jpg",
