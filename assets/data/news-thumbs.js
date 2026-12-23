@@ -1,48 +1,48 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "bb9d6a84b4682871",
-  "openai-gpt-ada-critterz-film-playable-game": {
-    "src": "assets/img/news/openai-gpt-ada-critterz-film-playable-game.jpg",
+  "_for": "65b3c4a8ff66ec75",
+  "google-artists-lessons-creative-tools-2026": {
+    "src": "assets/img/news/google-artists-lessons-creative-tools-2026.jpg",
     "w": 960,
     "h": 540,
-    "v": "7f4824b3",
-    "page": "https://openai.com/index/next-generation-game-development/",
+    "v": "d9b2343b",
+    "page": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
     "wanted": "",
-    "image": "https://images.ctfassets.net/kftzwdyauwt9/5gUYmbRL63L1rg0yTMaaS3/8e0c41df6661f49aa6bf3475dbbc2595/f39aa83f7f4f43e29e9637ef10bdc9fe.png?w=1600&h=900&fit=fill"
+    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Carousel_2784x1566px_Cropped.width-1300.jpg"
   },
-  "prime-video-amazon-mgm-ai-lip-sync-hd-upgrades": {
-    "src": "assets/img/news/prime-video-amazon-mgm-ai-lip-sync-hd-upgrades.jpg",
+  "anthropic-claude-opus-sonnet-5-6-3d-builds": {
+    "src": "assets/img/news/anthropic-claude-opus-sonnet-5-6-3d-builds.jpg",
     "w": 960,
-    "h": 480,
-    "v": "8d9ba762",
-    "page": "https://www.aboutamazon.com/news/entertainment/prime-video-amazon-mgm-studios-ai",
+    "h": 504,
+    "v": "7a70c24c",
+    "page": "https://www.anthropic.com/news/claude-opus-5-6",
     "wanted": "",
-    "image": "https://assets.aboutamazon.com/dims4/default/0d1548d/2147483647/strip/true/crop/2000x1000+0+63/resize/1200x600!/quality/90/?url=https%3A%2F%2Fassets.aboutamazon.com%2F2f%2F6a%2Faaa889a34c0ead5260ef7cbe62cf%2Fprime-video-mgm-logo-hero.png"
+    "image": "https://assets.claude.com/a39e96880e09f416deea71dc0fb832b6be3aab3a.jpg"
   },
-  "meta-muse-network-agents-shared-spaces": {
-    "src": "assets/img/news/meta-muse-network-agents-shared-spaces.jpg",
-    "w": 960,
-    "h": 540,
-    "v": "83cc6a4a",
-    "page": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
-    "wanted": "",
-    "image": "https://about.fb.com/wp-content/uploads/2026/12/Muse-Network-x-Shared-Spaces_Social-Share.jpg?w=1200"
-  },
-  "google-70-ai-tips-prompts-2026": {
-    "src": "assets/img/news/google-70-ai-tips-prompts-2026.jpg",
+  "youtube-shorts-make-with-ai-effects": {
+    "src": "assets/img/news/youtube-shorts-make-with-ai-effects.jpg",
     "w": 960,
     "h": 540,
-    "v": "5091601e",
-    "page": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+    "v": "c78318e3",
+    "page": "https://www.socialsamosa.com/news-2/youtube-prompt-based-ai-tool-creating-shorts-effects-12932158",
     "wanted": "",
-    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/tips-2026-social-share-helpful-tips-2784x1566.width-1300.jpg"
+    "image": "https://img-cdn.publive.online/fit-in/1200x675/socialsamosa/media/media_files/2026/12/21/16-28-2026-12-21-12-21-32.jpg"
   },
-  "wise-music-sues-suno-anthropic-songs-lyrics": {
-    "src": "assets/img/news/wise-music-sues-suno-anthropic-songs-lyrics.jpg",
+  "openai-gpt-live-1-2-chatgpt-live-video-screen-share": {
+    "src": "assets/img/news/openai-gpt-live-1-2-chatgpt-live-video-screen-share.jpg",
     "w": 960,
     "h": 540,
-    "v": "b67613e9",
-    "page": "https://ppc.land/wise-music-sues-anthropic-and-suno-seeking-up-to-875m-for-songs/",
+    "v": "9b5b7556",
+    "page": "https://openai.com/index/introducing-gpt-live-1-2/",
     "wanted": "",
-    "image": "https://ppc.land/content/images/2026/12/wise-music-sues-anthropic-suno-875m-claude-lyrics-jukebox-typewriter-bill-ribbon.jpg"
+    "image": "https://images.ctfassets.net/kftzwdyauwt9/6ovMGFKAgBbIuf1Mm3ScD0/1df26d1f3c8dad304b3451ec3dee6e3f/chatgpt-voice-cup-social.png?w=1600&h=900&fit=fill"
+  },
+  "fake-ai-agent-skills-skills-sh-infostealer": {
+    "src": "assets/img/news/fake-ai-agent-skills-skills-sh-infostealer.jpg",
+    "w": 900,
+    "h": 470,
+    "v": "fec29099",
+    "page": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
+    "wanted": "",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEeRMVia-zKiVO87L-tNtNjsWLVoEHbfxCPAP2xWuB6w81-R6xlNXQA_W_EKc1y-rSI-TXuOo3biWUJInaimD-p6wTIzruksZP0nr_7KoLAjydLPJNjfCs59Eek4xbAvUd0J6YYtGzMXxB9k4SCZaQiNASsT6HZXoP9GvUJmVZpYyEZbPYb6hl41ptl3o/s1700-nu-rw-lo-l85-e365/skills.jpg"
   }
 };
