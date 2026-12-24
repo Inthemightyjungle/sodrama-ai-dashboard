@@ -1,5 +1,5 @@
 window.SD_NEWS = {
-  "updated": "2026-12-25T06:47:50+08:00",
+  "updated": "2026-12-25T06:49:05+08:00",
   "stories": [
     {
       "id": "openai-gpt-ada-critterz-short-film-to-game",
@@ -47,9 +47,9 @@ window.SD_NEWS = {
       "category": "Legal",
       "title": "Grammarly owner to pay up to $3.5m after an AI tool gave advice under real writers' names",
       "summary": "Superhuman settled a class action over Expert Review, which attached AI feedback to real authors without asking. A judge must still approve it. Lesson: never put a real person's name, voice or face on AI work without consent.",
-      "source": "TechBriefly",
-      "url": "https://techbriefly.com/2026/12/24/grammarly-settles-ai-expert-review-lawsuit-for-up-to-35/",
-      "date": "2026-12-24"
+      "source": "Unite.AI",
+      "url": "https://www.unite.ai/superhuman-reaches-proposed-settlement-over-grammarlys-ai-experts/",
+      "date": "2026-12-22"
     }
   ]
 };
