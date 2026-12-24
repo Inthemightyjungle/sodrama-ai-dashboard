@@ -1,5 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "a67ca41b4a514f73",
+  "_for": "1e6d4c581601f9ce",
   "openai-gpt-ada-critterz-short-film-to-game": {
     "src": "assets/img/news/openai-gpt-ada-critterz-short-film-to-game.jpg",
     "w": 960,
@@ -37,9 +37,12 @@ window.SD_NEWS_THUMBS = {
     "image": "https://images.assettype.com/tribune/2026-12-18/ke56u87b/01HEROIMAGEDreamLabinCanvaNewsroomThumbnail.webp?w=1200&auto=format&q=70&rect=0%2C0%2C1920%2C1080&h=675&fit=crop"
   },
   "grammarly-expert-review-settlement-real-names": {
-    "src": null,
-    "error": "the site answered 403 Forbidden",
-    "page": "https://techbriefly.com/2026/12/24/grammarly-settles-ai-expert-review-lawsuit-for-up-to-35/",
-    "wanted": ""
+    "src": "assets/img/news/grammarly-expert-review-settlement-real-names.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "fe89bf49",
+    "page": "https://www.unite.ai/superhuman-reaches-proposed-settlement-over-grammarlys-ai-experts/",
+    "wanted": "",
+    "image": "https://www.unite.ai/wp-content/uploads/2026/12/superhuman-reaches-proposed-settlement-over-grammarlys-ai-experts.webp"
   }
 };
