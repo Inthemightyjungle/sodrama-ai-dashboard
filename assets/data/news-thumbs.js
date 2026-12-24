@@ -1,48 +1,45 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "075f44631403e370",
-  "google-artists-lessons-creative-tools-2026": {
-    "src": "assets/img/news/google-artists-lessons-creative-tools-2026.jpg",
-    "w": 960,
-    "h": 640,
-    "v": "b00cd1f1",
-    "page": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
-    "wanted": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/bitcoin-killing-satoshi-set-imag.width-1200.format-webp.webp",
-    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/bitcoin-killing-satoshi-set-imag.width-1200.format-webp.webp"
-  },
-  "anthropic-claude-opus-sonnet-5-6-3d-builds": {
-    "src": "assets/img/news/anthropic-claude-opus-sonnet-5-6-3d-builds.jpg",
-    "w": 960,
-    "h": 504,
-    "v": "7a70c24c",
-    "page": "https://www.anthropic.com/news/claude-opus-5-6",
-    "wanted": "",
-    "image": "https://assets.claude.com/a39e96880e09f416deea71dc0fb832b6be3aab3a.jpg"
-  },
-  "youtube-shorts-make-with-ai-effects": {
-    "src": "assets/img/news/youtube-shorts-make-with-ai-effects.jpg",
+  "_for": "a67ca41b4a514f73",
+  "openai-gpt-ada-critterz-short-film-to-game": {
+    "src": "assets/img/news/openai-gpt-ada-critterz-short-film-to-game.jpg",
     "w": 960,
     "h": 540,
-    "v": "c78318e3",
-    "page": "https://www.socialsamosa.com/news-2/youtube-prompt-based-ai-tool-creating-shorts-effects-12932158",
+    "v": "7f4824b3",
+    "page": "https://openai.com/index/next-generation-game-development/",
     "wanted": "",
-    "image": "https://img-cdn.publive.online/fit-in/1200x675/socialsamosa/media/media_files/2026/12/21/16-28-2026-12-21-12-21-32.jpg"
+    "image": "https://images.ctfassets.net/kftzwdyauwt9/5gUYmbRL63L1rg0yTMaaS3/8e0c41df6661f49aa6bf3475dbbc2595/f39aa83f7f4f43e29e9637ef10bdc9fe.png?w=1600&h=900&fit=fill"
   },
-  "openai-gpt-live-1-2-chatgpt-live-video-screen-share": {
-    "src": "assets/img/news/openai-gpt-live-1-2-chatgpt-live-video-screen-share.jpg",
+  "chatgpt-sound-generation-effects-ambience-music": {
+    "src": "assets/img/news/chatgpt-sound-generation-effects-ambience-music.jpg",
     "w": 960,
     "h": 540,
-    "v": "9b5b7556",
-    "page": "https://openai.com/index/introducing-gpt-live-1-2/",
+    "v": "cda7cac0",
+    "page": "https://cryptobriefing.com/chatgpt-codex-text-to-audio-stereo-tracks/",
     "wanted": "",
-    "image": "https://images.ctfassets.net/kftzwdyauwt9/6ovMGFKAgBbIuf1Mm3ScD0/1df26d1f3c8dad304b3451ec3dee6e3f/chatgpt-voice-cup-social.png?w=1600&h=900&fit=fill"
+    "image": "https://static.cryptobriefing.com/wp-content/uploads/2026/12/24035400/library-chatgpt-and-codex-can-now-generate-layered-stereo-audio-.jpg"
   },
-  "fake-ai-agent-skills-skills-sh-infostealer": {
-    "src": "assets/img/news/fake-ai-agent-skills-skills-sh-infostealer.jpg",
-    "w": 900,
-    "h": 470,
-    "v": "fec29099",
-    "page": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
+  "komca-korea-ai-assisted-songs-human-parts-royalties": {
+    "src": "assets/img/news/komca-korea-ai-assisted-songs-human-parts-royalties.jpg",
+    "w": 745,
+    "h": 496,
+    "v": "24735483",
+    "page": "https://view.asiae.co.kr/en/article/2026122216562850301",
     "wanted": "",
-    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEeRMVia-zKiVO87L-tNtNjsWLVoEHbfxCPAP2xWuB6w81-R6xlNXQA_W_EKc1y-rSI-TXuOo3biWUJInaimD-p6wTIzruksZP0nr_7KoLAjydLPJNjfCs59Eek4xbAvUd0J6YYtGzMXxB9k4SCZaQiNASsT6HZXoP9GvUJmVZpYyEZbPYb6hl41ptl3o/s1700-nu-rw-lo-l85-e365/skills.jpg"
+    "image": "https://cphoto.asiae.co.kr/listimglink/1/2026121510031746340_1797296597.jpg"
+  },
+  "canva-dream-lab-22-ai-models-one-workspace": {
+    "src": "assets/img/news/canva-dream-lab-22-ai-models-one-workspace.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "1ff92d50",
+    "page": "https://tribune.net.ph/2026/12/18/canva-expands-dream-lab",
+    "wanted": "",
+    "image": "https://images.assettype.com/tribune/2026-12-18/ke56u87b/01HEROIMAGEDreamLabinCanvaNewsroomThumbnail.webp?w=1200&auto=format&q=70&rect=0%2C0%2C1920%2C1080&h=675&fit=crop"
+  },
+  "grammarly-expert-review-settlement-real-names": {
+    "src": null,
+    "error": "the site answered 403 Forbidden",
+    "page": "https://techbriefly.com/2026/12/24/grammarly-settles-ai-expert-review-lawsuit-for-up-to-35/",
+    "wanted": ""
   }
 };
