@@ -1,0 +1,577 @@
+test: failure, publish: skipped
+--- test.txt
+firebase-tools 15.40.0
+@@ commands/apps-sdkconfig.js
+    let appPlatform = (0, apps_1.getAppPlatform)(platform);
+    if (!appId) {
+        let projectId = (0, projectUtils_1.needProjectId)(options);
+        if (options.nonInteractive && !projectId) {
+            throw new error_1.FirebaseError("Must supply app and project ids in non-interactive mode.");
+        }
+        else if (!projectId) {
+            const result = await (0, projects_1.getOrPromptProject)(options);
+            projectId = result.projectId;
+        }
+        const apps = await (0, apps_1.listFirebaseApps)(projectId, appPlatform);
+        (0, apps_1.checkForApps)(apps, appPlatform);
+        if (apps.length === 1) {
+            appId = apps[0].appId;
+            appPlatform = apps[0].platform;
+        }
+        else if (options.nonInteractive) {
+            throw new error_1.FirebaseError(`Project ${projectId} has multiple apps, must specify an app id.`);
+        }
+        else {
+            const appMetadata = await (0, apps_1.selectAppInteractively)(apps, appPlatform);
+            appId = appMetadata.appId;
+            appPlatform = appMetadata.platform;
+        }
+    }
+    let configData;
+    const spinner = ora(`Downloading configuration data of your Firebase ${appPlatform} app`).start();
+    try {
+        configData = await (0, apps_1.getAppConfig)(appId, appPlatform);
+    }
+    catch (err) {
+        spinner.fail();
+        throw err;
+    }
+    spinner.succeed();
+    const fileInfo = (0, apps_1.getAppConfigFile)(configData, appPlatform);
+    if (appPlatform === apps_1.AppPlatform.WEB) {
+        fileInfo.sdkConfig = configData;
+    }
+    if (options.out === undefined) {
+        logger_1.logger.info(fileInfo.fileContents);
+        return fileInfo;
+    }
+    const shouldUseDefaultFilename = options.out === true || options.out === "";
+    const filename = shouldUseDefaultFilename ? fileInfo.fileName : options.out;
+    if (fs.existsSync(filename)) {
+        if (options.nonInteractive) {
+            throw new error_1.FirebaseError(`${filename} already exists`);
+        }
+        const overwrite = await (0, prompt_1.confirm)(`${filename} already exists. Do you want to overwrite?`);
+        if (!overwrite) {
+            return fileInfo;
+        }
+    }
+    fs.writeFileSync(filename, fileInfo.fileContents);
+    logger_1.logger.info(`App configuration is written in ${filename}`);
+    return fileInfo;
+});
+@@ commands/apps-list.js
+    apps.forEach(({ appId, displayName, platform }) => {
+        table.push([displayName || NOT_SPECIFIED, appId, platform]);
+    });
+    logger_1.logger.info(table.toString());
+}
+function logAppCount(count = 0) {
+    if (count === 0) {
+        return;
+    }
+    logger_1.logger.info("");
+    logger_1.logger.info(`${count} app(s) total.`);
+}
+exports.command = new command_1.Command("apps:list [platform]")
+    .description("list the registered apps of a Firebase project. " +
+    "Optionally filter apps by [platform]: IOS, ANDROID or WEB (case insensitive)")
+    .before(requireAuth_1.requireAuth)
+    .action(async (platform, options) => {
+    const projectId = (0, projectUtils_1.needProjectId)(options);
+    const appPlatform = (0, apps_1.getAppPlatform)(platform || "");
+    let apps;
+    const spinner = ora("Preparing the list of your Firebase " +
+        `${appPlatform === apps_1.AppPlatform.ANY ? "" : appPlatform + " "}apps`).start();
+    try {
+        apps = await (0, apps_1.listFirebaseApps)(projectId, appPlatform);
+    }
+    catch (err) {
+        spinner.fail();
+        throw err;
+    }
+    spinner.succeed();
+    logAppsList(apps);
+    logAppCount(apps.length);
+    return apps;
+});
+@@ commands/apps-create.js
+    logger_1.logger.info("App information:");
+    logger_1.logger.info(`  - App ID: ${appMetadata.appId}`);
+    if (appMetadata.displayName) {
+        logger_1.logger.info(`  - Display name: ${appMetadata.displayName}`);
+    }
+    if (appPlatform === apps_1.AppPlatform.IOS) {
+        const iosAppMetadata = appMetadata;
+        logger_1.logger.info(`  - Bundle ID: ${iosAppMetadata.bundleId}`);
+        if (iosAppMetadata.appStoreId) {
+            logger_1.logger.info(`  - App Store ID: ${iosAppMetadata.appStoreId}`);
+        }
+    }
+    else if (appPlatform === apps_1.AppPlatform.ANDROID) {
+        logger_1.logger.info(`  - Package name: ${appMetadata.packageName}`);
+    }
+    logger_1.logger.info("");
+    logger_1.logger.info("You can run this command to print out your new app's Google Services config:");
+    logger_1.logger.info(`  firebase apps:sdkconfig ${appPlatform} ${appMetadata.appId}`);
+}
+exports.command = new command_1.Command("apps:create [platform] [displayName]")
+    .description("create a new Firebase app. [platform] can be IOS, ANDROID or WEB (case insensitive)")
+    .option("-a, --package-name <packageName>", "required package name for the Android app")
+    .option("-b, --bundle-id <bundleId>", "required bundle id for the iOS app")
+    .option("-s, --app-store-id <appStoreId>", "(optional) app store id for the iOS app")
+    .before(requireAuth_1.requireAuth)
+    .action(async (platform = "", displayName, options) => {
+    const projectId = (0, projectUtils_1.needProjectId)(options);
+    let chosenPlatform = typeof platform === "string" ? platform : "";
+    if (!options.nonInteractive && !chosenPlatform) {
+        chosenPlatform = await (0, prompt_1.select)({
+            message: "Please choose the platform of the app:",
+            choices: [
+                { name: "iOS", value: apps_1.AppPlatform.IOS },
+                { name: "Android", value: apps_1.AppPlatform.ANDROID },
+                { name: "Web", value: apps_1.AppPlatform.WEB },
+            ],
+        });
+    }
+    const appPlatform = (0, apps_1.getAppPlatform)(chosenPlatform);
+    if (appPlatform === apps_1.AppPlatform.ANY) {
+        throw new error_1.FirebaseError("App platform must be provided");
+    }
+    logger_1.logger.info(`Create your ${appPlatform} app in project ${clc.bold(projectId)}:`);
+    let newSiteId;
+    if (appPlatform === apps_1.AppPlatform.WEB) {
+        const existingSite = await (0, getDefaultHostingSite_1.getDefaultHostingSite)({ projectId }).catch((err) => {
+            if (err !== getDefaultHostingSite_1.errNoDefaultSite) {
+                throw err;
+            }
+        });
+        if (existingSite) {
+            logger_1.logger.info(`Firebase Hosting site is present: ${clc.bold(existingSite)}.`);
+        }
+        else if (await (0, prompt_1.confirm)({
+            message: "A Firebase Hosting site is recommended for Web apps. Would you like to create a default site now?",
+            default: true,
+            nonInteractive: options.nonInteractive,
+        })) {
+            newSiteId = await (0, interactive_1.pickHostingSiteName)("", {
+                projectId,
+                nonInteractive: options.nonInteractive,
+            });
+        }
+    }
+    options.displayName = displayName;
+    const appData = await (0, apps_1.sdkInit)(appPlatform, options);
+    if (newSiteId) {
+        await (0, api_1.createSite)(projectId, newSiteId, appData.appId);
+        logger_1.logger.info("");
+        (0, utils_1.logSuccess)(`Firebase Hosting site ${newSiteId} created!`);
+    }
+    logPostAppCreationInformation(appData, appPlatform);
+    return appData;
+});
+@@ commands/hosting-sites-list.js
+    for (const site of sites) {
+        const siteId = site.name.split("/").pop();
+        table.push([siteId, site.defaultUrl, site.appId || "--"]);
+    }
+    logger_1.logger.info();
+    logger_1.logger.info(`Sites for project ${(0, colorette_1.bold)(projectId)}`);
+    logger_1.logger.info();
+    logger_1.logger.info(table.toString());
+    return { sites };
+});
+@@ commands/hosting-sites-create.js
+    const projectId = (0, projectUtils_1.needProjectId)(options);
+    const appId = options.app;
+    if (options.nonInteractive && !siteId) {
+        throw new error_1.FirebaseError(`${(0, colorette_1.bold)("siteId")} is required in a non-interactive environment`);
+    }
+    siteId = await (0, interactive_1.pickHostingSiteName)(siteId ?? "", options);
+    const site = await (0, api_1.createSite)(projectId, siteId, appId);
+    logger_1.logger.info();
+    (0, utils_1.logLabeledSuccess)(LOG_TAG, `Site ${(0, colorette_1.bold)(siteId)} has been created in project ${(0, colorette_1.bold)(projectId)}.`);
+    if (appId) {
+        (0, utils_1.logLabeledSuccess)(LOG_TAG, `Site ${(0, colorette_1.bold)(siteId)} has been linked to web app ${(0, colorette_1.bold)(appId)}`);
+    }
+    (0, utils_1.logLabeledSuccess)(LOG_TAG, `Site URL: ${site.defaultUrl}`);
+    logger_1.logger.info();
+    logger_1.logger.info(`To deploy to this site, follow the guide at https://firebase.google.com/docs/hosting/multisites.`);
+    return site;
+});
+@@ commands/projects-addfirebase.js
+@@ requireAuth.js
+function authClientOptions(config) {
+    const agent = apiv2.authTransporterAgent();
+    return {
+        ...config,
+        clientOptions: {
+            ...config.clientOptions,
+            transporterOptions: {
+                ...config.clientOptions?.transporterOptions,
+                ...(agent !== undefined ? { agent } : {}),
+            },
+        },
+    };
+}
+function getAuthClient(config) {
+    if (authClient) {
+        return authClient;
+    }
+    authClient = new google_auth_library_1.GoogleAuth(authClientOptions(config));
+    return authClient;
+}
+async function autoAuth(options, authScopes) {
+    const client = getAuthClient({ scopes: authScopes, projectId: options.project });
+    const token = await client.getAccessToken();
+    token !== null ? apiv2.setAccessToken(token) : false;
+    logger_1.logger.debug(`Running auto auth`);
+    let clientEmail;
+    try {
+        const timeoutMillis = (0, env_1.isFirebaseMcp)() ? 5000 : 15000;
+        const credentials = await (0, timeout_1.timeoutError)(client.getCredentials(), new error_1.FirebaseError(`Authenticating with default credentials timed out after ${timeoutMillis / 1000} seconds. Please try running \`firebase login\` instead.`), timeoutMillis);
+        clientEmail = credentials.client_email;
+    }
+    catch (e) {
+        logger_1.logger.debug(`Error getting account credentials.`);
+    }
+    if ((0, env_1.isFirebaseStudio)() && token && clientEmail) {
+        const activeAccount = {
+            user: { email: clientEmail },
+            tokens: {
+                access_token: token,
+                expires_at: client.cachedCredential?.credentials.expiry_date,
+            },
+        };
+        (0, auth_1.setActiveAccount)(options, activeAccount);
+        (0, auth_1.setGlobalDefaultAccount)(activeAccount);
+        options.projectId = await client.getProjectId();
+    }
+    return clientEmail || null;
+}
+async function refreshAuth() {
+    if (!lastOptions) {
+        throw new error_1.FirebaseError("Unable to refresh auth: not yet authenticated.");
+    }
+    await requireAuth(lastOptions);
+    return lastOptions.tokens;
+}
+async function requireAuth(options, skipAutoAuth = false) {
+    lastOptions = options;
+    const requiredScopes = [scopes.CLOUD_PLATFORM];
+    if ((0, env_1.isFirebaseStudio)()) {
+        requiredScopes.push(scopes.USERINFO_EMAIL);
+    }
+    api.setScopes(requiredScopes);
+    options.authScopes = api.getScopes();
+    const tokens = options.tokens;
+    const user = options.user;
+    let tokenOpt = utils.getInheritedOption(options, "token");
+    if (tokenOpt) {
+        logger_1.logger.debug("> authorizing via --token option");
+        utils.logWarning("Authenticating with `--token` is deprecated and will be removed in a future major version of `firebase-tools`. " +
+            "Instead, use a service account key with `GOOGLE_APPLICATION_CREDENTIALS`: https://cloud.google.com/docs/authentication/getting-started");
+    }
+    else if (process.env.FIREBASE_TOKEN) {
+        logger_1.logger.debug("> authorizing via FIREBASE_TOKEN environment variable");
+        utils.logWarning("Authenticating with `FIREBASE_TOKEN` is deprecated and will be removed in a future major version of `firebase-tools`. " +
+            "Instead, use a service account key with `GOOGLE_APPLICATION_CREDENTIALS`: https://cloud.google.com/docs/authentication/getting-started");
+    }
+    else if (user && (!(0, auth_1.isExpired)(tokens) || tokens?.refresh_token)) {
+        logger_1.logger.debug(`> authorizing via signed-in user (${user.email})`);
+    }
+    else if (skipAutoAuth) {
+        return null;
+    }
+    else {
+        try {
+            return await autoAuth(options, options.authScopes);
+        }
+        catch (e) {
+            throw new error_1.FirebaseError(`Failed to authenticate, have you run ${clc.bold("firebase login")}?`, { original: e });
+        }
+    }
+@@ getAppConfigFile
+440:function getAppConfigFile(config, platform) {
+441-    return parseConfigFromResponse(config, platform);
+442-}
+443-async function writeConfigToFile(filename, nonInteractive, fileContents) {
+444-    if (fs.existsSync(filename)) {
+445-        if (nonInteractive) {
+446-            throw new error_1.FirebaseError(`${filename} already exists`);
+447-        }
+448-        const overwrite = await (0, prompt_1.confirm)(`${filename} already exists. Do you want to overwrite?`);
+449-        if (!overwrite) {
+450-            return false;
+451-        }
+452-    }
+453-    await fs.writeFile(filename, fileContents);
+454-    return true;
+455-}
+456:async function getAppConfig(appId, platform) {
+457-    try {
+458-        const response = await apiClient.request({
+459-            method: "GET",
+460-            path: getAppConfigResourceString(appId, platform),
+461-            timeout: TIMEOUT_MILLIS,
+462-        });
+463-        return response.body;
+464-    }
+465-    catch (err) {
+466-        logger_1.logger.debug(err.message);
+467-        throw new error_1.FirebaseError(`Failed to get ${platform} app configuration. See firebase-debug.log for more info.`, {
+468-            exit: 2,
+469-            original: err,
+470-        });
+471-    }
+472-}
+473-async function listAppAndroidSha(projectId, appId) {
+474-    const shaCertificates = [];
+475-    try {
+476-        const response = await apiClient.request({
+477-            method: "GET",
+478-            path: `/projects/${projectId}/androidApps/${appId}/sha`,
+479-            timeout: CREATE_APP_API_REQUEST_TIMEOUT_MILLIS,
+480-        });
+481-        if (response.body.certificates) {
+482-            shaCertificates.push(...response.body.certificates);
+483-        }
+484-        return shaCertificates;
+485-    }
+486-    catch (err) {
+487-        logger_1.logger.debug(err.message);
+488-        throw new error_1.FirebaseError(`Failed to list SHA certificate hashes for Android app ${appId}.` +
+489-            " See firebase-debug.log for more info.", {
+490-            exit: 2,
+491-            original: err,
+492-        });
+493-    }
+494-}
+495-async function createAppAndroidSha(projectId, appId, options) {
+496-    try {
+497-        const response = await apiClient.request({
+498-            method: "POST",
+499-            path: `/projects/${projectId}/androidApps/${appId}/sha`,
+500-            body: options,
+501-            timeout: CREATE_APP_API_REQUEST_TIMEOUT_MILLIS,
+@@ firestore prepare
+deploy.js
+index.js
+prepare.js
+release.js
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = default_1;
+const clc = require("colorette");
+const loadCJSON_1 = require("../../loadCJSON");
+const rulesDeploy_1 = require("../../rulesDeploy");
+const utils = require("../../utils");
+const fsConfig = require("../../firestore/fsConfig");
+const logger_1 = require("../../logger");
+const ensureApiEnabled_1 = require("../../ensureApiEnabled");
+const api_1 = require("../../api");
+const error_1 = require("../../error");
+const types = require("../../firestore/api-types");
+const api_2 = require("../../firestore/api");
+const DEFAULT_FIRESTORE_LOCATION = "nam5";
+function prepareRules(context, rulesDeploy, databaseId, rulesFile) {
+    rulesDeploy.addFile(rulesFile, databaseId);
+    context.firestore.rules.push({
+        databaseId,
+        rulesFile,
+    });
+}
+function prepareIndexes(context, options, databaseId, indexesFileName) {
+    const indexesPath = options.config.path(indexesFileName);
+    const indexesRawSpec = (0, loadCJSON_1.loadCJSON)(indexesPath);
+    utils.logBullet(`${clc.bold(clc.cyan("firestore:"))} reading indexes from ${clc.bold(indexesFileName)}...`);
+    context.firestore.indexes.push({
+        databaseId,
+        indexesFileName,
+        indexesRawSpec,
+    });
+}
+async function createDatabase(context, options) {
+    let firestoreCfg = options.config.data.firestore;
+    if (Array.isArray(firestoreCfg)) {
+        firestoreCfg = firestoreCfg[0];
+    }
+    if (!options.projectId) {
+        throw new error_1.FirebaseError("Project ID is required to create a Firestore database.");
+    }
+    if (!firestoreCfg) {
+        throw new error_1.FirebaseError("Firestore database configuration not found in firebase.json.");
+    }
+    if (!firestoreCfg.database) {
+        firestoreCfg.database = "(default)";
+    }
+    let edition = types.DatabaseEdition.STANDARD;
+    if (firestoreCfg.edition) {
+        const upperEdition = firestoreCfg.edition.toUpperCase();
+        if (upperEdition !== types.DatabaseEdition.STANDARD &&
+            upperEdition !== types.DatabaseEdition.ENTERPRISE) {
+            throw new error_1.FirebaseError(`Invalid edition specified for database in firebase.json: ${firestoreCfg.edition}`);
+        }
+        edition = upperEdition;
+    }
+    let firestoreDataAccessMode;
+    let mongodbCompatibleDataAccessMode;
+    if (firestoreCfg.dataAccessMode) {
+        if (edition !== types.DatabaseEdition.ENTERPRISE) {
+            throw new error_1.FirebaseError("dataAccessMode can only be specified for enterprise edition databases.");
+        }
+        if (firestoreCfg.dataAccessMode === "FIRESTORE_NATIVE") {
+            firestoreDataAccessMode = types.DataAccessMode.ENABLED;
+            mongodbCompatibleDataAccessMode = types.DataAccessMode.DISABLED;
+        }
+        else if (firestoreCfg.dataAccessMode === "MONGODB_COMPATIBLE") {
+            firestoreDataAccessMode = types.DataAccessMode.DISABLED;
+            mongodbCompatibleDataAccessMode = types.DataAccessMode.ENABLED;
+        }
+    }
+    const api = new api_2.FirestoreApi();
+    try {
+        await api.getDatabase(options.projectId, firestoreCfg.database);
+    }
+    catch (e) {
+        if (e.status === 404) {
+            const locationId = firestoreCfg.location || DEFAULT_FIRESTORE_LOCATION;
+            if (options.dryRun) {
+                utils.logLabeledWarning("firestore", `Database ${clc.bold(firestoreCfg.database)} does not exist. A deploy would create it in ` +
+                    `${clc.bold(locationId)}${firestoreCfg.location ? "" : " (the default, because firebase.json sets no location)"}. ` +
+                    "Skipping database creation because this is a dry run.");
+                return true;
+            }
+            utils.logLabeledBullet("firestore", `Creating the new Firestore database ${firestoreCfg.database}...`);
+            const createDatabaseReq = {
+                project: options.projectId,
+                databaseId: firestoreCfg.database,
+                locationId,
+                type: types.DatabaseType.FIRESTORE_NATIVE,
+                databaseEdition: edition,
+                deleteProtectionState: types.DatabaseDeleteProtectionState.DISABLED,
+                pointInTimeRecoveryEnablement: types.PointInTimeRecoveryEnablement.DISABLED,
+                firestoreDataAccessMode,
+                mongodbCompatibleDataAccessMode,
+            };
+            await api.createDatabase(createDatabaseReq);
+        }
+    }
+    return false;
+}
+async function default_1(context, options) {
+    await (0, ensureApiEnabled_1.ensure)(context.projectId, (0, api_1.firestoreOrigin)(), "firestore");
+    await (0, ensureApiEnabled_1.ensure)(context.projectId, (0, api_1.firestoreOrigin)(), "firestore");
+    const firestoreConfigs = fsConfig.getFirestoreConfig(context.projectId, options);
+    context.firestoreIndexes = firestoreConfigs.some((config) => Boolean(config.indexes));
+    context.firestoreRules = firestoreConfigs.some((config) => Boolean(config.rules));
+    if (!firestoreConfigs || firestoreConfigs.length === 0) {
+        return;
+    }
+    context.firestore = context.firestore || {};
+    context.firestore.indexes = [];
+    context.firestore.rules = [];
+    const rulesDeploy = new rulesDeploy_1.RulesDeploy(options, rulesDeploy_1.RulesetServiceType.CLOUD_FIRESTORE);
+    context.firestore.rulesDeploy = rulesDeploy;
+    const skippedDatabaseCreation = await createDatabase(context, options);
+    for (const firestoreConfig of firestoreConfigs) {
+        if (firestoreConfig.indexes) {
+            prepareIndexes(context, options, firestoreConfig.database, firestoreConfig.indexes);
+        }
+        if (firestoreConfig.rules) {
+            prepareRules(context, rulesDeploy, firestoreConfig.database, firestoreConfig.rules);
+        }
+    }
+    if (context.firestore.rules.length > 0) {
+        try {
+            await rulesDeploy.compile();
+        }
+        catch (err) {
+            if (!skippedDatabaseCreation || (0, error_1.getErrStatus)(err) !== 403) {
+                throw err;
+            }
+            utils.logLabeledWarning("firestore", "Could not check the rules for compilation errors (HTTP 403), most likely because the " +
+                "project has no Firestore database yet. A deploy creates the database before it checks the rules.");
+        }
+    }
+    const rulesContext = context?.firestore?.rules;
+    for (const ruleContext of rulesContext) {
+        const databaseId = ruleContext.databaseId;
+        const rulesFile = ruleContext.rulesFile;
+        if (!rulesFile) {
+            logger_1.logger.error(`Invalid firestore config for ${databaseId} database: ${JSON.stringify(options.config.src.firestore)}`);
+        }
+    }
+}
+@@ firestore deploy
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = default_1;
+const clc = require("colorette");
+const api_1 = require("../../firestore/api");
+const logger_1 = require("../../logger");
+const utils = require("../../utils");
+const rulesDeploy_1 = require("../../rulesDeploy");
+const utils_1 = require("../../utils");
+async function deployRules(context) {
+    const rulesDeploy = context?.firestore?.rulesDeploy;
+    if (!context.firestoreRules || !rulesDeploy) {
+        return;
+    }
+    await rulesDeploy.createRulesets(rulesDeploy_1.RulesetServiceType.CLOUD_FIRESTORE);
+}
+async function deployIndexes(context, options) {
+    if (!context.firestoreIndexes) {
+        return;
+    }
+    const indexesContext = context?.firestore?.indexes;
+    utils.logBullet(clc.bold(clc.cyan("firestore: ")) + "deploying indexes...");
+    const firestoreIndexes = new api_1.FirestoreApi();
+    await Promise.all(indexesContext.map(async (indexContext) => {
+        const { databaseId, indexesFileName, indexesRawSpec } = indexContext;
+        if (!indexesRawSpec) {
+            logger_1.logger.debug(`No Firestore indexes present for ${databaseId} database.`);
+            return;
+        }
+        const indexes = indexesRawSpec.indexes;
+        if (!indexes) {
+            logger_1.logger.error(`${databaseId} database index file must contain "indexes" property.`);
+            return;
+        }
+        const fieldOverrides = indexesRawSpec.fieldOverrides || [];
+        try {
+            await firestoreIndexes.deploy(options, indexes, fieldOverrides, databaseId);
+        }
+        catch (err) {
+            if (err.status !== 404) {
+                throw err;
+            }
+            await (0, utils_1.sleep)(1000);
+            await firestoreIndexes.deploy(options, indexes, fieldOverrides, databaseId);
+        }
+        utils.logSuccess(`${clc.bold(clc.green("firestore:"))} deployed indexes in ${clc.bold(indexesFileName)} successfully for ${databaseId} database`);
+    }));
+}
+async function default_1(context, options) {
+    await deployRules(context);
+    await deployIndexes(context, options);
+}
+box: 26 of 26 checks pass
+list rules: 17 pass 0 fail
+setup: 8 of 8 checks pass
+share: 11 of 11 checks pass
+xlsx: 8 of 8 checks pass
+names: 29 scripts read, 0 to fix
+rules: 200 of 200 checks pass
+  gate: 28 checks, 2 s
+  first: 11 checks, 1 s
+FAIL the words show up on the other screen | Seeing the new tools side by side saves us weeks of calls and demos.
+  team: 27 checks, 8 s
+  race: 4 checks, 7 s
+  hr: 18 checks, 3 s
+  people: 18 checks, 3 s
+  offline: 7 checks, 3 s
+  tricks: 10 checks, 1 s
+  phone: 14 checks, 3 s
+page errors: []
+with sign-in: 136 of 137 checks pass
