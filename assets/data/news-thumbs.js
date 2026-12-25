@@ -1,48 +1,42 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "1e6d4c581601f9ce",
-  "openai-gpt-ada-critterz-short-film-to-game": {
-    "src": "assets/img/news/openai-gpt-ada-critterz-short-film-to-game.jpg",
+  "_for": "3b32254bd60001b3",
+  "luma-build-creative-app-store-timeline-editor": {
+    "src": "assets/img/news/luma-build-creative-app-store-timeline-editor.jpg",
     "w": 960,
     "h": 540,
-    "v": "7f4824b3",
-    "page": "https://openai.com/index/next-generation-game-development/",
+    "v": "dc30f079",
+    "page": "https://lumalabs.ai/news/introducing-luma-build",
     "wanted": "",
-    "image": "https://images.ctfassets.net/kftzwdyauwt9/5gUYmbRL63L1rg0yTMaaS3/8e0c41df6661f49aa6bf3475dbbc2595/f39aa83f7f4f43e29e9637ef10bdc9fe.png?w=1600&h=900&fit=fill"
+    "image": "https://static.cdn-luma.com/files/sanity/09525937-0074-435b-a9c7-b4503b1bf0b8.jpg"
   },
-  "chatgpt-sound-generation-effects-ambience-music": {
-    "src": "assets/img/news/chatgpt-sound-generation-effects-ambience-music.jpg",
+  "dutch-court-meta-camera-glasses-sales-ban": {
+    "src": null,
+    "error": "the site answered 403 Forbidden",
+    "page": "https://apnews.com/article/netherlands-meta-glasses-ban-18dbbeb3bfd5f4401945d70ae9c43b5f",
+    "wanted": ""
+  },
+  "claude-opus-5-6-sonnet-5-6-released": {
+    "src": "assets/img/news/claude-opus-5-6-sonnet-5-6-released.jpg",
+    "w": 960,
+    "h": 504,
+    "v": "7a70c24c",
+    "page": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "wanted": "",
+    "image": "https://assets.claude.com/a39e96880e09f416deea71dc0fb832b6be3aab3a.jpg"
+  },
+  "gs-shop-ai-agent-ar-live-broadcasts": {
+    "src": "assets/img/news/gs-shop-ai-agent-ar-live-broadcasts.jpg",
     "w": 960,
     "h": 540,
-    "v": "cda7cac0",
-    "page": "https://cryptobriefing.com/chatgpt-codex-text-to-audio-stereo-tracks/",
+    "v": "2a3ed088",
+    "page": "https://en.sedaily.com/business/2026/12/22/gs-shop-expands-ar-broadcasts-with-in-house-ai-halves",
     "wanted": "",
-    "image": "https://static.cryptobriefing.com/wp-content/uploads/2026/12/24035400/library-chatgpt-and-codex-can-now-generate-layered-stereo-audio-.jpg"
+    "image": "https://wimg.sedaily.com/news/cms/2026/12/22/news-p.v1.20261222.1c6cdd00ed9d4b1aaf1eddbce23bc2f0_P1.jpg"
   },
-  "komca-korea-ai-assisted-songs-human-parts-royalties": {
-    "src": "assets/img/news/komca-korea-ai-assisted-songs-human-parts-royalties.jpg",
-    "w": 745,
-    "h": 496,
-    "v": "24735483",
-    "page": "https://view.asiae.co.kr/en/article/2026122216562850301",
-    "wanted": "",
-    "image": "https://cphoto.asiae.co.kr/listimglink/1/2026121510031746340_1797296597.jpg"
-  },
-  "canva-dream-lab-22-ai-models-one-workspace": {
-    "src": "assets/img/news/canva-dream-lab-22-ai-models-one-workspace.jpg",
-    "w": 960,
-    "h": 540,
-    "v": "1ff92d50",
-    "page": "https://tribune.net.ph/2026/12/18/canva-expands-dream-lab",
-    "wanted": "",
-    "image": "https://images.assettype.com/tribune/2026-12-18/ke56u87b/01HEROIMAGEDreamLabinCanvaNewsroomThumbnail.webp?w=1200&auto=format&q=70&rect=0%2C0%2C1920%2C1080&h=675&fit=crop"
-  },
-  "grammarly-expert-review-settlement-real-names": {
-    "src": "assets/img/news/grammarly-expert-review-settlement-real-names.jpg",
-    "w": 960,
-    "h": 540,
-    "v": "fe89bf49",
-    "page": "https://www.unite.ai/superhuman-reaches-proposed-settlement-over-grammarlys-ai-experts/",
-    "wanted": "",
-    "image": "https://www.unite.ai/wp-content/uploads/2026/12/superhuman-reaches-proposed-settlement-over-grammarlys-ai-experts.webp"
+  "fake-meta-muse-app-steals-facebook-logins": {
+    "src": null,
+    "error": "the site answered 403 Forbidden",
+    "page": "https://cybernews.com/security/fake-muse-account",
+    "wanted": ""
   }
 };
