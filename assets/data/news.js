@@ -1,5 +1,5 @@
 window.SD_NEWS = {
-  "updated": "2026-12-26T06:42:38+08:00",
+  "updated": "2026-12-26T06:43:42+08:00",
   "stories": [
     {
       "id": "luma-build-creative-app-store-timeline-editor",
@@ -16,9 +16,9 @@ window.SD_NEWS = {
       "kind": "caution",
       "category": "Privacy",
       "title": "Dutch court bans sales of Meta's camera glasses and bars AI training on the footage",
-      "summary": "The Amsterdam court said the glasses make it too easy to film people without them noticing. Meta will appeal. Lesson for shoots and events: tell people before you record them with any wearable camera, and ask first.",
-      "source": "AP News",
-      "url": "https://apnews.com/article/netherlands-meta-glasses-ban-18dbbeb3bfd5f4401945d70ae9c43b5f",
+      "summary": "The Amsterdam court said the glasses make it too easy to film people without them noticing. Fines start on 18 January if Meta does not comply. Lesson for shoots and events: tell people before you record with a wearable camera.",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands",
       "date": "2026-12-24"
     },
     {
@@ -45,11 +45,11 @@ window.SD_NEWS = {
       "id": "fake-meta-muse-app-steals-facebook-logins",
       "kind": "caution",
       "category": "Scam",
-      "title": "Fake Meta Muse AI app on the App Store steals Facebook logins, even with two-step codes",
-      "summary": "A researcher found a copy of Meta's AI agent that captures your Facebook session, opening pages, ad accounts and linked Instagram. Before you log in to any Meta app, check the developer is Meta Platforms, Inc.",
-      "source": "Cybernews",
-      "url": "https://cybernews.com/security/fake-muse-account",
-      "date": "2026-12-21"
+      "title": "Apple removes five fake Meta AI apps built to hijack Facebook accounts past two-step codes",
+      "summary": "Some posed as Meta's Muse AI agent and paid to rank above the real apps. Logging in through one handed over your Facebook session, pages and ad accounts. Before you sign in, check the developer is Meta Platforms, Inc.",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/fake-muse-apps-app-store-facebook-hijacking",
+      "date": "2026-12-24"
     }
   ]
 };
