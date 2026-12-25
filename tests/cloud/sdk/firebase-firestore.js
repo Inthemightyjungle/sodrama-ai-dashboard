@@ -11,7 +11,7 @@ export function initializeFirestore(app) {
   addEventListener('online', () => { drain(); for (const l of D.L) pull(l); }); return D;
 }
 export function connectFirestoreEmulator() {}
-export async function terminate(d) { d.on = false; d.L.clear(); d.ev.close(); }
+export async function terminate(d) { d.on = false; const left = [...d.L]; d.L.clear(); d.ev.close(); left.forEach(l => { if (l.err) l.err({ code: 'aborted', message: 'Firestore shutting down' }); }); }
 export const doc = (d, ...p) => { const path = p.join('/'); if (path.split('/').length % 2) throw new Error('Invalid document reference ' + path); return { kind: 'doc', path, id: path.split('/').pop() }; };
 export const collection = (d, ...p) => { const path = p.join('/'); if (path.split('/').length % 2 === 0) throw new Error('Invalid collection reference ' + path); return { kind: 'list', path }; };
 export const collectionGroup = (d, name) => ({ kind: 'list', path: '*/' + name }), query = q => q;

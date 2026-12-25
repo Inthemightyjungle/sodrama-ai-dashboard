@@ -21,10 +21,10 @@
   function now() { return FS.serverTimestamp(); }
   var net = {
     me: null,
-    doc: function (path, cb, err) { return FS.onSnapshot(at(path), function (s) { if (s.metadata.fromCache && !s.exists()) return; cb(s.exists() ? s.data() : null); }, err); },
+    doc: function (path, cb, err) { return listen(FS.onSnapshot(at(path), function (s) { if (s.metadata.fromCache && !s.exists()) return; cb(s.exists() ? s.data() : null); }, err)); },
     list: function (path, cb, err) {
       var group = path.indexOf('*/') === 0; // "*" stands for every department
-      return FS.onSnapshot(group ? FS.collectionGroup(db, path.slice(2)) : FS.collection(db, path), function (s) { if (s.metadata.fromCache && !s.size) return; var o = {}; s.forEach(function (d) { o[d.id] = d.data(); }); cb(o); }, err);
+      return listen(FS.onSnapshot(group ? FS.collectionGroup(db, path.slice(2)) : FS.collection(db, path), function (s) { if (s.metadata.fromCache && !s.size) return; var o = {}; s.forEach(function (d) { o[d.id] = d.data(); }); cb(o); }, err));
     },
     set: function (path, data) { return FS.setDoc(at(path), data); },
     /* change only these fields: [[['items', 'nab'], value], ...]. null takes a field away */
@@ -36,7 +36,7 @@
     join: function (team) { return change(who.email, { team: team }); },
     lost: lost
   };
-  function listen(off) { stop.push(off); }
+  function listen(off) { stop.push(off); return off; }
   function hush() { stop.forEach(function (f) { f(); }); stop = []; }
 
   /* ---------- who is here ---------- */
@@ -68,10 +68,10 @@
   var asked = false, setup; // setup: undefined until the database answers, null until HR has loaded one
   function company() {
     if (asked) { ready(); return; } asked = true;
-    listen(net.doc('app/setup', function (d) {
+    net.doc('app/setup', function (d) {
       setup = null; try { setup = d && JSON.parse(d.j); } catch (e) { /* the same as none */ } if (!up) { ready(); return; }
       if (setup && setup.at !== P.at) try { P.apply(setup); DB.reload(); st.setup = null; U.toast('HR has updated the setup'); } catch (e) { /* keep the one we have */ }
-    }, lost));
+    }, lost);
   }
   function ready() {
     if (up || setup === undefined || !card || (card.role !== 'hr' && !card.team)) return;
@@ -90,7 +90,7 @@
   }
   async function leave() {
     try { await Promise.race([DB.flush ? DB.flush() : 0, new Promise(function (ok) { setTimeout(ok, 2500); })]); } catch (e) { /* leave anyway */ }
-    hush(); up = false; who = null; try { root.localStorage.removeItem('travel-scan.' + (TS.data.ORG.id || 'sample')); } catch (e) { /* nothing kept */ }
+    ended = true; hush(); up = false; who = null; try { root.localStorage.removeItem('travel-scan.' + (TS.data.ORG.id || 'sample')); } catch (e) { /* nothing kept */ }
     try { await FA.signOut(auth); await FS.terminate(db); } catch (e) { /* reload clears the rest */ } loc.replace(HOME);
   }
 
@@ -177,7 +177,7 @@
       + (lock ? '<span class="nx"></span>' : '<button type="button" class="rnd" data-act="ppdel" data-id="' + id + '" aria-label="Remove ' + id + '" title="Remove">' + icon('x') + '</button>') + '</li>';
   }
   function people() {
-    if (!pp.on) { pp.on = true; listen(net.list('people', function (o) { pp.all = Object.keys(o).map(function (k) { return o[k]; }); A.paint(); }, function (e) { lost(e); })); }
+    if (!pp.on) { pp.on = true; net.list('people', function (o) { pp.all = Object.keys(o).map(function (k) { return o[k]; }); A.paint(); }, lost); }
     var L = (pp.all || []).slice().sort(function (a, b) { var r = function (p) { return p.email === who.email ? 0 : p.owner ? 1 : p.role === 'hr' ? 2 : 3; }; return r(a) - r(b) || (a.email < b.email ? -1 : 1); }), q = pp.q.trim().toLowerCase(), F = L.filter(function (p) { var d = A.dept(p.team); return !q || p.email.indexOf(q) >= 0 || (d && d.name.toLowerCase().indexOf(q) >= 0); }), cut = pp.more || q ? F : F.slice(0, 40), hr = L.filter(function (p) { return p.role === 'hr'; }).length, none = L.filter(function (p) { return p.role !== 'hr' && !A.dept(p.team); }).length;
     return '<section class="blk" data-k="people"><h2>People</h2><p class="sub">Only people on this list can open the app. Staff see their own department. HR sees every trip that is sent.</p><div class="pane padd"><label class="fld ps">Work emails<textarea class="in" id="pp-new" data-in="ppnew" rows="2" placeholder="Paste one or many" autocapitalize="off" spellcheck="false">' + esc(pp.text) + '</textarea></label><label class="fld">Department<select class="in" id="pp-team" data-in="ppteam">' + teams(pp.team, 'Choose') + '</select></label><label class="fld">Access<select class="in" id="pp-role" data-in="pprole">' + roles(pp.role) + '</select></label><button type="button" class="btn solid" data-act="ppadd"' + (pp.busy ? ' disabled' : '') + '>' + (pp.busy ? '<span class="spin"></span>Adding' : icon('plus') + 'Add') + '</button>'
       + (pp.err ? '<p class="err" role="alert">' + icon('info') + esc(pp.err) + '</p>' : '') + (pp.done ? '<p class="note good" role="status">' + icon('check') + '<span>' + esc(pp.done.t) + (pp.done.L.length ? ' They still need to be told. <button type="button" class="lnk" data-act="ppinv">Copy the invite</button>' : '') + '</span></p>' : '') + '</div>'

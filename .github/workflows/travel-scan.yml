@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
+          java-version: 25
       - name: Install the test tools
         run: |
           npm install --no-save --no-audit --no-fund --loglevel=error firebase-tools@15 "firebase@$(cat vendor/FIREBASE)" @firebase/rules-unit-testing || \
@@ -40,7 +40,6 @@ jobs:
           set -o pipefail
           {
             echo "firebase-tools $(npx firebase --version)"
-            ls node_modules/firebase-tools/lib/deploy node_modules/firebase-tools/lib/deploy/auth; cat node_modules/firebase-tools/lib/deploy/auth/*.js | head -150; grep -rl 'provisionFirebaseApp\|initializeAuth' node_modules/firebase-tools/lib | head; # look once
             node tests/run.js && python3 tests/cloud/e2e.py &&
             npx firebase emulators:exec --only auth,firestore --project demo-travel "node tests/cloud/emulator.mjs && BACK=emulator python3 tests/cloud/e2e.py"
           } 2>&1 | tee test.txt

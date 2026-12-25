@@ -138,6 +138,7 @@ def add(g, *names):
 def rows(g): return g.evaluate("TS.list.rows(TS.st.fy).map(x=>x.id)")
 def reason(g, i=0, why='Seeing the new tools side by side saves us weeks of calls and demos.'):
     g.locator('.tc [data-act=why]').nth(i).click(); g.wait_for_selector('#why'); g.click('#dlg [data-key=gains] >> nth=0'); g.fill('#why', why); g.wait_for_timeout(100); g.click('#dlg [data-act=close]:has-text("Done")'); g.wait_for_timeout(150)
+def out(g): g.click('[data-act=cme]'); g.click('#dlg [data-act=cleave]'); return until(g, "!!document.querySelector('[data-form=signin]')")
 def shut(*L): [g.context.close() for g in L]
 
 
@@ -245,10 +246,10 @@ def tricks(b):
     fill(); back.put({'teams/design/drafts/2027.nab': {'why': 'Secret plan', 't': 1}, 'teams/design/lists/2027': {'items': {'nab': {'o': 1, 'at': 1}}}}); a = inside(b, ANA)
     tries = {"another department's list": ("list", "teams/design/lists"), "its drafts": ("list", "teams/design/drafts"), "every request": ("list", "*/trips"), "the people list": ("list", "people")}
     for n, (k, p) in tries.items():
-        r = a.evaluate("([k,p])=>new Promise(ok=>{const s=TS.net[k](p,o=>ok('got '+Object.keys(o).length),e=>ok(e.code));setTimeout(()=>ok('nothing'),5000)})", [k, p]); chk('staff cannot read ' + n + ' from the console', r in ('permission-denied', 'nothing'), r)
+        r = a.evaluate("([k,p])=>new Promise(ok=>{let got=[];TS.net[k](p,o=>{got=Object.keys(o)},e=>ok([e.code,got]));setTimeout(()=>ok(['no refusal',got]),5000)})", [k, p]); chk('staff cannot read ' + n + ' from the console', r[0] == 'permission-denied' and set(r[1]) <= {ANA}, r)
     for n, p, d in (('make themselves HR', 'people/' + ANA, {'role': 'hr'}), ('answer their own request', 'teams/studio/answers/x', {'dept': 'studio', 's': 'ok', 'at': 1}), ('send in another department\u2019s name', 'teams/design/trips/x', {'id': 'x', 'dept': 'design'}), ('change the setup', 'app/config', {'j': '{}', 'at': 1})):
         r = a.evaluate("([p,d])=>TS.net.set(p,d).then(()=>'done',e=>e.code)", [p, d]); chk('staff cannot ' + n, r == 'permission-denied', r)
-    a.evaluate("TS.store.S.admin=true;TS.app.paint()"); go(a, 'hr'); chk('switching the HR pages on by hand shows nothing', a.evaluate('TS.hr.rowsAll().length') == 0); shut(a)
+    a.evaluate("TS.store.S.admin=true;TS.app.paint()"); go(a, 'hr'); a.wait_for_timeout(200); chk('switching the HR pages on by hand shows nothing', a.evaluate('TS.hr.rowsAll().length') == 0); chk('signing out closes every line', out(a)); shut(a)
 
 
 # ---------- phones ----------
