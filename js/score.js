@@ -1,4 +1,4 @@
-/* Travel Scan: scoring. Five parts, each 0 to 100, combined with weights HR can change. */
+/* Travel Scanner: scoring. Five parts, each 0 to 100, combined with weights HR can change. */
 (function (root) {
   'use strict';
   var D = (root.TS && root.TS.data) || (typeof require === 'function' ? require('./data.js') : null);

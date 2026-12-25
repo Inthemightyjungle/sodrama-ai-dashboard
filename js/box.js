@@ -1,4 +1,4 @@
-/* Travel Scan: what travels inside the Excel file, and how the HR desk puts many files together.
+/* Travel Scanner: what travels inside the Excel file, and how the HR desk puts many files together.
    Everything here is plain data in, plain data out, so it can move to a server later.
 
    A file is { app, v, org, at, from: { person: { at, req: { id: request }, fb: { id: rating } } }, dec: { id: { s, at } } }.

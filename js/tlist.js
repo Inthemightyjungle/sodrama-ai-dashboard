@@ -1,4 +1,4 @@
-/* Travel Scan: the rules for a travel list. Order, adding many at once, trips on the same days, and the text to share.
+/* Travel Scanner: the rules for a travel list. Order, adding many at once, trips on the same days, and the text to share.
    Everything here is plain data in, plain data out, so it can move to a server later.
    A list is { eventId: { o: its place, at: when it was added, e: name, city and dates } }. */
 (function (root) {

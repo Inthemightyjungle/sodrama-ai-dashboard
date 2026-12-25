@@ -1,4 +1,4 @@
-/* Travel Scan: the rules for trip feedback. Star ratings, averages, and what they change.
+/* Travel Scanner: the rules for trip feedback. Star ratings, averages, and what they change.
    Everything here is plain data in, plain data out, so it can move to a server later. */
 (function (root) {
   'use strict';

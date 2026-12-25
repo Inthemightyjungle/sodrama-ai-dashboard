@@ -1,4 +1,4 @@
-/* Travel Scan with Firebase: signing in, the people list, and the line to the shared database.
+/* Travel Scanner with Firebase: signing in, the people list, and the line to the shared database.
    js/where.js names the project. Without it, the app runs on its own (solo.js).
    This file only decides what to show. What each person may read and change is decided by firestore.rules, on Google's side. */
 (function (root) {
@@ -109,24 +109,24 @@
   function go(label) { return '<button type="submit" class="btn solid xl"' + (g.busy ? ' disabled' : '') + '>' + (g.busy ? '<span class="spin"></span>' + g.busy : label) + '</button>'; }
   function link(act, label) { return '<button type="button" class="lnk" data-act="' + act + '"' + (g.busy ? ' disabled' : '') + '>' + label + '</button>'; }
   var PAGE = {
-    wait: function () { return '<p class="scan" role="status"><span class="spin"></span>Opening Travel Scan</p>'; },
+    wait: function () { return '<p class="scan" role="status"><span class="spin"></span>Opening Travel Scanner</p>'; },
     signin: function () { return '<h1 tabindex="-1">Sign in</h1><p>Plan work trips, see the cost and send them to HR.</p><form data-form="signin" novalidate>' + box('g-email', 'Work email', 'email', 'username') + box('g-pass', 'Password', 'password', 'current-password') + err() + go('Sign in') + '</form><div class="gl">' + link('gsetup', 'First time here?') + link('greset', 'Forgot your password?') + '</div>'; },
     setup: function () { return '<h1 tabindex="-1">First time here?</h1><p>Use the work email HR has for you, and choose a password.</p><form data-form="setup" novalidate>' + box('g-email', 'Work email', 'email', 'username') + box('g-new', 'Choose a password, 8 characters or more', 'password', 'new-password') + err() + go('Continue') + '</form><div class="gl">' + link('gback', 'I have a password already') + '</div>'; },
     verify: function () { return '<h1 tabindex="-1">Check your email</h1><p>We sent a link to <b>' + esc(g.email) + '</b>. Open it, then come back here.</p>' + err() + '<div class="gb">' + btn('gcheck', g.busy || 'I have opened it', true, g.busy ? '' : 'check') + '</div><p class="note">' + icon('info') + '<span>Not there? Look in your junk folder first.</span></p><div class="gl">' + link('gagain', 'Send it again') + link('gleave', 'Use another email') + '</div>'; },
     reset: function () { return '<h1 tabindex="-1">Choose a new password</h1><p>We will email you a link.</p><form data-form="reset" novalidate>' + box('g-email', 'Work email', 'email', 'username') + err() + go('Email me the link') + '</form><div class="gl">' + link('gback', 'Back to sign in') + '</div>'; },
     sent: function () { return '<h1 tabindex="-1">Check your email</h1><p>If <b>' + esc(g.email) + '</b> has a sign-in here, a link to choose a new password is on its way. Look in your junk folder too.</p><div class="gb">' + btn('gback', 'Back to sign in', true) + '</div>'; },
-    out: function () { return '<h1 tabindex="-1">You are not on the list yet</h1><p>Ask HR to add <b>' + esc(g.email) + '</b> to Travel Scan. This page opens by itself when they do.</p><div class="gb">' + btn('gleave', 'Sign out') + '</div>'; },
+    out: function () { return '<h1 tabindex="-1">You are not on the list yet</h1><p>Ask HR to add <b>' + esc(g.email) + '</b> to Travel Scanner. This page opens by itself when they do.</p><div class="gb">' + btn('gleave', 'Sign out') + '</div>'; },
     team: function () { return '<h1 tabindex="-1">Nearly there</h1><p>HR still has to set your department. This page opens by itself when they do.</p><div class="gb">' + btn('gleave', 'Sign out') + '</div>'; },
-    soon: function () { return '<h1 tabindex="-1">Almost ready</h1><p>HR is still setting up Travel Scan. This page opens by itself when they finish.</p><div class="gb">' + btn('gleave', 'Sign out') + '</div>'; },
+    soon: function () { return '<h1 tabindex="-1">Almost ready</h1><p>HR is still setting up Travel Scanner. This page opens by itself when they finish.</p><div class="gb">' + btn('gleave', 'Sign out') + '</div>'; },
     load: function () { return '<h1 tabindex="-1">Load your company\u2019s setup</h1><p>The setup file holds your departments, goals, rates and past trips. You only do this once.</p>' + err() + '<div class="gb">' + btn('cload', g.busy || 'Choose the setup file', true, g.busy ? '' : 'file') + btn('csample', 'Try it with a sample company') + '</div><div class="gl">' + link('gleave', 'Sign out') + '</div>'; },
-    offline: function () { return '<h1 tabindex="-1">No connection</h1><p>Travel Scan needs the internet to open your department\u2019s plans. This page opens by itself when you are back online.</p><div class="gb">' + btn('gretry', 'Try again', true, 'refresh') + '</div>'; },
+    offline: function () { return '<h1 tabindex="-1">No connection</h1><p>Travel Scanner needs the internet to open your department\u2019s plans. This page opens by itself when you are back online.</p><div class="gb">' + btn('gretry', 'Try again', true, 'refresh') + '</div>'; },
     slow: function () { return '<h1 tabindex="-1">Still trying</h1><p>The connection is slow, or this network blocks Google\u2019s database. Try another network if this takes long.</p><div class="gb">' + btn('gretry', 'Try again', true, 'refresh') + '</div><div class="gl">' + link('gleave', 'Sign out') + '</div>'; },
     trouble: function () { return '<h1 tabindex="-1">That did not open</h1><p>Try again. If it keeps happening, tell HR.</p><div class="gb">' + btn('gretry', 'Try again', true, 'refresh') + (who ? btn('gleave', 'Sign out') : '') + '</div>'; }
   };
   function err() { return (g.err ? '<p class="err" role="alert">' + icon('info') + esc(g.err) + '</p>' : '') + (g.note ? '<p class="note good" role="status">' + icon('check') + '<span>' + esc(g.note) + '</span></p>' : ''); }
   function draw() {
-    if (up) return; doc.title = 'Travel Scan';
-    U.render(doc.getElementById('app'), '<div class="sky" data-k="sky" aria-hidden="true"><img src="img/sky.jpg" alt=""></div><main id="main" class="gate" data-k="gate"><section class="glass gc" data-k="g-' + g.p + '"><div class="gm">' + icon('brand', 'mark') + '<span>Travel Scan</span></div>' + PAGE[g.p]() + '</section></main>');
+    if (up) return; doc.title = 'Travel Scanner';
+    U.render(doc.getElementById('app'), '<div class="sky" data-k="sky" aria-hidden="true"><img src="img/sky.jpg" alt=""></div><main id="main" class="gate" data-k="gate"><section class="glass gc" data-k="g-' + g.p + '"><div class="gm">' + icon('brand', 'mark') + '<span>Travel Scanner</span></div>' + PAGE[g.p]() + '</section></main>');
   }
   function show(p) {
     var was = g.p; g.p = p; g.err = g.note = g.busy = ''; g.see = false; draw(); if (was === p || p === 'wait') return;
@@ -170,7 +170,7 @@
   function change(mail, o) { var f = Object.keys(o).map(function (k) { return [[k], o[k]]; }); return net.put('people/' + mail, f.concat([[['changed'], now()], [['changedBy'], who.email]])); }
   function teams(v, none) { return '<option value="">' + none + '</option>' + A.cfg().depts.map(function (d) { return '<option value="' + esc(d.id) + '"' + (d.id === v ? ' selected' : '') + '>' + esc(d.name) + '</option>'; }).join(''); }
   function roles(v) { return [['staff', 'Staff'], ['hr', 'HR']].map(function (r) { return '<option value="' + r[0] + '"' + (r[0] === v ? ' selected' : '') + '>' + r[1] + '</option>'; }).join(''); }
-  function invite(L) { return 'Hi, you can now plan work trips in Travel Scan.\n\n1. Open ' + HOME + '\n2. Press "First time here?" and use ' + (L.length === 1 ? 'this email address: ' + L[0] : 'your work email address') + '\n3. Open the link we email you, then come back and carry on.'; }
+  function invite(L) { return 'Hi, you can now plan work trips in Travel Scanner.\n\n1. Open ' + HOME + '\n2. Press "First time here?" and use ' + (L.length === 1 ? 'this email address: ' + L[0] : 'your work email address') + '\n3. Open the link we email you, then come back and carry on.'; }
   function person(p) {
     var me = p.email === who.email, lock = me || p.owner, s = p.seen && p.seen.toMillis ? 'Last opened ' + C.fmtDate(C.ds(new Date(p.seen.toMillis()))) : 'Has not signed in yet', id = esc(p.email);
     return '<li data-k="pp-' + id + '"><span class="av" aria-hidden="true">' + esc(p.email.charAt(0).toUpperCase()) + '</span><span class="pw"><b>' + id + '</b><small>' + (me ? 'You' : p.owner ? 'Owner' : s) + '</small></span><label class="vh" for="pt-' + id + '">Department of ' + id + '</label><select class="in" id="pt-' + id + '" data-in="ppset" data-key="team" data-id="' + id + '">' + teams(p.team, 'No department') + '</select><label class="vh" for="pr-' + id + '">Access of ' + id + '</label><select class="in pr" id="pr-' + id + '" data-in="ppset" data-key="role" data-id="' + id + '"' + (lock ? ' disabled title="' + (me ? 'Ask someone else in HR to change this' : 'The owner always stays in HR') + '"' : '') + '>' + roles(p.role) + '</select>'
@@ -216,7 +216,7 @@
   var inp = doc.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json'; inp.hidden = true; inp.id = 'cs-in'; inp.setAttribute('aria-hidden', 'true'); doc.body.appendChild(inp);
   X.cload = function () { inp.value = ''; inp.click(); };
   inp.onchange = async function () {
-    var f = inp.files[0], p, bad = 'That is not a Travel Scan setup file. It ends in .json.'; if (!f) return; if (!up) { g.err = ''; g.busy = 'Loading'; draw(); }
+    var f = inp.files[0], p, bad = 'That is not a Travel Scanner setup file. It ends in .json.'; if (!f) return; if (!up) { g.err = ''; g.busy = 'Loading'; draw(); }
     try { p = JSON.parse(await f.text()); if (!p || p.v !== 1 || !p.cfg || !Array.isArray(p.cfg.depts) || !p.cfg.depts.length) throw 0; } catch (e) { if (up) U.toast(bad); else { g.busy = ''; g.err = bad; draw(); } return; }
     if (up) { st.modal = { t: 'confirm', title: 'Load this setup for everyone?', text: 'It has ' + plural(p.cfg.depts.length, 'department') + '. Departments, goals and rates are replaced. People, lists and requests stay.', act: 'cloadyes', yes: 'Load it', p: p }; A.paint(); return; }
     try { await keep(p); } catch (e) { g.busy = ''; g.err = 'That did not save. Try again.'; draw(); }

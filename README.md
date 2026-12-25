@@ -1,8 +1,8 @@
-# Travel Scan
+# Travel Scanner
 
 Plan work trips from Singapore. See the events worth going to, what each trip costs, and send it to HR.
 
-This branch holds Travel Scan and nothing else. It is separate from the dashboard on `main`.
+This branch holds Travel Scanner and nothing else. It is separate from the dashboard on `main`.
 
 ## Who sees what
 

@@ -1,4 +1,4 @@
-/* Travel Scan: night views of the streets around each venue, drawn from OpenStreetMap data (c) OpenStreetMap contributors, ODbL. */
+/* Travel Scanner: night views of the streets around each venue, drawn from OpenStreetMap data (c) OpenStreetMap contributors, ODbL. */
 (function (root) {
   'use strict';
   var D = (root.TS && root.TS.data) || (typeof require === 'function' ? require('./data.js') : null);

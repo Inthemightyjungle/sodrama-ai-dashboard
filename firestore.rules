@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Travel Scan: who can read and change what in the database.
+// Travel Scanner: who can read and change what in the database.
 //
 //   people/{email}               who may come in: { email, role: "staff" or "hr", team, added, addedBy, changed?, changedBy?, seen?, owner? }
 //   app/setup                    the company's setup: teams, goals, rates. HR loads it once

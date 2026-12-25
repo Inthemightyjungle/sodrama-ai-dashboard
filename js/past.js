@@ -1,4 +1,4 @@
-/* Travel Scan: past trips and what people thought of them. Which department went where, when, and its star ratings.
+/* Travel Scanner: past trips and what people thought of them. Which department went where, when, and its star ratings.
    Departments and headcount only, never names or costs. */
 (function (root) {
   'use strict';

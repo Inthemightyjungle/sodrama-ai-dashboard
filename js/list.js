@@ -1,4 +1,4 @@
-/* Travel Scan: my travel list. One list for each team and year: put trips in order, add, remove, say who goes and why, send.
+/* Travel Scanner: my travel list. One list for each team and year: put trips in order, add, remove, say who goes and why, send.
    The list is kept in each person's own space (store.js), so other teams cannot open it. */
 (function (root) {
   'use strict';

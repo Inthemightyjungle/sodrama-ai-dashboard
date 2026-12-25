@@ -8,6 +8,6 @@ let c = null; try { c = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 
 const conf = {}; for (const k of ['projectId', 'apiKey', 'authDomain', 'appId']) { if (typeof c[k] !== 'string' || !/^[\w.:-]{5,120}$/.test(c[k])) fail('The settings have no ' + k + '.'); conf[k] = c[k]; }
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
 for (const f of FILES) fs.copyFileSync(path.join(R, f), path.join(OUT, f)); for (const f of FOLDERS) fs.cpSync(path.join(R, f), path.join(OUT, f), { recursive: true });
-fs.writeFileSync(path.join(OUT, 'js/where.js'), '/* Travel Scan: the Firebase project this copy uses. These values are not secret: firestore.rules decides who may read what. */\nwindow.TRAVEL_SCAN_CLOUD = ' + JSON.stringify(conf) + ';\n');
+fs.writeFileSync(path.join(OUT, 'js/where.js'), '/* Travel Scanner: the Firebase project this copy uses. These values are not secret: firestore.rules decides who may read what. */\nwindow.TRAVEL_SCAN_CLOUD = ' + JSON.stringify(conf) + ';\n');
 fs.writeFileSync(path.join(OUT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 if (spawnSync(process.execPath, [path.join(__dirname, 'stamp.js'), OUT], { stdio: 'inherit' }).status) process.exit(1); console.log('ready for ' + conf.projectId + ' in ' + OUT);

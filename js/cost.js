@@ -1,4 +1,4 @@
-/* Travel Scan: dates and costs. Pure functions, no page access. */
+/* Travel Scanner: dates and costs. Pure functions, no page access. */
 (function (root) {
   'use strict';
   var D = (root.TS && root.TS.data) || (typeof require === 'function' ? require('./data.js') : null);

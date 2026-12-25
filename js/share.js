@@ -1,4 +1,4 @@
-/* Travel Scan: colleagues working in one space. What to save when something changes, and how two people's changes
+/* Travel Scanner: colleagues working in one space. What to save when something changes, and how two people's changes
    come together. Plain data in, plain data out. Used with a shared database (cloud.js, store.js). */
 (function (root) {
   'use strict';

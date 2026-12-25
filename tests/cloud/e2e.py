@@ -1,9 +1,9 @@
-"""Travel Scan with Firebase, from start to finish in a real browser: a stranger, two colleagues, another department and HR.
+"""Travel Scanner with Firebase, from start to finish in a real browser: a stranger, two colleagues, another department and HR.
 
   python3 tests/cloud/e2e.py [part ...]                 on this computer, with the stand-in in fake.js
   BACK=emulator python3 tests/cloud/e2e.py [part ...]   with the real Firebase library, on Firebase's own emulators (see the workflow)
 """
-import atexit, functools, http.server, json, os, re, subprocess, sys, tempfile, threading, time, urllib.error, urllib.parse, urllib.request
+import atexit, base64, functools, http.server, json, os, re, struct, subprocess, sys, tempfile, threading, time, urllib.error, urllib.parse, urllib.request, zlib
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); REAL = os.environ.get('BACK') == 'emulator'; PORT = 8765 if REAL else 8141; BASE = f'http://localhost:{PORT}/'; P = 'demo-travel'; PW = 'trip-to-somewhere'; TMP = tempfile.mkdtemp()
@@ -140,6 +140,8 @@ def rows(g): return g.evaluate("TS.list.rows(TS.st.fy).map(x=>x.id)")
 def reason(g, i=0, why='Seeing the new tools side by side saves us weeks of calls and demos.'):
     g.locator('.tc [data-act=why]').nth(i).click(); g.wait_for_selector('#why'); g.click('#dlg [data-key=gains] >> nth=0'); g.fill('#why', why); g.wait_for_timeout(100); g.click('#dlg [data-act=close]:has-text("Done")'); g.wait_for_timeout(150)
 def out(g): g.click('[data-act=cme]'); g.click('#dlg [data-act=cleave]'); return until(g, "!!document.querySelector('[data-form=signin]')")
+def png(w, h): rows = b''.join(b'\0' + bytes((20, 20, 20, 255)) * w for _ in range(h)); part = lambda k, d: struct.pack('>I', len(d)) + k + d + struct.pack('>I', zlib.crc32(k + d)); return 'data:image/png;base64,' + base64.b64encode(b'\x89PNG\r\n\x1a\n' + part(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 6, 0, 0, 0)) + part(b'IDAT', zlib.compress(rows)) + part(b'IEND', b'')).decode()
+LOGO = png(130, 58); BAR = "[...document.querySelectorAll('.bar .brand img, .bar .brand .i, .bar .brand span, .bar .nav a, .bar .me')].filter(e=>e.getBoundingClientRect().width).map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.right)]})"
 def shut(*L): [g.context.close() for g in L]
 
 
@@ -167,7 +169,7 @@ def first(b):
     a = page(b); enter(a, ANA); chk('staff wait while HR sets up', until(a, "document.querySelector('h1').innerText==='Almost ready'"), h1(a)); back.put({'people/' + ANA: who(ANA, 'hr')}); chk('someone made HR while they wait is asked for the file', sees(a, 'Load your company', 'h1'), h1(a)); back.put({'people/' + ANA: None}); chk('and someone taken off the list is told', sees(a, 'not on the list yet', 'h1'), h1(a)); back.put({'people/' + ANA: who(ANA)}); chk('and back again', sees(a, 'Almost ready', 'h1'), h1(a)); g = page(b); enter(g, OWNER); chk('the owner is asked for the setup file', until(g, "/Load your company/.test(document.querySelector('h1').innerText)"), h1(g))
     wrong = os.path.join(TMP, 'x.json'); open(wrong, 'w').write('{"a":1}')
     with g.expect_file_chooser() as f: g.click('[data-act=cload]')
-    f.value.set_files(wrong); chk('another file is refused', until(g, "/not a Travel Scan setup file/.test(document.body.innerText)"), text(g))
+    f.value.set_files(wrong); chk('another file is refused', until(g, "/not a Travel Scanner setup file/.test(document.body.innerText)"), text(g))
     with g.expect_file_chooser() as f: g.click('[data-act=cload]')
     f.value.set_files(FILE); g.wait_for_selector('.bar', timeout=12000); a.wait_for_selector('.bar', timeout=12000); chk('it opens for everyone', until(a, f"document.getElementById('app').innerText.includes('{T['studio']}')"), text(a)[:200]); chk('with the company\u2019s own rates', g.evaluate('TS.app.cfg().rates.hour') == 77 and a.evaluate('TS.app.cfg().rates.hour') == 77)
     chk('past trips got their own place', 'past/ibc-26' in back.docs() and 'IBC' not in json.loads(back.docs()['app/setup']['j']).get('past', '')); chk('HR without a department picks one', until(g, "/Which team are you in/.test(document.body.innerText)"), text(g)[:300]); g.locator('.team', has_text=T['studio']).first.click(); chk('and lands in it', until(g, "TS.net && TS.net.me.team==='studio' && !!document.querySelector('.about')", 14), text(g)[:200]); shut(a, g)
@@ -262,6 +264,11 @@ def phone(b):
     back.put({'people/' + HR: who(HR, 'hr', 'studio'), 'teams/studio/lists/2027': {'items': {f'e{i}': {'o': i, 'at': 1} for i in range(1)} | {'nab': {'o': 1, 'at': 1}, 'ibc': {'o': 2, 'at': 1}}}, 'teams/studio/trips/a': mk('a', '2026-10-02', '2026-10-04'), 'teams/studio/answers/a': {'dept': 'studio', 's': 'ok', 'at': 1}}); until(g, "TS.net&&TS.net.me.team==='studio'&&TS.store.S.ready", 14); g.wait_for_timeout(500)
     for w in (390, 360, 320): g.set_viewport_size({'width': w, 'height': 700}); g.wait_for_timeout(80); box = g.evaluate("[...document.querySelectorAll('.bar .brand, .bar .nav a, .bar .me')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.right)]})"); chk(f'nor at {w} px, with numbers on the buttons', all(x[1] <= y[0] + 1 for x, y in zip(box, box[1:])) and box[-1][1] <= w and wide(g) == 0, box)
     g.set_viewport_size({'width': 390, 'height': 780}); g.screenshot(path=os.path.join(TMP, 'phone.png')); os.environ.get('SHOTS') and g.screenshot(path=os.path.join(os.environ['SHOTS'], 'phone-hr.png'))
+    back.put({'people/' + ANA: who(ANA)}); s = page(b, **k); enter(s, ANA); s.wait_for_selector('.bar'); until(s, 'TS.store.S.ready'); s.wait_for_timeout(300)
+    for logo in ('', LOGO):  # with the app's own sign, and with a company's wide logo next to the name
+        if logo: q = {k: v for k, v in SETUP.items() if k != 'past'}; back.put({'app/setup': {'j': json.dumps({**q, 'at': 2000, 'org': {**q['org'], 'logo': logo}}), 'at': 2000}}); chk('a logo shows up', until(s, "!!document.querySelector('.brand img')")); g.wait_for_timeout(200)
+        for x, n, L in ((s, 'staff', (640, 500, 461, 460, 430, 390, 360, 320)), (g, 'HR', (640, 500, 461, 460, 390, 360, 320))):
+            for w in L: x.set_viewport_size({'width': w, 'height': 700}); x.wait_for_timeout(60); box = x.evaluate(BAR); chk(f'the {n} bar fits {w} px, ' + ('with' if logo else 'without') + ' a logo', all(p[1] <= q[0] + 1 for p, q in zip(box, box[1:])) and box[-1][1] <= w and wide(x) == 0, box)
     small = g.evaluate("[...document.querySelectorAll('.padd .in,.ppl select')].filter(e=>parseFloat(getComputedStyle(e).fontSize)<16).length"); chk('nothing an iPhone would zoom in on', small == 0, small); shut(g)
 
 

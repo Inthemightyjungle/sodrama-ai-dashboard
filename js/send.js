@@ -1,4 +1,4 @@
-/* Travel Scan: trips go to HR as an Excel file, and HR puts the files together on the HR desk.
+/* Travel Scanner: trips go to HR as an Excel file, and HR puts the files together on the HR desk.
    Used when the app runs on its own. Inside Claude, requests go to a shared database instead.
    With a company server later, open() and addFiles() are the two places to change. */
 (function (root) {
@@ -37,7 +37,7 @@
       + (n ? '<ul class="sendl">' + few.map(function (r) { return '<li><img src="img/t/' + A.imgOf(r.ev) + '.jpg" alt=""><span><b>' + esc(r.ev.name) + '</b><small>' + C.fmtRange(r.ev.from, r.ev.to) + ', ' + plural(r.pax, 'person', 'people') + '</small></span><b class="num">' + money(r.total) + '</b></li>'; }).join('') + (n > few.length ? '<li class="more"><span>And ' + (n - few.length) + ' more</span></li>' : '') + '</ul>' : '')
       + '<div class="filec">' + icon('file') + '<span><b>' + esc(m.name) + '</b><small>Every trip you have sent is inside, so HR always has your latest plan.</small></span></div>'
       + (m.done ? '<p class="note good" role="status">' + icon('check') + '<span>' + (m.done === 'share' ? 'Shared. HR adds the file to their desk.' : url ? 'Saved to your downloads. Now drop it in HR\u2019s folder.' : 'Saved to your downloads. Now attach it in an email or Teams chat to HR.') + '</span></p>' : '')
-      + '<div class="dlg-f">' + (m.done ? sv(false, 'Save again') + (mail ? '<a class="btn" href="mailto:' + esc(encodeURIComponent(to).replace('%40', '@')) + '?subject=' + encodeURIComponent(m.name.replace(/\.xlsx$/, '')) + '&amp;body=' + encodeURIComponent('Hi, our travel requests are in the attached file. It goes into the HR desk in Travel Scan.') + '">' + icon('send') + 'Write the email</a>' : url ? '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + icon('out') + 'Open HR\u2019s folder</a>' : '') + '<button type="button" class="btn solid" data-act="close">Done</button>'
+      + '<div class="dlg-f">' + (m.done ? sv(false, 'Save again') + (mail ? '<a class="btn" href="mailto:' + esc(encodeURIComponent(to).replace('%40', '@')) + '?subject=' + encodeURIComponent(m.name.replace(/\.xlsx$/, '')) + '&amp;body=' + encodeURIComponent('Hi, our travel requests are in the attached file. It goes into the HR desk in Travel Scanner.') + '">' + icon('send') + 'Write the email</a>' : url ? '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + icon('out') + 'Open HR\u2019s folder</a>' : '') + '<button type="button" class="btn solid" data-act="close">Done</button>'
         : '<button type="button" class="btn plain" data-act="close">Not now</button>' + (m.file ? touch ? sv(false, 'Save') + sh(true) : sh(false) + sv(true, 'Save the file') : sv(true, 'Save the file'))) + '</div>';
   }
   X.fopen = function () { open(''); };
@@ -59,7 +59,7 @@
   }
 
   /* ---------- opening files ---------- */
-  var WHY = { file: 'is not a Travel Scan file.', kind: 'is not an .xlsx file. Save it as .xlsx in Excel, then add it again.', big: 'is too big to be a Travel Scan file.', newer: 'was made by a newer version. Reload this page, then add it again.', broken: 'is damaged. Ask the team to send it again.', lib: 'could not be opened. ' + NOLIB };
+  var WHY = { file: 'is not a Travel Scanner file.', kind: 'is not an .xlsx file. Save it as .xlsx in Excel, then add it again.', big: 'is too big to be a Travel Scanner file.', newer: 'was made by a newer version. Reload this page, then add it again.', broken: 'is damaged. Ask the team to send it again.', lib: 'could not be opened. ' + NOLIB };
   async function readFile(f) {
     if (!/\.xlsx$/i.test(f.name || '')) throw { code: /\.(xls|xlsm|csv|ods|numbers)$/i.test(f.name || '') ? 'kind' : 'file' }; if (f.size > 30e6) throw { code: 'big' };
     var got = await TS.xlsx.read(await f.arrayBuffer()); if (got.org !== D.ORG.id) throw { code: 'org', org: got.org }; return got;

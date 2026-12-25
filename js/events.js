@@ -1,4 +1,4 @@
-/* Travel Scan: more events, how long each has run, and where it happens on the map.
+/* Travel Scanner: more events, how long each has run, and where it happens on the map.
    since = first year held. sq 1 = checked against the page in su, 0 = general knowledge, shown as "about".
    sz = size, 1 (under 5,000 people) to 4 (100,000 or more). v = venue map. hf = how much hotels rise that week. */
 (function (root) {

@@ -1,4 +1,4 @@
-/* Travel Scan: a company's own setup. Its teams, goals, rates and prices, trips already taken, name and logo.
+/* Travel Scanner: a company's own setup. Its teams, goals, rates and prices, trips already taken, name and logo.
 
    The public copy of this app carries only a made-up sample. A real setup is locked with a long random key (AES-GCM,
    256 bits) into the file setup.json. The key is in the staff link, after the #. Browsers never send that part of a
@@ -49,7 +49,7 @@
   function how(iv) { return { name: 'AES-GCM', iv: iv, additionalData: new TextEncoder().encode(NAME) }; }
   async function lock(p, key) {
     var iv = root.crypto.getRandomValues(new Uint8Array(12)), data = await root.crypto.subtle.encrypt(how(iv), await keyOf(key), new TextEncoder().encode(JSON.stringify(p)));
-    return { about: 'A locked company setup for Travel Scan. It opens only with the staff link.', v: 1, iv: b64(iv), data: b64(new Uint8Array(data)) };
+    return { about: 'A locked company setup for Travel Scanner. It opens only with the staff link.', v: 1, iv: b64(iv), data: b64(new Uint8Array(data)) };
   }
   async function unlock(f, key) {
     if (!f || typeof f !== 'object' || f.v !== 1 || typeof f.iv !== 'string' || typeof f.data !== 'string') throw { code: 'file' };

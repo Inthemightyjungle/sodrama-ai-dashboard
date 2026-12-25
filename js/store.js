@@ -1,4 +1,4 @@
-/* Travel Scan: storage.
+/* Travel Scanner: storage.
    In Claude, everything is saved in this page's own database:
      config/app       departments, rates, goals, weights (HR writes, everyone reads)
      events, quotes, scans   what live searches found (shared)

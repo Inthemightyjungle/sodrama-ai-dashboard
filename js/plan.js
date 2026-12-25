@@ -1,4 +1,4 @@
-/* Travel Scan: "Show me the itinerary". Pick a flight, a landing day and a hotel, and see what each choice does to the cost and the day. */
+/* Travel Scanner: "Show me the itinerary". Pick a flight, a landing day and a hotel, and see what each choice does to the cost and the day. */
 (function (root) {
   'use strict';
   var TS = root.TS, D = TS.data, C = TS.cost, U = TS.ui, A = TS.app, doc = document, st = TS.st;

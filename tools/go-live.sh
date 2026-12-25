@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Puts Travel Scan online, in a Firebase project of its own. Run it in Google's Cloud Shell, signed in as the owner:
+# Puts Travel Scanner online, in a Firebase project of its own. Run it in Google's Cloud Shell, signed in as the owner:
 #   git clone -q --depth 1 -b travel-scan https://github.com/Inthemightyjungle/sodrama-ai-dashboard ts && bash ts/tools/go-live.sh
 # Safe to run again: it carries on where it stopped. It asks for no password and stores no key.
 # To give the owner's place to another address than the one signed in here: OWNER=name@company.com bash ts/tools/go-live.sh
@@ -20,10 +20,10 @@ HERE=$(gcloud config get-value account 2>/dev/null); [ -n "$HERE" ] || stop "Nob
 OWNER=$(printf '%s' "${OWNER:-$HERE}" | tr 'A-Z' 'a-z'); echo "Signed in. The owner will be: $OWNER"
 
 step "1 of 8. The project"
-ID=${PROJECT:-$(gcloud projects list --filter='labels.app=travel-scan AND lifecycleState=ACTIVE' --format='value(projectId)' 2>/dev/null | head -1)}
+ID=${PROJECT:-$(gcloud projects list --filter='labels.app=travel-scanner AND lifecycleState=ACTIVE' --format='value(projectId)' 2>/dev/null | head -1)}
 if [ -z "$ID" ]; then
-  ID="travel-scan-$(od -An -N4 -tx1 /dev/urandom | tr -d ' \n' | cut -c1-5)"
-  gcloud projects create "$ID" --name='Travel Scan' --labels=app=travel-scan || stop "Google did not make the project. The lines above say why."
+  ID="travel-scanner-$(od -An -N4 -tx1 /dev/urandom | tr -d ' \n' | cut -c1-5)"
+  gcloud projects create "$ID" --name='Travel Scanner' --labels=app=travel-scanner || stop "Google did not make the project. The lines above say why."
 fi
 gcloud config set project "$ID" >/dev/null 2>&1; export GOOGLE_CLOUD_PROJECT="$ID"; NUM=$(gcloud projects describe "$ID" --format='value(projectNumber)'); [ -n "$NUM" ] || stop "The project does not answer."
 echo "$ID"
@@ -32,7 +32,7 @@ step "2 of 8. Firebase"
 try gcloud services enable firebase.googleapis.com firestore.googleapis.com firebaserules.googleapis.com firebasehosting.googleapis.com identitytoolkit.googleapis.com iam.googleapis.com iamcredentials.googleapis.com sts.googleapis.com cloudresourcemanager.googleapis.com || stop "The services did not switch on."
 FIRE="https://firebase.googleapis.com/v1beta1/projects/$ID"
 if [ -z "$(ask "$FIRE" .projectId)" ]; then api POST "$FIRE:addFirebase" '{}' | jq -r '.error.message // empty'; has "$FIRE" .projectId || stop "Firebase was not added. Open https://console.firebase.google.com, choose Add project, pick $ID, then run this again."; fi
-if [ -z "$(ask "$FIRE/webApps" '.apps[0].appId')" ]; then api POST "$FIRE/webApps" '{"displayName":"Travel Scan"}' | jq -r '.error.message // empty'; has "$FIRE/webApps" '.apps[0].appId' || stop "The web app was not made."; fi
+if [ -z "$(ask "$FIRE/webApps" '.apps[0].appId')" ]; then api POST "$FIRE/webApps" '{"displayName":"Travel Scanner"}' | jq -r '.error.message // empty'; has "$FIRE/webApps" '.apps[0].appId' || stop "The web app was not made."; fi
 api GET "$FIRE/webApps/$(ask "$FIRE/webApps" '.apps[0].appId')/config" > "$TMP/conf.json"; jq -e .apiKey "$TMP/conf.json" >/dev/null || stop "The app's settings did not come."
 jq --arg s "$ID" '.hosting.site = $s' firebase.json > live.json
 FB="npx -y firebase-tools@15"; $FB projects:list >/dev/null 2>&1 || FB=firebase; $FB projects:list >/dev/null 2>&1 || stop "The Firebase tool is not signed in. Type: firebase login --no-localhost, follow it, then run this again."
@@ -47,7 +47,7 @@ try fb deploy --only auth || true
 if [ "$(api GET "https://identitytoolkit.googleapis.com/admin/v2/projects/$ID/config" | jq -r '.signIn.email.enabled // false')" = true ]; then
   echo "on"
   api PATCH "https://identitytoolkit.googleapis.com/admin/v2/projects/$ID/config?updateMask=notification.sendEmail.verifyEmailTemplate.senderDisplayName,notification.sendEmail.verifyEmailTemplate.subject,notification.sendEmail.resetPasswordTemplate.senderDisplayName,notification.sendEmail.resetPasswordTemplate.subject" \
-    '{"notification":{"sendEmail":{"verifyEmailTemplate":{"senderDisplayName":"Travel Scan","subject":"Confirm your email for Travel Scan"},"resetPasswordTemplate":{"senderDisplayName":"Travel Scan","subject":"Choose a new password for Travel Scan"}}}}' | jq -r '.error.message // "emails say Travel Scan"'
+    '{"notification":{"sendEmail":{"verifyEmailTemplate":{"senderDisplayName":"Travel Scanner","subject":"Confirm your email for Travel Scanner"},"resetPasswordTemplate":{"senderDisplayName":"Travel Scanner","subject":"Choose a new password for Travel Scanner"}}}}' | jq -r '.error.message // "emails say Travel Scanner"'
   api PATCH "https://identitytoolkit.googleapis.com/admin/v2/projects/$ID/config?updateMask=passwordPolicyConfig" '{"passwordPolicyConfig":{"passwordPolicyEnforcementState":"ENFORCE","passwordPolicyVersions":[{"customStrengthOptions":{"minPasswordLength":8}}]}}' | jq -r '.error.message // "passwords need 8 characters"'
 else later "Switch on email sign-in: Firebase console, Authentication, Get started, Email/Password, Enable, Save."; fi
 
@@ -65,15 +65,15 @@ fi
 
 step "7 of 8. Publishing from GitHub, without a key"
 SA="publisher@$ID.iam.gserviceaccount.com"; POOL="projects/$NUM/locations/global/workloadIdentityPools/github"
-gcloud iam service-accounts describe "$SA" >/dev/null 2>&1 || gcloud iam service-accounts create publisher --display-name='Publishes Travel Scan from GitHub' --quiet
-gcloud iam roles describe travelScanPublisher --project="$ID" >/dev/null 2>&1 || gcloud iam roles create travelScanPublisher --project="$ID" --title='Travel Scan publisher' --permissions=datastore.databases.get,datastore.databases.getMetadata,serviceusage.services.get,serviceusage.services.use --quiet >/dev/null
-sleep 5; for r in roles/firebasehosting.admin roles/firebaserules.admin "projects/$ID/roles/travelScanPublisher"; do try gcloud projects add-iam-policy-binding "$ID" --member="serviceAccount:$SA" --role="$r" --condition=None --quiet >/dev/null || later "Role $r"; done
+gcloud iam service-accounts describe "$SA" >/dev/null 2>&1 || gcloud iam service-accounts create publisher --display-name='Publishes Travel Scanner from GitHub' --quiet
+gcloud iam roles describe travelScannerPublisher --project="$ID" >/dev/null 2>&1 || gcloud iam roles create travelScannerPublisher --project="$ID" --title='Travel Scanner publisher' --permissions=datastore.databases.get,datastore.databases.getMetadata,serviceusage.services.get,serviceusage.services.use --quiet >/dev/null
+sleep 5; for r in roles/firebasehosting.admin roles/firebaserules.admin "projects/$ID/roles/travelScannerPublisher"; do try gcloud projects add-iam-policy-binding "$ID" --member="serviceAccount:$SA" --role="$r" --condition=None --quiet >/dev/null || later "Role $r"; done
 gcloud iam workload-identity-pools describe github --location=global >/dev/null 2>&1 || gcloud iam workload-identity-pools create github --location=global --display-name='GitHub' --quiet
-gcloud iam workload-identity-pools providers describe travel-scan --location=global --workload-identity-pool=github >/dev/null 2>&1 || try gcloud iam workload-identity-pools providers create-oidc travel-scan --location=global --workload-identity-pool=github \
+gcloud iam workload-identity-pools providers describe travel-scanner --location=global --workload-identity-pool=github >/dev/null 2>&1 || try gcloud iam workload-identity-pools providers create-oidc travel-scanner --location=global --workload-identity-pool=github \
   --issuer-uri=https://token.actions.githubusercontent.com --attribute-mapping='google.subject=assertion.sub,attribute.repository=assertion.repository' --attribute-condition="assertion.repository=='$REPO' && assertion.ref=='refs/heads/$BRANCH'" --quiet
 if try gcloud iam service-accounts add-iam-policy-binding "$SA" --role=roles/iam.workloadIdentityUser --member="principalSet://iam.googleapis.com/$POOL/attribute.repository/$REPO" --quiet >/dev/null; then echo "ready"; else later "Publishing from GitHub. Until then, run this again after a change."; fi
 
 step "8 of 8. Done"
 echo "The app:    https://$ID.web.app"
-echo "cloud.json: $(jq -nc --arg p "$ID" --arg v "$POOL/providers/travel-scan" --arg a "$SA" '{project:$p,provider:$v,account:$a}')"
+echo "cloud.json: $(jq -nc --arg p "$ID" --arg v "$POOL/providers/travel-scanner" --arg a "$SA" '{project:$p,provider:$v,account:$a}')"
 [ -z "$LEFT" ] || printf 'Still to do:%s\n' "$LEFT"

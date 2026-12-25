@@ -1,9 +1,9 @@
-/* Travel Scan: the Excel files. build() writes HR's workbook, trips() writes the file staff send, read() opens either one again.
+/* Travel Scanner: the Excel files. build() writes HR's workbook, trips() writes the file staff send, read() opens either one again.
    Both fill a styled template with live rows and formulas, so the files keep working after download.
    A hidden sheet carries the same requests as plain data (box.js), so the HR desk never has to guess from the visible cells. */
 (function (root) {
   'use strict';
-  var TS = root.TS = root.TS || {}, MARK = 'Travel Scan data. Please leave this column alone.';
+  var TS = root.TS = root.TS || {}, MARK = 'Travel Scanner data. Please leave this column alone.';
   function x(s) { return String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function col(n) { var s = ''; while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = (n - m - 1) / 26; } return s; }
   function serial(d) { var a = String(d).split('-'); return Date.UTC(+a[0], +a[1] - 1, +a[2]) / 864e5 + 25569; }
@@ -171,7 +171,7 @@
     var pax = Q.reduce(function (s, r) { return s + r.pax; }, 0), tot = Q.reduce(function (s, r) { return s + r.total; }, 0), many = function (n, one, more) { return n + ' ' + (n === 1 ? one : more); };
     T.t(1, 1, (meta.dept ? meta.dept + ' travel request' : 'Travel request') + (Q.length > 1 ? 's' : ''), 'title'); T.h(1, 28); T.h(4, 20); T.h(H, 34);
     T.t(2, 1, (Q.length ? many(Q.length, 'trip', 'trips') + ', ' + many(pax, 'person', 'people') + ', S$' + tot.toLocaleString('en-SG') + '. ' : 'No trips in this file. ') + 'Made on ' + C.fmtDate(meta.today) + '. Costs are in S$ for one person, except Total.', 'sub');
-    T.t(3, 1, 'For HR: add this file to the HR desk in Travel Scan. Please do not change it here, because the desk reads the original numbers.', 'sub');
+    T.t(3, 1, 'For HR: add this file to the HR desk in Travel Scanner. Please do not change it here, because the desk reads the original numbers.', 'sub');
     ['Event', 'City', 'First day', 'Last day', 'People', 'Who is going', 'Flight', 'Airport transfers', 'Train', 'Hotel', 'Hotel to event', 'Event ticket', 'Allowance', 'Insurance', 'Price buffer', 'One person, S$', 'Total, S$', 'Book by', 'We will bring back', 'What we keep after', 'Supports', 'Justification', 'Event website'].forEach(function (h, n) { T.t(H, n + 1, h, n === 4 ? 'headc' : n > 5 && n < 17 ? 'headr' : 'head'); });
     Q.forEach(function (r, k) {
       var n = F + k; T.h(n, 54); T.t(n, 1, r.ev.name + (r.ev.sp ? ' (special request)' : ''), 'bold'); T.t(n, 2, r.ev.city, 'text'); T.n(n, 3, serial(r.ev.from), 'date'); T.n(n, 4, serial(r.ev.to), 'date'); T.n(n, 5, r.pax, 'grid'); T.t(n, 6, TS.app ? TS.app.roleText(r.roles) : '', 'wrap');

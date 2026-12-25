@@ -952,8 +952,8 @@ body.dropping .wrap { outline: 3px dashed var(--ink); outline-offset: 10px; bord
   .zone { padding: 44px 22px; }
 }
 
-@media (max-width: 640px) { .bar.full .nav a { position: relative; } .bar.full .nav .n, .bar.full .nav .due { position: absolute; right: 0; top: 3px; min-width: 18px; height: 18px; padding: 0 5px; font-size: 12px; line-height: 18px; } .bar.full .nav .due { top: auto; bottom: 2px; width: 18px; padding: 0; } .bar.full .nav .due .i { width: 12px; height: 12px; } }
-@media (max-width: 460px) { .bar.full .brand span { display: none; } }
+@media (max-width: 640px) { .bar .nav a { position: relative; } .bar .nav .n, .bar .nav .due { position: absolute; right: 0; top: 3px; min-width: 18px; height: 18px; padding: 0 5px; font-size: 12px; line-height: 18px; } .bar .nav .due { top: auto; bottom: 2px; width: 18px; padding: 0; } .bar .nav .due .i { width: 12px; height: 12px; } }
+@media (max-width: 500px) { .bar.full .brand span, .brand img + span { display: none; } }
 @media (max-width: 345px) { .bar.full { padding-left: 11px; gap: 3px; } .bar.full .nav { gap: 0; } .bar.full .nav a { padding: 0 9px; } }
 .shr-n { margin: 14px 4px 0; }
 

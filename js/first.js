@@ -1,4 +1,4 @@
-/* Travel Scan: the first thing to run. On iPhone, iPad and Mac, an icon added from Safari should open the address on show,
+/* Travel Scanner: the first thing to run. On iPhone, iPad and Mac, an icon added from Safari should open the address on show,
    because that address carries the staff link. A manifest would make it open the plain page instead. With Firebase there is no such link. */
 (function () {
   var n = navigator, apple = /iPhone|iPad|iPod/.test(n.userAgent) || /^Mac/.test(n.platform || '') && /^((?!chrome|chromium|crios|edg|firefox|fxios).)*safari/i.test(n.userAgent);

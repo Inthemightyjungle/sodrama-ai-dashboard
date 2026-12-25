@@ -1,4 +1,4 @@
-/* Travel Scan: the staff side. Search, results, trip page, my requests. */
+/* Travel Scanner: the staff side. Search, results, trip page, my requests. */
 (function (root) {
   'use strict';
   var TS = root.TS, D = TS.data, C = TS.cost, S = TS.score, U = TS.ui, DB = TS.store, AI = TS.ai, F = TS.fb, L0 = TS.tl, doc = document;
@@ -140,7 +140,7 @@
   function bar() {
     var num = { list: st.dept ? entries(st.fy).length : 0, requests: myReqs().length }, late = TS.past ? TS.past.due().length : 0, r = st.route, L = [['list', 'list', my(1) + ' list'], ['requests', 'ticket', my(1) + ' requests'], ['past', 'hist', 'Past trips']];
     if (DB.S.admin) L.push(['hr', 'chart', 'HR desk'], ['setup', 'sliders', 'Setup']);
-    return '<div class="bar-w" data-k="bar"><header class="bar glass' + (DB.S.admin ? ' full' : '') + '"><a class="brand" href="#search" aria-label="' + esc(TS.setup.named('Travel Scan')) + ', search">' + (D.ORG.logo ? '<img src="' + esc(D.ORG.logo) + '" alt="' + esc(D.ORG.full || D.ORG.name) + '">' : icon('brand', 'mark')) + '<span>Travel Scan</span></a><nav class="nav" aria-label="Main">'
+    return '<div class="bar-w" data-k="bar"><header class="bar glass' + (DB.S.admin ? ' full' : '') + '"><a class="brand" href="#search" aria-label="' + esc(TS.setup.named('Travel Scanner')) + ', search">' + (D.ORG.logo ? '<img src="' + esc(D.ORG.logo) + '" alt="' + esc(D.ORG.full || D.ORG.name) + '">' : icon('brand', 'mark')) + '<span>Travel Scanner</span></a><nav class="nav" aria-label="Main">'
       + L.map(function (x) { return '<a href="#' + x[0] + '"' + (r === x[0] ? ' aria-current="page"' : '') + ' aria-label="' + x[2] + (x[0] === 'requests' && late ? ', ' + plural(late, 'trip') + ' to rate' : '') + '">' + icon(x[1]) + '<span class="tx">' + x[2] + '</span>' + (num[x[0]] ? '<span class="n">' + num[x[0]] + '</span>' : '') + (x[0] === 'requests' && late ? '<span class="due">' + icon('star') + '</span>' : '') + '</a>'; }).join('')
       + '</nav>' + (DB.S.cloud ? TS.cloud.bar() : DB.S.solo ? '' : '<claude-comment data-k="cmt"></claude-comment><claude-share data-k="share"></claude-share>') + '</header></div>';
   }

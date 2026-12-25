@@ -1,7 +1,7 @@
 {
   "id": "/travel-scan/",
-  "name": "Travel Scan",
-  "short_name": "Travel Scan",
+  "name": "Travel Scanner",
+  "short_name": "Travel Scanner",
   "description": "Plan work trips from Singapore. Find the events worth going to, see the cost for each person, and send the request to HR.",
   "lang": "en",
   "start_url": "./",

@@ -1,4 +1,4 @@
-/* Travel Scan: starting data, for a made-up company.
+/* Travel Scanner: starting data, for a made-up company.
    Teams, rates, goals and weights here are samples. A real company lays its own setup over them (setup.js), so nothing
    about it is readable in this file. No staff names, contacts or booking references belong here. */
 (function (root) {

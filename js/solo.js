@@ -1,4 +1,4 @@
-/* Travel Scan on its own: opening a company's setup from the staff link, installing the app, updates, and sharing the setup.
+/* Travel Scanner on its own: opening a company's setup from the staff link, installing the app, updates, and sharing the setup.
    begin() is where the page starts. Inside Claude none of this runs. */
 (function (root) {
   'use strict';

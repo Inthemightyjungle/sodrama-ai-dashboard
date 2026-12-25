@@ -1,4 +1,4 @@
-/* Travel Scan: small helpers. Escaping, icons, in-place page updates, messages, tooltips. */
+/* Travel Scanner: small helpers. Escaping, icons, in-place page updates, messages, tooltips. */
 (function (root) {
   'use strict';
   var TS = root.TS = root.TS || {}, doc = document;

@@ -1,4 +1,4 @@
-/* Travel Scan: live web search and drafting with the viewer's own Claude.
+/* Travel Scanner: live web search and drafting with the viewer's own Claude.
    Search prompts hold only topics, dates and places. No duties, budgets, goals or client names go out.
    Everything that talks to an AI model goes through `engine` below. In the standalone app, swap it for calls to
    the company's own server (for example Alibaba Cloud Model Studio), so the key never sits in the page. */

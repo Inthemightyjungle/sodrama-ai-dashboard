@@ -97,7 +97,7 @@ chart('Budget by department, S$',"Summary!$E$50:$E$9001","Summary!$D$50:$D$9001"
 chart('Budget by type of cost, S$',"Summary!$H$50:$H$58","Summary!$G$50:$G$58",'A29',True,18.2,9.2)
 chart('Budget by destination, S$',"Summary!$K$50:$K$9002","Summary!$J$50:$J$9002",'G29',True,16.4,9.2)
 wb.calculation.fullCalcOnLoad=True
-wb.properties.title='Travel requests'; wb.properties.creator='Travel Scan'
+wb.properties.title='Travel requests'; wb.properties.creator='Travel Scanner'
 
 def probe(book):
     """saves the book, and finds the number Excel gave each style"""
@@ -117,8 +117,8 @@ for i,(k,v) in enumerate(styles.items(),1):
 widths(T,[34,16,13,13,9,38]+[11]*9+[12,13,13,34,30,34,60,40]); widths(Q,[34,16,13,18,12,12,14,14,24,64]); widths(X,[60])
 for ws in (T,Q):
     ws.sheet_view.showGridLines=False; ws.freeze_panes='B6'; ws.page_setup.orientation='landscape'; ws.page_setup.fitToWidth=1; ws.page_setup.fitToHeight=0; ws.sheet_properties.pageSetUpPr.fitToPage=True
-X.sheet_state='hidden'; w2.calculation.fullCalcOnLoad=True; w2.properties.title='Travel request'; w2.properties.creator='Travel Scan'
+X.sheet_state='hidden'; w2.calculation.fullCalcOnLoad=True; w2.properties.title='Travel request'; w2.properties.creator='Travel Scanner'
 one=probe(w2)
 out=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','js','template.js')
-open(out,'w').write('/* Travel Scan: the styled Excel files the app fills in (charts, dropdowns, formats). Built by tools/build_template.py. */\nwindow.TS = window.TS || {};\nwindow.TS.tpl = { s: '+json.dumps(hr[0])+',\n  b64: "'+hr[1]+'",\n  one: { s: '+json.dumps(one[0])+',\n  b64: "'+one[1]+'" } };\n')
+open(out,'w').write('/* Travel Scanner: the styled Excel files the app fills in (charts, dropdowns, formats). Built by tools/build_template.py. */\nwindow.TS = window.TS || {};\nwindow.TS.tpl = { s: '+json.dumps(hr[0])+',\n  b64: "'+hr[1]+'",\n  one: { s: '+json.dumps(one[0])+',\n  b64: "'+one[1]+'" } };\n')
 print('HR workbook',hr[2],'bytes, staff file',one[2],'bytes')

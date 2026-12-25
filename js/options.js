@@ -1,4 +1,4 @@
-/* Travel Scan: hotels near each venue and flight options. Generated from pages read on 24 December 2026.
+/* Travel Scanner: hotels near each venue and flight options. Generated from pages read on 24 December 2026.
    HOTELS[area].h = [name, stars, lowest price seen in US$ a night, guest score, Booking.com page, 1 = EventEscapes, 1 = on the map, position]
    HOTELS[area].r[venue] = [km, minutes by cab] for each hotel, in the same order. f = lowest price to event-week price.
    FLY[airport].f = [code, airline, F full service or B budget, stops, leaves, minutes, leaves back, minutes, price level, via, 1 = seen on Trip.com]

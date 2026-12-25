@@ -1,4 +1,4 @@
-/* Travel Scan: the HR desk and Setup. */
+/* Travel Scanner: the HR desk and Setup. */
 (function (root) {
   'use strict';
   var TS = root.TS, D = TS.data, C = TS.cost, S = TS.score, U = TS.ui, DB = TS.store, A = TS.app, st = TS.st, doc = document;
