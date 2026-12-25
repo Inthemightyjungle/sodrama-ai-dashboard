@@ -1,0 +1,42 @@
+name: Vendor Firebase
+
+# Copies the Firebase browser library (app, sign-in and database parts) into vendor/firebase-<version>/,
+# so the app never loads code from another server. To move to a newer release, change vendor/FIREBASE and push.
+on:
+  push:
+    branches: [travel-scan]
+    paths: [vendor/FIREBASE]
+
+permissions:
+  contents: write
+
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download and copy the browser builds
+        run: |
+          set -e
+          V=$(tr -d ' \n' < vendor/FIREBASE); D="vendor/firebase-$V"
+          mkdir -p /tmp/fb && cd /tmp/fb && npm pack "firebase@$V" --silent >/dev/null && tar xzf firebase-*.tgz
+          cd "$GITHUB_WORKSPACE"
+          rm -rf vendor/firebase-* && mkdir -p "$D"
+          for part in app auth firestore; do cp "/tmp/fb/package/firebase-$part.js" "$D/firebase-$part.js"; done
+          cp /tmp/fb/package/LICENSE "$D/LICENSE" 2>/dev/null || true
+          # The builds import each other from Google's servers. Point them at the local copies.
+          sed -i -E "s#https://www\.gstatic\.com/firebasejs/[0-9.]+/firebase-([a-z-]+)\.js#./firebase-\1.js#g" "$D"/*.js
+          sed -i -E '/^\/\/# sourceMappingURL=/d' "$D"/*.js
+          ls -la "$D"
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vendor
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -m "Firebase $(cat vendor/FIREBASE)"
+          git push origin "HEAD:$GITHUB_REF_NAME"
