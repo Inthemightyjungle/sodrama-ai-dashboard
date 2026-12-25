@@ -1,0 +1,58 @@
+test: failure, publish: skipped
+--- test.txt
+firebase-tools 15.40.0
+box: 26 of 26 checks pass
+keys: 44 of 44 checks pass
+list rules: 17 pass 0 fail
+setup: 8 of 8 checks pass
+share: 8 of 8 checks pass
+xlsx: 8 of 8 checks pass
+names: 30 scripts read, 0 to fix
+rules: 581 of 581 checks pass
+  gate: 29 checks, 3 s
+  first: 23 checks, 3 s
+  guest: 24 checks, 7 s
+  joins: 15 checks, 6 s
+  later: 5 checks, 3 s
+  team: 37 checks, 9 s
+  race: 4 checks, 8 s
+  hr: 21 checks, 4 s
+  keys: 32 checks, 10 s
+  offline: 7 checks, 3 s
+  tricks: 29 checks, 2 s
+  phone: 69 checks, 10 s
+page errors: []
+with keys: 295 of 295 checks pass
+[36m[1mi  emulators:[22m[39m Starting emulators: auth, firestore
+[36m[1mi  emulators:[22m[39m Detected demo project ID "demo-travel", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+[33m[1m⚠ [22m[39m It appears you are running in a CI environment. You can avoid downloading the Firestore Emulator repeatedly by caching the /home/runner/.cache/firebase/emulators directory.
+[36m[1mi  firestore:[22m[39m downloading cloud-firestore-emulator-v1.22.0.jar...
+
+[36m[1mi  firestore:[22m[39m Firestore Emulator logging to [1mfirestore-debug.log[22m
+[32m[1m✔  firestore:[22m[39m Firestore Emulator was started in standard edition.
+[32m[1m✔  firestore:[22m[39m Firestore Emulator UI websocket is running on 9150.
+[36m[1mi [22m[39m Running script: [1mnode tests/cloud/emulator.mjs && BACK=emulator python3 tests/cloud/e2e.py[22m
+rules on the emulator: 580 of 580 checks pass
+  gate: 27 checks, 3 s
+  first: 23 checks, 4 s
+  guest: 24 checks, 8 s
+  joins: 15 checks, 6 s
+  later: 5 checks, 4 s
+  team: 37 checks, 10 s
+  race: 4 checks, 8 s
+  hr: 21 checks, 4 s
+  keys: 32 checks, 14 s
+  offline: 7 checks, 4 s
+FAIL not even HR’s own browser can read the HR key back | [['permission-denied', ['K7MP4XQD9RTA', 'QX5T8RWM3KDN7C4P', 'W3NC8HJK2PVB']], ['permission-denied', []], ['permission-denied', []]]
+  tricks: 29 checks, 3 s
+  phone: 69 checks, 10 s
+page errors: []
+with keys: 292 of 293 checks pass, real Firebase library and emulators
+[33m[1m⚠ [22m[39m Script exited unsuccessfully (code 1)
+[36m[1mi  emulators:[22m[39m Shutting down emulators.
+[36m[1mi  firestore:[22m[39m Stopping Firestore Emulator
+[36m[1mi  auth:[22m[39m Stopping Authentication Emulator
+[36m[1mi  hub:[22m[39m Stopping emulator hub
+[36m[1mi  logging:[22m[39m Stopping Logging Emulator
+
+[1m[31mError:[39m[22m Script "[1mnode tests/cloud/emulator.mjs && BACK=emulator python3 tests/cloud/e2e.py[22m" exited with code 1
