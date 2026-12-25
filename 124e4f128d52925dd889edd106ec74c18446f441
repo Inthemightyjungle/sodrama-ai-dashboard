@@ -1,0 +1,200 @@
+test: failure, publish: skipped
+--- test.txt
+firebase-tools 15.40.0
+node_modules/firebase-tools/lib/deploy:
+ailogic
+apphosting
+auth
+database
+dataconnect
+extensions
+firestore
+functions
+hosting
+index.js
+lifecycleHooks.js
+remoteconfig
+run
+storage
+
+node_modules/firebase-tools/lib/deploy/auth:
+deploy.js
+index.js
+prepare.js
+release.js
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.deploy = deploy;
+const projectUtils_1 = require("../../projectUtils");
+const provision_1 = require("../../management/provisioning/provision");
+const apps_1 = require("../../management/apps");
+const types_1 = require("../../management/provisioning/types");
+const logger_1 = require("../../logger");
+const utils_1 = require("../../utils");
+async function deploy(context, options) {
+    const projectId = (0, projectUtils_1.needProjectId)(options);
+    const config = options.config.src.auth;
+    if (!config) {
+        return;
+    }
+    const appId = context.auth?.appId;
+    if (!appId) {
+        return;
+    }
+    const authInput = {};
+    const providers = config.providers;
+    const logMsg = [];
+    if (providers) {
+        if (providers.anonymous === true) {
+            logMsg.push("anonymous");
+            authInput.anonymousAuthProviderMode = types_1.ProviderMode.PROVIDER_ENABLED;
+        }
+        if (providers.emailPassword === true) {
+            logMsg.push("email/password");
+            authInput.emailAuthProviderMode = types_1.ProviderMode.PROVIDER_ENABLED;
+        }
+        if (providers.googleSignIn) {
+            logMsg.push("Google sign-in");
+            authInput.googleSigninProviderMode = types_1.ProviderMode.PROVIDER_ENABLED;
+            authInput.googleSigninProviderConfig = {
+                publicDisplayName: providers.googleSignIn.oAuthBrandDisplayName,
+                customerSupportEmail: providers.googleSignIn.supportEmail,
+                oauthRedirectUris: providers.googleSignIn.authorizedRedirectUris,
+            };
+        }
+    }
+    if (Object.keys(authInput).length === 0) {
+        logger_1.logger.debug("[auth] No auth providers configured to enable.");
+        return;
+    }
+    logger_1.logger.info(`Enabling auth providers: ${logMsg.join(", ")}...`);
+    await (0, provision_1.provisionFirebaseApp)({
+        project: {
+            parent: {
+                type: "existing_project",
+                projectId: projectId,
+            },
+        },
+        app: {
+            platform: context.auth?.platform || apps_1.AppPlatform.WEB,
+            appId: appId,
+        },
+        features: {
+            firebaseAuthInput: authInput,
+        },
+    });
+    (0, utils_1.logSuccess)(`Auth providers enabled: ${logMsg.join(", ")}`);
+}
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.detailedHelp = exports.help = exports.release = exports.deploy = exports.prepare = void 0;
+var prepare_1 = require("./prepare");
+Object.defineProperty(exports, "prepare", { enumerable: true, get: function () { return prepare_1.prepare; } });
+var deploy_1 = require("./deploy");
+Object.defineProperty(exports, "deploy", { enumerable: true, get: function () { return deploy_1.deploy; } });
+var release_1 = require("./release");
+Object.defineProperty(exports, "release", { enumerable: true, get: function () { return release_1.release; } });
+exports.help = "Deploys configuration settings for Firebase Authentication providers.";
+exports.detailedHelp = "Firebase Authentication configures identity providers and sign-in methods.\n\n" +
+    "Configuration format in firebase.json:\n" +
+    "{\n" +
+    '  "auth": {\n' +
+    '    "providers": {\n' +
+    '      "anonymous": true,\n' +
+    '      "emailPassword": true,\n' +
+    '      "googleSignIn": {\n' +
+    '        "authorizedRedirectUris": [\n' +
+    '          "https://my-app.firebaseapp.com/__/auth/handler"\n' +
+    "        ],\n" +
+    '        "supportEmail": "support@example.com"\n' +
+    "      }\n" +
+    "    }\n" +
+    "  }\n" +
+    "}";
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.prepare = prepare;
+const apps_1 = require("../../management/apps");
+const logger_1 = require("../../logger");
+const projectUtils_1 = require("../../projectUtils");
+const DEFAULT_APP_DISPLAY_NAME = "Default Web App";
+async function prepare(context, options) {
+    const projectId = (0, projectUtils_1.needProjectId)(options);
+    const config = options.config.src.auth;
+    if (!config) {
+        return;
+    }
+    const apps = await (0, apps_1.listFirebaseApps)(projectId, apps_1.AppPlatform.ANY);
+    let app = apps.find((a) => a.displayName === DEFAULT_APP_DISPLAY_NAME) || apps[0];
+    if (!app) {
+        logger_1.logger.info(`No Firebase App found. Creating '${DEFAULT_APP_DISPLAY_NAME}' for Auth provisioning...`);
+        app = await (0, apps_1.createWebApp)(projectId, {
+            displayName: DEFAULT_APP_DISPLAY_NAME,
+        });
+    }
+    context.auth = context.auth || {};
+    context.auth.appId = app.appId;
+    context.auth.platform = app.platform;
+}
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.release = release;
+async function release() {
+}
+node_modules/firebase-tools/lib/init/features/ailogic/index.js
+node_modules/firebase-tools/lib/management/provisioning/provision.js
+node_modules/firebase-tools/lib/emulator/auth/apiSpec.js
+node_modules/firebase-tools/lib/deploy/auth/deploy.js
+box: 26 of 26 checks pass
+list rules: 17 pass 0 fail
+setup: 8 of 8 checks pass
+share: 11 of 11 checks pass
+xlsx: 8 of 8 checks pass
+names: 29 scripts read, 0 to fix
+rules: 200 of 200 checks pass
+  gate: 28 checks, 2 s
+  first: 11 checks, 1 s
+  team: 27 checks, 8 s
+  race: 4 checks, 8 s
+  hr: 18 checks, 3 s
+  people: 18 checks, 3 s
+  offline: 7 checks, 4 s
+  tricks: 9 checks, 1 s
+  phone: 14 checks, 3 s
+page errors: []
+with sign-in: 136 of 136 checks pass
+[31m[1m⬢  emulators:[22m[39m firebase-tools will drop support for Java version < 25 soon in firebase-tools@16. Please install a JDK at version 25 or above to get a compatible runtime.
+[36m[1mi  emulators:[22m[39m Starting emulators: auth, firestore
+[36m[1mi  emulators:[22m[39m Detected demo project ID "demo-travel", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+[33m[1m⚠ [22m[39m It appears you are running in a CI environment. You can avoid downloading the Firestore Emulator repeatedly by caching the /home/runner/.cache/firebase/emulators directory.
+[36m[1mi  firestore:[22m[39m downloading cloud-firestore-emulator-v1.22.0.jar...
+
+[36m[1mi  firestore:[22m[39m Firestore Emulator logging to [1mfirestore-debug.log[22m
+[32m[1m✔  firestore:[22m[39m Firestore Emulator was started in standard edition.
+[32m[1m✔  firestore:[22m[39m Firestore Emulator UI websocket is running on 9150.
+[36m[1mi [22m[39m Running script: [1mnode tests/cloud/emulator.mjs && BACK=emulator python3 tests/cloud/e2e.py[22m
+rules on the emulator: 199 of 199 checks pass
+[36m[1mi [22m[39m To verify the email address new.person@example.com, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyEmail&lang=en&oobCode=QD7LsYG0252qlYCpYW3_BFVV7MjLN0BYXPeK3eGZpdlu193bfHcZ6Z&apiKey=fake-api-key&continueUrl=http%3A%2F%2Flocalhost%3A8765%2F
+[36m[1mi [22m[39m To verify the email address new.person@example.com, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyEmail&lang=en&oobCode=IdkqQZ6d47LZYdpqTM_ldgsTVM_pm06cv5mAS1ZflMML7lzp3tpdlh&apiKey=fake-api-key&continueUrl=http%3A%2F%2Flocalhost%3A8765%2F
+[36m[1mi [22m[39m To reset the password for new.person@example.com, follow this link: http://127.0.0.1:9099/emulator/action?mode=resetPassword&lang=en&oobCode=dB-hC5dZ_tLDSffSaLiR9skWf1U5H7OorRTcdZBh6PGN3o9DetQjhn&apiKey=fake-api-key&continueUrl=http%3A%2F%2Flocalhost%3A8765%2F&newPassword=NEW_PASSWORD_HERE
+  gate: 28 checks, 3 s
+  first: 11 checks, 2 s
+  team: 27 checks, 9 s
+  race: 4 checks, 8 s
+  hr: 18 checks, 4 s
+  people: 18 checks, 5 s
+  offline: 7 checks, 4 s
+FAIL staff cannot read the people list from the console | got 1
+  tricks: 9 checks, 1 s
+  phone: 14 checks, 3 s
+page errors: ['FirebaseError: Firestore shutting down', 'FirebaseError: Firestore shutting down', 'FirebaseError: Firestore shutting down', 'FirebaseError: Firestore shutting down', 'FirebaseError: Firestore shutting down', 'FirebaseError: Firestore shutting down']
+with sign-in: 135 of 136 checks pass, real Firebase library and emulators
+[33m[1m⚠ [22m[39m Script exited unsuccessfully (code 1)
+[36m[1mi  emulators:[22m[39m Shutting down emulators.
+[36m[1mi  firestore:[22m[39m Stopping Firestore Emulator
+[36m[1mi  auth:[22m[39m Stopping Authentication Emulator
+[36m[1mi  hub:[22m[39m Stopping emulator hub
+[36m[1mi  logging:[22m[39m Stopping Logging Emulator
+[33m[1m⚠  emulators:[22m[39m firebase-tools will drop support for Java version < 25 soon in firebase-tools@16. Please install a JDK at version 25 or above to get a compatible runtime.
+
+[1m[31mError:[39m[22m Script "[1mnode tests/cloud/emulator.mjs && BACK=emulator python3 tests/cloud/e2e.py[22m" exited with code 1
