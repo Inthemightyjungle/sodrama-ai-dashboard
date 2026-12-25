@@ -1,0 +1,53 @@
+test: success, publish: success
+--- publish.txt
+No cloud.json yet, so nothing was published.
+--- test.txt
+firebase-tools 15.40.0
+box: 26 of 26 checks pass
+list rules: 17 pass 0 fail
+setup: 8 of 8 checks pass
+share: 11 of 11 checks pass
+xlsx: 8 of 8 checks pass
+names: 29 scripts read, 0 to fix
+rules: 200 of 200 checks pass
+  gate: 28 checks, 2 s
+  first: 11 checks, 2 s
+  team: 27 checks, 8 s
+  race: 4 checks, 8 s
+  hr: 18 checks, 3 s
+  people: 18 checks, 3 s
+  offline: 7 checks, 4 s
+  tricks: 10 checks, 1 s
+  phone: 45 checks, 6 s
+page errors: []
+with sign-in: 168 of 168 checks pass
+[36m[1mi  emulators:[22m[39m Starting emulators: auth, firestore
+[36m[1mi  emulators:[22m[39m Detected demo project ID "demo-travel", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+[33m[1m⚠ [22m[39m It appears you are running in a CI environment. You can avoid downloading the Firestore Emulator repeatedly by caching the /home/runner/.cache/firebase/emulators directory.
+[36m[1mi  firestore:[22m[39m downloading cloud-firestore-emulator-v1.22.0.jar...
+
+[36m[1mi  firestore:[22m[39m Firestore Emulator logging to [1mfirestore-debug.log[22m
+[32m[1m✔  firestore:[22m[39m Firestore Emulator was started in standard edition.
+[32m[1m✔  firestore:[22m[39m Firestore Emulator UI websocket is running on 9150.
+[36m[1mi [22m[39m Running script: [1mnode tests/cloud/emulator.mjs && BACK=emulator python3 tests/cloud/e2e.py[22m
+rules on the emulator: 199 of 199 checks pass
+[36m[1mi [22m[39m To verify the email address new.person@example.com, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyEmail&lang=en&oobCode=D1t7JkDjyo9Asy1GUxX4T70-8TsOEsBy-o2BG72rYqRLUrFYKyBnrM&apiKey=fake-api-key&continueUrl=http%3A%2F%2Flocalhost%3A8765%2F
+[36m[1mi [22m[39m To verify the email address new.person@example.com, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyEmail&lang=en&oobCode=iKQaN77lKXgGGM5AjyKQteTIGxM4fmYosXKUS3ETmfGmVFzOFAG5Ha&apiKey=fake-api-key&continueUrl=http%3A%2F%2Flocalhost%3A8765%2F
+[36m[1mi [22m[39m To reset the password for new.person@example.com, follow this link: http://127.0.0.1:9099/emulator/action?mode=resetPassword&lang=en&oobCode=6yPoxpHOA7a_RXHLH0uUNLJCOGjra9HgxMewQZds07ADF3gN8jj-ux&apiKey=fake-api-key&continueUrl=http%3A%2F%2Flocalhost%3A8765%2F&newPassword=NEW_PASSWORD_HERE
+  gate: 28 checks, 3 s
+  first: 11 checks, 2 s
+  team: 27 checks, 10 s
+  race: 4 checks, 8 s
+  hr: 18 checks, 4 s
+  people: 18 checks, 5 s
+  offline: 7 checks, 4 s
+  tricks: 10 checks, 2 s
+  phone: 45 checks, 6 s
+page errors: []
+with sign-in: 168 of 168 checks pass, real Firebase library and emulators
+[32m[1m✔ [22m[39m Script exited successfully (code 0)
+[36m[1mi  emulators:[22m[39m Shutting down emulators.
+[36m[1mi  firestore:[22m[39m Stopping Firestore Emulator
+[36m[1mi  auth:[22m[39m Stopping Authentication Emulator
+[36m[1mi  hub:[22m[39m Stopping emulator hub
+[36m[1mi  logging:[22m[39m Stopping Logging Emulator
