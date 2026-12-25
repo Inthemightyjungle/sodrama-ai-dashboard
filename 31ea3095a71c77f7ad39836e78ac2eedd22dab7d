@@ -1,0 +1,26 @@
+test: failure, publish: skipped
+--- test.txt
+firebase-tools 15.40.0
+box: 26 of 26 checks pass
+keys: 44 of 44 checks pass
+list rules: 17 pass 0 fail
+setup: 8 of 8 checks pass
+share: 8 of 8 checks pass
+xlsx: 8 of 8 checks pass
+names: 30 scripts read, 0 to fix
+rules: 581 of 581 checks pass
+  gate: 29 checks, 3 s
+  first: 23 checks, 3 s
+  guest: 24 checks, 7 s
+  joins: 15 checks, 5 s
+  later: 5 checks, 3 s
+FAIL and the app stays where it is | http://localhost:8141/#list
+  team: 37 checks, 9 s
+  race: 4 checks, 8 s
+  hr: 21 checks, 4 s
+  keys: 32 checks, 10 s
+  offline: 7 checks, 3 s
+  tricks: 29 checks, 2 s
+  phone: 69 checks, 10 s
+page errors: []
+with keys: 294 of 295 checks pass
