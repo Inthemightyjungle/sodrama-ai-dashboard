@@ -12,7 +12,9 @@ later() { LEFT="$LEFT
 - $*"; printf 'Not done: %s\n' "$*"; }
 try() { local i; for i in 1 2 3 4 5; do "$@" && return 0; sleep $((i * 4)); done; return 1; } # a new project needs a moment before it listens
 api() { curl -sS -X "$1" -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "x-goog-user-project: $ID" -H 'Content-Type: application/json' "$2" ${3:+-d "$3"}; }
-fb() { npx -y firebase-tools@15 "$@" --project "$ID" --non-interactive; }
+ask() { api GET "$1" | jq -r "$2 // empty" 2>/dev/null; }
+has() { local i; for i in $(seq 1 20); do [ -n "$(ask "$1" "$2")" ] && return 0; sleep 3; done; return 1; } # wait until Google shows it
+fb() { $FB "$@" --config live.json --project "$ID" --non-interactive; }
 
 HERE=$(gcloud config get-value account 2>/dev/null); [ -n "$HERE" ] || stop "Nobody is signed in. Press Authorize when Cloud Shell asks, then run this again."
 OWNER=$(printf '%s' "${OWNER:-$HERE}" | tr 'A-Z' 'a-z'); echo "Signed in. The owner will be: $OWNER"
@@ -28,11 +30,12 @@ echo "$ID"
 
 step "2 of 8. Firebase"
 try gcloud services enable firebase.googleapis.com firestore.googleapis.com firebaserules.googleapis.com firebasehosting.googleapis.com identitytoolkit.googleapis.com iam.googleapis.com iamcredentials.googleapis.com sts.googleapis.com cloudresourcemanager.googleapis.com || stop "The services did not switch on."
-api GET "https://firebase.googleapis.com/v1beta1/projects/$ID" | jq -e .projectId >/dev/null 2>&1 || try fb projects:addfirebase "$ID" || stop "Firebase was not added. Open https://console.firebase.google.com, choose Add project, pick $ID, then run this again."
-APP=$(fb apps:list WEB --json 2>/dev/null | jq -r '.result[0].appId // empty')
-[ -n "$APP" ] || { try fb apps:create WEB 'Travel Scan' >/dev/null; APP=$(fb apps:list WEB --json 2>/dev/null | jq -r '.result[0].appId // empty'); }
-[ -n "$APP" ] || stop "The web app was not made."
-fb apps:sdkconfig WEB "$APP" --json > "$TMP/conf.json" 2>/dev/null; jq -e .result "$TMP/conf.json" >/dev/null || stop "The app's settings did not come."
+FIRE="https://firebase.googleapis.com/v1beta1/projects/$ID"
+if [ -z "$(ask "$FIRE" .projectId)" ]; then api POST "$FIRE:addFirebase" '{}' | jq -r '.error.message // empty'; has "$FIRE" .projectId || stop "Firebase was not added. Open https://console.firebase.google.com, choose Add project, pick $ID, then run this again."; fi
+if [ -z "$(ask "$FIRE/webApps" '.apps[0].appId')" ]; then api POST "$FIRE/webApps" '{"displayName":"Travel Scan"}' | jq -r '.error.message // empty'; has "$FIRE/webApps" '.apps[0].appId' || stop "The web app was not made."; fi
+api GET "$FIRE/webApps/$(ask "$FIRE/webApps" '.apps[0].appId')/config" > "$TMP/conf.json"; jq -e .apiKey "$TMP/conf.json" >/dev/null || stop "The app's settings did not come."
+jq --arg s "$ID" '.hosting.site = $s' firebase.json > live.json
+FB="npx -y firebase-tools@15"; $FB projects:list >/dev/null 2>&1 || FB=firebase; $FB projects:list >/dev/null 2>&1 || stop "The Firebase tool is not signed in. Type: firebase login --no-localhost, follow it, then run this again."
 echo "ready"
 
 step "3 of 8. The database, in Singapore"
@@ -50,7 +53,7 @@ else later "Switch on email sign-in: Firebase console, Authentication, Get start
 
 step "5 of 8. The website and the database rules"
 node tools/site.js "$TMP/conf.json" || stop "The website's folder was not made."
-fb hosting:sites:list --json 2>/dev/null | jq -e --arg i "$ID" '[.result.sites[]?.name | endswith("/" + $i)] | any' >/dev/null || fb hosting:sites:create "$ID" >/dev/null 2>&1 || true
+HOST="https://firebasehosting.googleapis.com/v1beta1/projects/$ID/sites"; [ -n "$(ask "$HOST/$ID" .name)" ] || api POST "$HOST?siteId=$ID" '{}' | jq -r '.error.message // empty'
 try fb deploy --only hosting,firestore:rules || stop "It did not go online."
 curl -fsS "https://$ID.web.app/js/where.js" | grep -q "\"$ID\"" && echo "online" || later "Check https://$ID.web.app"
 
