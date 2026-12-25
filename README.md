@@ -6,40 +6,58 @@ This branch holds Travel Scanner and nothing else. It is separate from the dashb
 
 ## Who sees what
 
-Everyone signs in with their work email and a password. Only people on the **People** list get in.
+Nobody signs in. Access keys open things instead. HR makes them and hands them out.
 
-| | Their own department | Other departments | HR desk |
-| --- | --- | --- | --- |
-| **Staff** | One shared list, drafts, requests and answers | Nothing | Nothing |
-| **HR** | The same, if they have a department | Only trips that were sent | Every trip that was sent |
+| Typed on a device | What opens |
+| --- | --- |
+| **Nothing, only the app link from HR** | Looking around and planning. The plans stay on that device. What is sent arrives at HR as **Temp** |
+| **A department's key** | The one list, the drafts and the requests that department shares. Nothing of any other department |
+| **The HR key** | The HR desk with every trip that was sent, and Setup with the keys. It closes by itself after 12 hours |
 
-HR cannot see what a department is still planning. These rules are in `firestore.rules`, and Google's database checks them on every read and every change, so they hold even if someone changes the page in their own browser.
+Sending needs the key again. Someone who types it in the Send window sends a real request. Without it the trip goes as Temp.
+
+**Temp** trips sit in their own box on the HR desk. They are not in the budget, the charts or the Excel file. A Temp trip becomes real when someone types the department's key, or when HR accepts it. After 14 days it is removed.
+
+These rules are in `firestore.rules`. Google's database checks them on every read and every change, so they hold even if someone changes the page in their own browser.
 
 ## For HR
 
-- **People:** on the **Setup** page, paste one or many work emails, choose a department and press **Add**. Then press **Copy the invite** and send it to them. The app does not email people by itself.
+- **Hand out the keys:** on the **Setup** page press **Make keys**, then **Copy message** next to each department and send it to that department only.
+- **A key got out, or someone left:** press the round arrow next to the department. The old key stops working at once, and everyone there types the new one. The list and the trips stay.
+- **Keep an eye on it:** each key shows how many devices use it and when it was last typed.
+- **The HR key:** keep it in a password manager, inside HR. **New HR key** replaces it.
 - **Requests:** trips land on the **HR desk** by themselves. Approve, hold or decline, and the department sees it at once. **Download Excel** gives the workbook with the budget charts.
-- **Someone leaves:** remove them from the list. They are out straight away.
+- **Shared computer:** press the key at the top right, then **Lock this device**.
 - **A new year, or new teams:** change them on the **Setup** page, or load a new setup file there.
+
+## What a key does not do
+
+A key says which department someone belongs to, not who they are, and it can be passed on. That is the price of nobody signing in. Typing it again for each trip, the Temp box and the device count are there to keep that in check. Because everyone with the HR key sees every department's budget, IT should agree to this way of working before the app is used for real.
 
 ## What is kept, and where
 
-- Everything is in one Firebase database in Singapore. Nothing from it is kept on a device, apart from a few settings such as the last year someone looked at.
-- Requests hold roles and headcounts, never names. The People list holds work emails, and only HR can read it.
-- The page loads nothing from other websites. It talks only to Google's sign-in and database.
+- Everything is in one Firebase database in Singapore. A department's plans are never stored on a device. Plans made without a key stay in that browser until a key is typed.
+- No names, no email addresses, no passwords. The database knows a device only by a random number. Requests hold roles and headcounts.
+- A key is never stored on a device, and it is hidden while it is typed. The database holds the keys, and only HR can list them.
+- The page loads nothing from other websites. It talks only to Google's database.
 - The company's own teams, goals and rates are not in these files. HR loads them once, and they stay in the database.
 
 ## Put it online
 
-Open [Google's Cloud Shell](https://shell.cloud.google.com) with the Google account that should own the project, and paste:
+Open [Google's Cloud Shell](https://shell.cloud.google.com) with the Google account that owns the project, and paste:
 
 ```
-git clone -q --depth 1 -b travel-scan https://github.com/Inthemightyjungle/sodrama-ai-dashboard ts && bash ts/tools/go-live.sh
+rm -rf ts && git clone -q --depth 1 -b travel-scan https://github.com/Inthemightyjungle/sodrama-ai-dashboard ts && bash ts/tools/go-live.sh
 ```
 
-It makes a free Firebase project with the database, the sign-in and the website, and puts the owner on the People list. It can be run again at any time and carries on where it stopped. At the end it prints one line for `cloud.json`. Once that file is on this branch, every change to the branch is tested and published by `.github/workflows/travel-scan.yml`. No key is stored: Google accepts that job because it runs from this branch.
+It makes a free Firebase project with the database and the website. It can be run again at any time: it carries on where it stopped, and brings the newest version online.
 
-The owner then opens the app, presses **First time here?**, and loads the company's setup file.
+At the end it prints a **start link**. Open it yourself. It makes the HR key, once, and then stops working. The app then asks for the company's setup file and opens on the Setup page, where the keys for the departments are made.
+
+- **HR lost its key:** run `NEWKEY=1 bash ts/tools/go-live.sh` for a new start link. The HR key it makes replaces the old one.
+- **Publishing from GitHub:** not switched on. `GITHUB=1 bash ts/tools/go-live.sh` allows it and prints one line for a file called `cloud.json`. Once that file is on this branch, every change to the branch is tested and then published by `.github/workflows/travel-scan.yml`. No key is stored for that: Google accepts the job because it runs from this branch.
+
+The free plan has room for 50,000 reads and 20,000 changes a day. Google also lets 100 new devices an hour in from one network address. On a busy first morning that can be raised in the Firebase console, under Authentication, Settings.
 
 ## For whoever looks after the code
 
@@ -47,13 +65,14 @@ There is nothing to build. The folder is the website.
 
 | Where | What |
 | --- | --- |
-| `js/cloud.js` | Signing in, the People list, and the line to the database |
-| `firestore.rules` | Who may read and change what |
+| `js/cloud.js` | Typing a key, the line to the database, and HR's page for the keys |
+| `js/keys.js` | Making and reading keys, links, and which trips are Temp |
+| `firestore.rules` | What each key may read and change |
 | `js/store.js` | Everything that is saved, wherever it is saved |
 | `js/share.js` | How two people can work on one trip without losing each other's changes |
 | `js/data.js`, `js/events.js`, `js/options.js` | The sample company, events, hotels and flights |
 | `js/cost.js`, `js/score.js` | Dates, costs and scoring |
-| `js/send.js`, `js/box.js`, `js/export.js` | The Excel files |
+| `js/send.js`, `js/box.js`, `js/export.js` | The Excel files, and the checks on everything that arrives at HR |
 | `js/ai.js` | Web search and writing help. `engine` is the one place that calls a model |
 | `vendor/` | Google's own library, copied here so the page loads no code from elsewhere. `vendor/FIREBASE` names the release |
 | `sw.js` | Opening fast, and installing as an app |
@@ -63,17 +82,19 @@ After any change run `node tools/stamp.js`, so every device picks it up.
 Checks:
 
 ```
-node tests/run.js                      sums, lists, sharing and the database rules
-python3 tests/cloud/e2e.py             the app in a browser, with a pretend Firebase (needs Playwright)
+node tests/run.js                                sums, lists, sharing, keys and the database rules
+node tests/cloud/rules.test.js --break           takes every condition out of the rules, one by one: does a test notice?
+python3 tests/cloud/e2e.py                       the app in a browser, with a pretend Firebase (needs Playwright)
 ```
 
-The same browser test runs on GitHub with Firebase's own emulators before anything is published.
+The same browser test runs on GitHub with Google's real library and Firebase's own emulators, for every change on this branch.
 
 Without a Firebase project (`js/where.js` is empty) the app runs on its own with a made-up company, and trips go to HR as Excel files. That is handy for trying a change.
 
 ### Later
 
-- **Company sign-in:** Firebase can use Microsoft accounts. Add it in `js/cloud.js` next to the password form. The People list and the rules stay as they are.
+- **Company sign-in:** Firebase can use Microsoft accounts. A sign-in could then stand in for typing a key: change `use` in `js/cloud.js` and the `passes` part of the rules. Lists, trips and the HR desk stay as they are.
+- **Fewer strangers at the door:** Firebase App Check can turn away anything that is not this website.
 - **AI search:** put the model's key on a small server and call that server from `engine` in `js/ai.js`. A key must never sit in this page.
 
 Photos, maps and other people's work are listed in [CREDITS.md](CREDITS.md).

@@ -28,7 +28,7 @@ function show(l) {
 async function pull(l) {
   const n = l.n = (l.n || 0) + 1;
   try { const r = await call('db', { op: l.ref.kind === 'doc' ? 'get' : 'list', path: l.ref.path, token: D.app.user && D.app.user.token }); if (n !== l.n) return; l.docs = r.docs; l.got = true; l.cache = false; show(l); }
-  catch (e) { if (n !== l.n || !D.L.has(l)) return; if (e.code === 'permission-denied') { D.L.delete(l); if (l.err) l.err(e); } else if (!l.got) setTimeout(() => { if (!l.got && D.L.has(l) && n === l.n) { l.docs = {}; l.got = true; l.cache = true; show(l); l.got = false; } }, 900); }
+  catch (e) { if (n !== l.n || !D.L.has(l)) return; if (/denied|exhausted/.test(e.code)) { D.L.delete(l); if (l.err) l.err(e); } else if (!l.got) setTimeout(() => { if (!l.got && D.L.has(l) && n === l.n) { l.docs = {}; l.got = true; l.cache = true; show(l); l.got = false; } }, 900); }
 }
 export function onSnapshot(ref, ...a) { const o = typeof a[0] === 'function' ? {} : a.shift(), l = { ref, meta: !!o.includeMetadataChanges, next: a[0], err: a[1], docs: {}, got: false, cache: false }; D.L.add(l); pull(l); return () => D.L.delete(l); }
 let busy = false;
@@ -36,7 +36,7 @@ async function drain() {
   if (busy) return; busy = true;
   while (D.wait.length && D.on) {
     const j = D.wait[0]; let e = null; try { await call('db', { op: 'write', writes: j.writes, token: D.app.user && D.app.user.token }); } catch (x) { e = x; }
-    if (e && e.code !== 'permission-denied') { busy = false; setTimeout(drain, 700); return; }
+    if (e && !/denied|exhausted/.test(e.code)) { busy = false; setTimeout(drain, 700); return; }
     const L = [...D.L].filter(l => j.writes.some(w => covers(l.ref, w.path))); await Promise.all(L.map(async l => { if (e) return; const n = l.n = (l.n || 0) + 1; try { const r = await call('db', { op: l.ref.kind === 'doc' ? 'get' : 'list', path: l.ref.path, token: D.app.user && D.app.user.token }); if (n === l.n) { l.docs = r.docs; l.got = true; } } catch (x) { /* the stream tells */ } }));
     D.wait.shift(); L.forEach(show); if (e) j.no(e); else j.ok();
   }
@@ -46,4 +46,5 @@ function send(writes) { writes.forEach(w => check(w.data)); const clean = JSON.p
 const setOp = (r, data, o) => ({ op: 'set', path: r.path, data, fields: o && o.mergeFields ? o.mergeFields.map(f => f instanceof FieldPath ? f.a : String(f).split('.')) : undefined });
 export const setDoc = (r, data, o) => send([setOp(r, data, o)]), deleteDoc = r => send([{ op: 'del', path: r.path }]);
 export function writeBatch() { const L = []; return { set(r, d, o) { L.push(setOp(r, d, o)); return this; }, delete(r) { L.push({ op: 'del', path: r.path }); return this; }, commit: () => send(L) }; }
-export async function getDoc(r) { const x = await call('db', { op: 'get', path: r.path, token: D.app.user && D.app.user.token }); return { exists: () => r.path in x.docs, data: () => lift(x.docs[r.path]), metadata: { fromCache: false } }; }
+export async function getDocsFromServer(r) { const x = await call('db', { op: 'list', path: r.path, token: D.app.user && D.app.user.token }), all = Object.keys(x.docs).sort().map(p => ({ id: p.split('/').pop(), data: () => lift(x.docs[p]) })); return { docs: all, size: all.length, forEach: f => all.forEach(f) }; }
+export async function getDocFromServer(r) { if (!navigator.onLine) { const e = new Error('Failed to get document from server'); e.code = 'unavailable'; throw e; } const x = await call('db', { op: 'get', path: r.path, token: D.app.user && D.app.user.token }); return { exists: () => r.path in x.docs, data: () => lift(x.docs[r.path]), metadata: { fromCache: false } }; }

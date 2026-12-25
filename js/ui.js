@@ -17,7 +17,7 @@
 
   var I = {
     brand: '<circle cx="12" cy="12" r="10.200"/><path fill="currentColor" stroke="none" transform="translate(11.900 12.100) rotate(45) scale(.235)" d="M0-31C2.900-27 3.700-21.500 3.700-15.500v7L29 9.500v4.800L3.700 6.800 3.100 20.500l7.700 5.800V30L0 27.300-10.800 30v-3.700l7.700-5.800L-3.700 6.800-29 14.300V9.500L-3.700-8.500v-7C-3.700-21.500-2.900-27 0-31z"/>',
-    share: '<path d="M12 3.500v11M8 7.200l4-3.700 4 3.700M6.500 11H6a1.500 1.500 0 0 0-1.500 1.500V19A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500v-6.500A1.500 1.500 0 0 0 18 11h-.500"/>', phone: '<rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M10.500 18.500h3"/>', link: '<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/>', lock: '<rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/>', file: '<path d="M13.500 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.500zM13.500 3v5.500H19M8.500 13h7M8.500 16.500h7M12 13v3.500"/>', inbox: '<path d="M12 3.500v9M8.500 9.200l3.500 3.300 3.500-3.300M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M4 14h4l1.500 2.500h5L16 14h4"/>',
+    share: '<path d="M12 3.500v11M8 7.200l4-3.700 4 3.700M6.500 11H6a1.500 1.500 0 0 0-1.500 1.500V19A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500v-6.500A1.500 1.500 0 0 0 18 11h-.500"/>', phone: '<rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M10.500 18.500h3"/>', link: '<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/>', key: '<circle cx="8" cy="15.800" r="4.500"/><path d="M11.300 12.500 20.500 3.300M15.800 8l3.200 3.200M12.900 10.900l1.900 1.900"/>', eye: '<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>', lock: '<rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/>', file: '<path d="M13.500 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.500zM13.500 3v5.500H19M8.500 13h7M8.500 16.500h7M12 13v3.500"/>', inbox: '<path d="M12 3.500v9M8.500 9.200l3.500 3.300 3.500-3.300M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M4 14h4l1.500 2.500h5L16 14h4"/>',
     plane: '<path d="M17.8 19.2 16 11l3.500-3.500C21 6 21.500 4 21 3c-1-.500-3 0-4.500 1.500L13 8 4.800 6.200c-.500-.100-.900.100-1.100.500l-.300.500c-.200.500-.100 1 .300 1.300L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.500 5.300c.300.400.800.500 1.300.300l.500-.200c.400-.300.600-.700.500-1.200z"/>',
     car: '<path d="M5 17H3.500A1 1 0 0 1 2.500 16v-3.500L5 7.200A2 2 0 0 1 6.800 6h8.100a2 2 0 0 1 1.700.900L19.500 11l1.400.700a1.500 1.500 0 0 1 .600 1.300v3a1 1 0 0 1-1 1H19M9.500 17h5"/><circle cx="7.200" cy="17" r="2"/><circle cx="16.800" cy="17" r="2"/><path d="M4 11.500h15"/>',
     train: '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4M9 14.200h.010M15 14.200h.010"/>',
@@ -116,6 +116,11 @@
     el.classList.toggle('do', !!act); el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(hush, act ? 8000 : 3600);
   }
   function hush() { var el = doc.getElementById('toast'); if (el) el.classList.remove('on'); }
+  /* put a text on the clipboard. Some browsers only allow the older way */
+  async function copy(t) {
+    try { await root.navigator.clipboard.writeText(t); return true; } catch (e) { /* the older way */ }
+    var a = doc.createElement('textarea'), ok = false; a.value = t; a.style.cssText = 'position:fixed;opacity:0'; (doc.querySelector('dialog[open]') || doc.body).appendChild(a); a.select(); try { ok = doc.execCommand('copy'); } catch (x) { ok = false; } a.remove(); return ok;
+  }
 
   /* ---------- tooltips on charts: data-tip="value|label" ---------- */
   var tip;
@@ -130,5 +135,5 @@
   doc.addEventListener('focusin', function (e) { var t = e.target.closest && e.target.closest('[data-tip]'); if (t) { var r = t.getBoundingClientRect(); placeTip(t, r.left + r.width / 2, r.top); } else hideTip(); });
   doc.addEventListener('focusout', hideTip); root.addEventListener('scroll', hideTip, { passive: true });
 
-  TS.ui = { esc: esc, safeUrl: safeUrl, money: money, short: short, foreign: foreign, plural: plural, listing: listing, icon: icon, stars: stars, render: render, toast: toast, hush: hush };
+  TS.ui = { esc: esc, safeUrl: safeUrl, money: money, short: short, foreign: foreign, plural: plural, listing: listing, icon: icon, stars: stars, render: render, toast: toast, hush: hush, copy: copy };
 })(window);

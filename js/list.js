@@ -57,12 +57,12 @@
     var d = A.dept(), sky = '<div class="amb" data-k="amb" style="background-image:url(' + TS.blur['sky'] + ')"></div>';
     if (!DB.S.known) return sky + '<main id="main" class="wrap" data-k="list"><p class="scan" style="padding-top:60px"><span class="spin"></span>Opening your space</p></main>';
     if (!d) return sky + '<main id="main" class="wrap" data-k="list"><div class="head two"><div><h1 tabindex="-1">' + A.my(1) + ' travel list</h1></div><div></div></div><div class="glass finder">' + A.teamGrid() + '</div>' + A.foot() + '</main>';
-    var L = rows(st.fy), on = L.filter(function (x) { return !x.off && !x.over; }), ready = L.filter(function (x) { return x.s === 'ready'; }), need = L.filter(function (x) { return x.s === 'need'; }), sent = L.filter(function (x) { return x.r && !x.off; }), told = DB.S.solo ? sent.filter(function (x) { return DB.inFile(x.r); }) : sent, cl = L0.clashes(L), more = started(st.fy);
+    var L = rows(st.fy), on = L.filter(function (x) { return !x.off && !x.over; }), ready = L.filter(function (x) { return x.s === 'ready'; }), need = L.filter(function (x) { return x.s === 'need'; }), sent = L.filter(function (x) { return x.r && !x.off; }), tmp = sent.filter(function (x) { return A.waits(x.r); }), told = DB.S.solo ? sent.filter(function (x) { return DB.inFile(x.r); }) : sent.filter(function (x) { return !A.waits(x.r); }), cl = L0.clashes(L), more = started(st.fy);
     var sum = function (k) { return on.reduce(function (s, x) { return s + x[k]; }, 0); }, mine = DB.S.mode === 'db' && DB.S.canWrite;
-    return sky + '<main id="main" class="wrap" data-k="list"><div class="head"><div><h1 tabindex="-1">' + (L.length ? plural(L.length, 'trip') : 'No trips yet') + ' for ' + esc(d.name) + '</h1><p>' + (DB.S.cloud ? 'Everyone in ' + esc(d.name) + ' shares this list. HR sees a trip when you send it.' : mine ? 'Only you can see this list. HR sees a trip when you send it.' : 'Kept on this device only. HR sees a trip when you send them the file.') + '</p></div>' + A.year('list') + '</div>'
-      + (L.length ? '<section class="glass plan" data-k="plan" aria-label="Summary"><div class="pl1"><div><b class="big num">' + money(sum('total')) + '</b><span>' + plural(on.length, 'trip') + ', ' + plural(sum('pax'), 'person', 'people') + (told.length ? ', ' + told.length + (DB.S.solo ? ' in your file to HR' : ' sent to HR') : '') + '</span></div><div class="pla"><button type="button" class="btn" data-act="lcopy">' + icon('copy') + (DB.S.cloud ? 'Copy as text' : 'Copy for my team') + '</button>'
+    return sky + '<main id="main" class="wrap" data-k="list"><div class="head"><div><h1 tabindex="-1">' + (L.length ? plural(L.length, 'trip') : 'No trips yet') + ' for ' + esc(d.name) + '</h1><p>' + (DB.S.guest ? 'Kept on this device only. With an access key you share one list with ' + esc(d.name) + '.' : DB.S.cloud ? 'Everyone with ' + esc(d.name) + '\u2019s key shares this list. HR sees a trip when you send it.' : mine ? 'Only you can see this list. HR sees a trip when you send it.' : 'Kept on this device only. HR sees a trip when you send them the file.') + '</p></div>' + A.year('list') + '</div>'
+      + (L.length ? '<section class="glass plan" data-k="plan" aria-label="Summary"><div class="pl1"><div><b class="big num">' + money(sum('total')) + '</b><span>' + plural(on.length, 'trip') + ', ' + plural(sum('pax'), 'person', 'people') + (told.length ? ', ' + told.length + (DB.S.solo ? ' in your file to HR' : ' sent to HR') : '') + (tmp.length ? ', ' + tmp.length + ' as Temp' : '') + '</span></div><div class="pla"><button type="button" class="btn" data-act="lcopy">' + icon('copy') + (A.ours() ? 'Copy as text' : 'Copy for my team') + '</button>'
         + (need.length && !ready.length ? '<button type="button" class="btn solid" data-act="why" data-id="' + esc(need[0].id) + '">' + icon('pen') + 'Add reasons</button>'
-          : DB.S.solo && !ready.length && (sent.length || DB.unsent()) ? TS.send.head() : '<button type="button" class="btn solid" data-act="lsend"' + (ready.length && DB.S.canWrite ? '' : ' disabled') + '>' + icon('send') + (ready.length ? 'Send ' + plural(ready.length, 'trip') + ' to HR' : sent.length ? 'All sent' : 'Nothing to send') + '</button>') + '</div></div>' + months(L) + '</section>' : '')
+          : DB.S.solo && !ready.length && (sent.length || DB.unsent()) ? TS.send.head() : tmp.length && !ready.length ? '<button type="button" class="btn solid" data-act="creal">' + icon('key') + 'Confirm ' + plural(tmp.length, 'Temp trip') + '</button>' : '<button type="button" class="btn solid" data-act="lsend"' + (ready.length && DB.S.canWrite ? '' : ' disabled') + '>' + icon('send') + (ready.length ? 'Send ' + plural(ready.length, 'trip') + ' to HR' : sent.length ? 'All sent' : 'Nothing to send') + '</button>') + '</div></div>' + months(L) + '</section>' : '')
       + '<div class="ltools" data-k="ltools">' + finder() + (L.length > 1 ? '<div class="larr"><span id="larr-l">Arrange by</span><div class="seg" role="group" aria-labelledby="larr-l"><button type="button" data-act="larr" data-v="date">Date</button><button type="button" data-act="larr" data-v="imp">Importance</button><button type="button" data-act="larr" data-v="cost">Cost</button></div></div>' : '') + '</div>'
       + (L.length ? (L.length > 1 ? '<p class="lhint" data-k="lhint">' + icon('grip') + 'Drag a trip by its number to change the order.</p>' : '') + '<ol class="tl" data-k="tl">' + L.map(function (x, n) { return card(x, n, L, cl); }).join('') + '</ol>'
         : '<section class="pane empty" data-k="empty"><h2>Build your ' + C.fyLabel(st.fy) + ' list</h2><p>Tick the events you like in the results, then press Add to ' + A.my() + ' list.</p><button type="button" class="btn solid" data-act="lfindev">' + icon('search') + 'Find events</button></section>')
@@ -78,10 +78,17 @@
   }
   /* the next trip down the list that still needs something */
   function nextOne(m) { var L = rows(m.fy), i = L.map(function (x) { return x.id; }).indexOf(m.id), a = L.slice(i + 1).concat(L.slice(0, Math.max(0, i))); return a.filter(function (x) { return x.s === 'need'; })[0] || null; }
+  /* what the Send window is about: the trips on the list that are ready, the one on the trip page, or trips that wait as Temp */
+  function batch(m) {
+    if (m.one) return [m.one]; if (!m.temp) return rows(st.fy).filter(function (x) { return x.s === 'ready'; });
+    return DB.myRequests().filter(function (r) { return A.waits(r) && r.dept === st.dept; }).map(function (r) { return { e: r.ev, r: r, pax: r.pax, total: r.total }; });
+  }
   function sendDlg(m) {
-    var L = rows(st.fy).filter(function (x) { return x.s === 'ready'; }), n = L.length;
-    return A.dlgHead('Send ' + plural(n, 'trip') + ' to HR?', 'HR will see the cost, who is going and why.') + '<ul class="sendl">' + L.map(function (x) { return '<li><img src="img/t/' + A.imgOf(x.e) + '.jpg" alt=""><span><b>' + esc(x.e.name) + '</b><small>' + C.fmtRange(x.e.from, x.e.to) + ', ' + plural(x.pax, 'person', 'people') + '</small></span><b class="num">' + money(x.total) + '</b></li>'; }).join('') + '</ul><p class="sendt"><span>Total</span><b class="num">' + money(L.reduce(function (s, x) { return s + x.total; }, 0)) + '</b></p>'
-      + (m.err ? '<p class="err" role="alert">' + icon('info') + esc(m.err) + '</p>' : '') + '<div class="dlg-f"><button type="button" class="btn" data-act="close"' + (m.busy ? ' disabled' : '') + '>Not yet</button><button type="button" class="btn solid" data-act="sendall"' + (m.busy || !n ? ' disabled' : '') + '>' + (m.busy ? '<span class="spin"></span>Sending' : icon('send') + 'Send ' + plural(n, 'trip')) + '</button></div>';
+    var L = batch(m), n = L.length, cl = DB.S.cloud, real = !!(m.one && m.one.real), t = m.one || (m.temp && n === 1) ? esc(L[0] ? L[0].e.name : '') : plural(n, m.temp ? 'Temp trip' : 'trip'), go = m.temp ? 'Confirm' : real ? 'Send the change' : 'Send ' + (m.one ? 'to HR' : plural(n, 'trip'));
+    return A.dlgHead(m.temp ? 'Confirm ' + t + '?' : real ? 'Send the change to HR?' : 'Send ' + t + ' to HR?', m.temp ? 'HR counts a trip once the access key is typed.' : 'HR will see the cost, who is going and why.') + '<ul class="sendl">' + L.map(function (x) { return '<li><img src="img/t/' + A.imgOf(x.e) + '.jpg" alt=""><span><b>' + esc(x.e.name) + '</b><small>' + C.fmtRange(x.e.from, x.e.to) + ', ' + plural(x.pax, 'person', 'people') + '</small></span><b class="num">' + money(x.total) + '</b></li>'; }).join('') + '</ul>' + (n > 1 || !cl ? '<p class="sendt"><span>Total</span><b class="num">' + money(L.reduce(function (s, x) { return s + x.total; }, 0)) + '</b></p>' : '')
+      + (cl && n ? TS.cloud.ask(m, st.dept, real) : '') + (m.err ? '<p class="err" role="alert">' + icon('info') + '<span>' + esc(m.err) + '</span></p>' : '')
+      + '<div class="dlg-f">' + (cl ? (m.temp || real ? '' : '<button type="button" class="btn" data-act="sendtemp"' + (m.busy || !n ? ' disabled' : '') + '>' + (m.busy === 'temp' ? '<span class="spin"></span>Sending' : 'Send as Temp') + '</button>') : '<button type="button" class="btn" data-act="close"' + (m.busy ? ' disabled' : '') + '>Not yet</button>')
+      + '<button type="button" class="btn solid" data-act="sendall"' + (m.busy || !n ? ' disabled' : '') + '>' + (m.busy === 'real' ? '<span class="spin"></span>Sending' : icon(m.temp ? 'check' : 'send') + go) + '</button></div>';
   }
 
   /* ---------- order ---------- */
@@ -139,22 +146,35 @@
     var d = A.dept(), t = L0.text(d.name + ' travel list, ' + C.fyLabel(st.fy), rows(st.fy).filter(function (x) { return !x.off; }).map(function (x) { return { name: x.e.name, city: x.e.city, when: C.fmtRange(x.e.from, x.e.to), who: x.who || plural(x.pax, 'person', 'people'), stat: x.r ? A.STAT[x.s][1] : '' }; }));
     var ok = false; try { await root.navigator.clipboard.writeText(t); ok = true; } catch (e) { // some browsers only allow the older way inside a frame
       var a = doc.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; doc.body.appendChild(a); a.select(); try { ok = doc.execCommand('copy'); } catch (x) { ok = false; } a.remove(); }
-    U.toast(ok ? (DB.S.cloud ? 'Copied, without prices' : 'Copied, without prices. Paste it to your team.') : 'This browser blocked copying.');
+    U.toast(ok ? (A.ours() ? 'Copied, without prices' : 'Copied, without prices. Paste it to your team.') : 'This browser blocked copying.');
   };
 
   /* ---------- reasons, and sending together ---------- */
   X.why = function (b) { st.modal = { t: 'why', fy: st.fy, id: b.dataset.id }; A.paint(); };
   X.whynext = function () { var n = nextOne(st.modal); st.modal = n ? { t: 'why', fy: st.modal.fy, id: n.id } : null; A.draw(); var g = doc.querySelector('#dlg .dlg'); if (g) g.scrollTop = 0; };
   X.lsend = function () { st.modal = { t: 'sendall' }; if (DB.S.solo) X.sendall(); else A.paint(); }; // on its own, the file window shows the same list
-  X.sendall = async function () {
-    var m = st.modal, dep = A.dept(), L = rows(st.fy).filter(function (x) { return x.s === 'ready'; }), n = 0; if (!L.length || m.busy) return; m.busy = true; m.err = ''; A.paint();
-    for (var i = 0; i < L.length; i++) {
-      try { await DB.saveRequest(A.request(L[i].e, DB.clone(L[i].d), dep, L[i].p)); DB.saveDraft(A.dkey(L[i].e, dep.id), null); n++; }
-      catch (x) { m.busy = false; m.err = x && x.code === 'invalid_argument' ? 'You do not have access to send yet. Ask the page owner for Contributor access.' : (n ? n + ' sent, but ' : '') + L[i].e.name + ' did not send. ' + (x && x.code === 'offline' ? 'There is no connection. Your list is safe, so send it later.' : 'Try again in a moment.'); A.paint(); return; }
+  X.creal = function () { st.modal = { t: 'sendall', temp: true }; A.paint(); };
+  X.sendall = function () { return send(false); }; X.sendtemp = function () { return send(true); };
+  /* why one trip did not go */
+  function whyNot(x, e) {
+    var c = x && x.code; if (c === 'invalid_argument') return 'You do not have access to send yet. Ask the page owner for Contributor access.';
+    if (DB.S.cloud && c === 'permission-denied') { TS.cloud.forgetTime(); return e.name + ' did not go: the key was typed too long ago. Type it again.'; }
+    if (c === 'there') return A.dept().name + ' sent ' + e.name + ' to HR already. Yours is on the list, so you can compare them.'; if (c === 'many') return 'You have 20 Temp trips, and that is the most HR can hold for one device. Type your access key to send more.';
+    return e.name + ' did not send. ' + (c === 'offline' ? 'There is no connection. Your list is safe, so send it later.' : 'Try again in a moment.');
+  }
+  async function send(temp) {
+    var m = st.modal, dep = A.dept(), L = m ? batch(m) : [], n = 0, cl = DB.S.cloud, said, had; if (!L.length || m.busy) return; m.busy = temp ? 'temp' : 'real'; m.err = ''; A.paint();
+    if (cl && !temp) try { had = await TS.cloud.unlock(dep.id); } catch (x) { m.busy = false; m.err = x.say; A.paint(); return; }
+    if (m.temp && had && had.waiting) n = L.length; // typing its first key made this device's Temp trips real
+    else for (var i = 0; i < L.length; i++) {
+      try { if (m.temp) await DB.makeReal(L[i].r.id); else { await DB.saveRequest(A.request(L[i].e, DB.clone(L[i].d), dep, L[i].p), temp); DB.saveDraft(A.dkey(L[i].e, dep.id), null); } n++; }
+      catch (x) { m.busy = false; m.err = (n ? n + ' sent, but ' : '') + whyNot(x, L[i].e); if (cl && TS.cloud.moved(m.err, '#list')) return; A.paint(); return; }
     }
     if (DB.S.solo) { TS.send.open(''); return; }
-    if (st.modal === m) st.modal = null; U.toast(plural(n, 'trip') + ' sent to HR'); A.paint();
-  };
+    said = m.temp ? (n === 1 ? L[0].e.name + ' is' : plural(n, 'trip') + ' are') + ' with HR now' : m.one ? (temp ? 'Sent as Temp' : m.one.d.req ? 'Request updated' : 'Sent to HR') : plural(n, 'trip') + (temp ? ' sent as Temp' : ' sent to HR');
+    if (cl && TS.cloud.moved(said, m.one || m.temp ? '#requests' : '#list')) return; // this device has just got its first key, and goes on in the department's space
+    if (st.modal === m) st.modal = null; if (m.one) A.go('#requests'); U.toast(said); A.paint();
+  }
   A.ins.lq = function (t) { st.lq = t.value; st.lshut = false; };
   doc.addEventListener('pointerdown', function (e) { find(e.target); }); doc.addEventListener('focusin', function (e) { find(e.target); });
   doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.lq && e.target.closest && e.target.closest('.lfw')) { var i = clearFind(); if (i) i.focus(); A.paint(); } });

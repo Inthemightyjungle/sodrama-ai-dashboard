@@ -2,9 +2,13 @@
    It knows only the parts of the language this app uses, and stops at anything else.
    The full check runs the same cases on Firebase's own emulator (.github/workflows/travel-scan.yml). */
 'use strict';
+const crypto = require('crypto');
 const ERR = { err: true }; // a rule that trips over a missing field says no, but "no || yes" is still yes
 class Time { constructor(ms) { this.ms = ms; } }
-const isMap = v => v !== null && typeof v === 'object' && !Array.isArray(v) && !(v instanceof Set) && !(v instanceof Time) && v !== ERR;
+class Span { constructor(ms) { this.ms = ms; } } // duration.value(12, 'h')
+class Bytes { constructor(hex) { this.hex = hex; } } // hashing.sha256(...)
+const LIB = { duration: { lib: 1 }, hashing: { lib: 2 } };
+const isMap = v => v !== null && typeof v === 'object' && !Array.isArray(v) && ![Set, Time, Span, Bytes].some(c => v instanceof c) && !v.lib && v !== ERR;
 
 /* ---------- reading ---------- */
 function tokens(src) {
@@ -60,13 +64,17 @@ const METH = {
   hasOnly: (a, b) => items(a) ? items(a).every(x => b.some(y => same(x, y))) : ERR, hasAll: (a, b) => items(a) ? b.every(y => items(a).some(x => same(x, y))) : ERR, hasAny: (a, b) => items(a) ? b.some(y => items(a).some(x => same(x, y))) : ERR,
   diff: (a, b) => { if (!isMap(a) || !isMap(b)) return ERR; const add = Object.keys(a).filter(k => !(k in b)), rem = Object.keys(b).filter(k => !(k in a)), chg = Object.keys(a).filter(k => k in b && !same(a[k], b[k])); return { __diff: true, addedKeys: new Set(add), removedKeys: new Set(rem), changedKeys: new Set(chg), affectedKeys: new Set([...add, ...rem, ...chg]) }; }
 };
+Object.assign(METH, {
+  value: (l, n, u) => l === LIB.duration && typeof n === 'number' && { s: 1, m: 1, h: 1, d: 1 }[u] ? new Span(n * { s: 1e3, m: 6e4, h: 36e5, d: 864e5 }[u]) : ERR,
+  sha256: (l, s) => l === LIB.hashing && typeof s === 'string' ? new Bytes(crypto.createHash('sha256').update(s).digest('hex')) : ERR, toHexString: b => b instanceof Bytes ? b.hex : ERR
+});
 ['addedKeys', 'removedKeys', 'changedKeys', 'affectedKeys'].forEach(n => { METH[n] = d => d && d.__diff ? d[n] : ERR; });
 
 function run(e, c) {
   const go = x => run(x, c);
   switch (e.k) {
     case 'lit': return e.v;
-    case 'var': return e.n in c.v ? c.v[e.n] : ERR;
+    case 'var': return e.n in c.v ? c.v[e.n] : LIB[e.n] || ERR;
     case 'list': { const L = e.L.map(go); return L.includes(ERR) ? ERR : L; }
     case 'path': { const P = e.P.map(go); return P.some(x => typeof x !== 'string') ? ERR : '/' + P.join('/'); }
     case 'not': { const a = go(e.a); return typeof a === 'boolean' ? !a : ERR; }
@@ -76,7 +84,8 @@ function run(e, c) {
     case 'meth': { const o = go(e.o), A = e.A.map(go); if (o === ERR || A.includes(ERR)) return ERR; if (!METH[e.n]) throw new Error('firestore.rules: this checker does not know .' + e.n + '()'); return METH[e.n](o, ...A); }
     case 'call': {
       const A = e.A.map(go);
-      if (e.n === 'exists' || e.n === 'get') { if (A[0] === ERR) return ERR; const p = A[0].replace(/^\/databases\/[^/]+\/documents\//, ''), d = c.read(p); c.reads.add(p); return e.n === 'exists' ? !!d : d ? { data: d } : ERR; }
+      if (/^(exists|get)(After)?$/.test(e.n)) { if (A[0] === ERR) return ERR; const p = A[0].replace(/^\/databases\/[^/]+\/documents\//, ''), late = /After$/.test(e.n), d = (late ? c.after : c.read)(p); c.reads.add((late ? 'after ' : '') + p); return /^exists/.test(e.n) ? !!d : d ? { data: d } : ERR; }
+      if (e.n === 'string') return typeof A[0] === 'string' ? A[0] : typeof A[0] === 'number' || typeof A[0] === 'boolean' ? String(A[0]) : ERR;
       const f = c.fns[e.n]; if (!f) throw new Error('firestore.rules: no function ' + e.n); const v = Object.create(c.base); f.args.forEach((n, i) => { v[n] = A[i]; }); const c2 = { ...c, v, fns: f.fns }; for (const [k, x] of f.lets) v[k] = run(x, c2); return run(f.body, c2);
     }
     case 'bin': {
@@ -85,6 +94,8 @@ function run(e, c) {
       const a = go(e.a), b = go(e.b); if (a === ERR || b === ERR) return ERR;
       if (e.o === '==') return same(a, b); if (e.o === '!=') return !same(a, b);
       if (e.o === 'in') return items(b) ? items(b).some(x => same(x, a)) : isMap(b) ? a in b : ERR;
+      if (a instanceof Time && b instanceof Span && /[+-]/.test(e.o)) return new Time(e.o === '-' ? a.ms - b.ms : a.ms + b.ms);
+      if (a instanceof Time && b instanceof Time && /[<>]/.test(e.o)) return e.o === '<' ? a.ms < b.ms : e.o === '<=' ? a.ms <= b.ms : e.o === '>' ? a.ms > b.ms : a.ms >= b.ms;
       if (typeof a !== typeof b || !/number|string/.test(typeof a)) return ERR;
       return e.o === '<' ? a < b : e.o === '<=' ? a <= b : e.o === '>' ? a > b : e.o === '>=' ? a >= b : e.o === '+' ? a + b : e.o === '-' ? a - b : ERR;
     }
@@ -96,14 +107,16 @@ function fit(pat, seg) { // every way a pattern can fit the start of a path
 }
 const KIND = { get: ['get', 'read'], list: ['list', 'read'], create: ['create', 'write'], update: ['update', 'write'], delete: ['delete', 'write'] };
 
-/* ask({ op, path, auth, next, now }): may this person do it? read(path) gives a stored document or null. For op "list", path is a collection, and "*" + "/name" means every collection of that name */
-function load(src) {
-  const top = parse(src);
-  return function ask(q, read) {
+/* ask({ op, path, auth, next, now }): may this device do it? read(path) gives a stored document or null, after(path) what is there once the whole batch is through.
+   For op "list", path is a collection, and "*" + "/name" means every collection of that name */
+function load(src, tweak) { // tweak(tree) can break a rule on purpose, to see whether the tests notice
+  const top = parse(src); if (tweak) tweak(top);
+  return function ask(q, read, after) {
+    after = after || (p => p === q.path && q.op !== 'get' ? (q.op === 'delete' ? null : q.next) : read(p));
     const seg = ['databases', '(default)', 'documents'].concat(q.path.split('/')), now = q.now || new Time(Date.now()), old = q.op === 'list' ? null : read(q.path), reads = new Set(); if (q.op === 'list') seg.push('\u0000any');
     const base = { request: { auth: q.auth || null, time: now, resource: q.next === undefined ? null : { data: q.next } }, resource: q.op === 'list' ? { data: {} } : old ? { data: old } : null }; let yes = false;
     (function walk(b, rest, vars) {
-      if (!rest.length) for (const a of b.allow) if (a.ops.some(o => KIND[q.op].includes(o))) { const v = Object.assign(Object.create(null), base, vars); if (run(a.e, { v, base: v, fns: b.fns, read, reads }) === true) yes = true; }
+      if (!rest.length) for (const a of b.allow) if (a.ops.some(o => KIND[q.op].includes(o))) { const v = Object.assign(Object.create(null), base, vars); if (run(a.e, { v, base: v, fns: b.fns, read, after, reads }) === true) yes = true; }
       for (const s of b.subs) { const f = fit(s.path, rest); if (f && (f.rest.length === 0 || s.subs.length)) walk(s, f.rest, { ...vars, ...f.v }); }
     })(top, seg, {});
     return { yes, reads: reads.size };

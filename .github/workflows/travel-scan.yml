@@ -1,7 +1,7 @@
 name: Travel Scanner
 
 # Tests Travel Scanner on Firebase's own emulators, then publishes it to Firebase Hosting, together with the database rules.
-# Publishing starts once cloud.json names the project (tools/go-live.sh prints what goes in it).
+# Publishing is off until cloud.json names the project (GITHUB=1 bash tools/go-live.sh allows it, and prints what goes in that file).
 # No key is stored anywhere: Google accepts this workflow because it runs from this branch of this repository.
 on:
   push:

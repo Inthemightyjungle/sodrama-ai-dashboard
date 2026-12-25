@@ -111,11 +111,23 @@
       + '<section class="pane" style="padding:20px 22px" data-k="rank"><h3 style="margin-bottom:12px">Order by score</h3><ol class="roles">' + T.map(function (r, i) { return '<li style="padding-inline:0" data-k="rk-' + esc(r.id) + '"><span><b>' + (i + 1) + '. ' + esc(r.ev.name) + '</b><br><span style="color:var(--ink2);font-size:14px;font-weight:450">' + esc(dn(r.dept)) + ', ' + plural(r.pax, 'person', 'people') + ', ' + money(r.total) + '</span></span>' + scoreTag(r.sc.total) + '</li>'; }).join('') + '</ol></section></div>';
   }
 
+  /* ---------- Temp: sent without typing the access key. Not in any total until HR takes a trip in ---------- */
+  function tempBox() {
+    var L = DB.S.temp, all = st.hr.temps, cut = all ? L : L.slice(0, 5); if (!L.length) return '';
+    return '<section class="pane tmpb" data-k="tmpb"><div class="tmph"><h2>' + icon('key') + plural(L.length, 'Temp trip') + '</h2><p>Sent without typing the access key, so not in the budget. Accept the ones you trust. After 14 days a Temp trip is removed.</p></div><ul>' + cut.map(function (t) {
+      var r = t.r, a = ' data-id="' + esc(r.id) + '" data-from="' + esc(t.from) + '"', nm = esc(r.ev.name), d = A.dept(r.dept);
+      return '<li class="tmpr" data-k="tm-' + esc(t.from + r.id) + '"><img src="img/t/' + A.imgOf(r.ev) + '.jpg" alt=""' + A.pos(r.ev) + '><div class="tmpw"><h3>' + nm + '</h3><p>' + esc(d ? d.name : r.dept) + ', ' + plural(r.pax, 'person', 'people') + ', ' + C.fmtRange(r.ev.from, r.ev.to) + '</p><div class="marks"><span class="pill">' + (t.from ? icon('alert') + 'Nobody typed a key' : icon('check') + 'On a device with ' + esc(d ? d.name : r.dept) + '\u2019s key') + '</span><span class="pill">' + icon('clock') + (t.left > 1 ? t.left + ' days left' : 'Last day') + '</span>' + (t.dup ? '<span class="pill rep">' + icon('alert') + esc(d ? d.name : r.dept) + ' sent this trip already</span>' : '') + '</div></div>'
+        + '<b class="num">' + money(r.total) + '</b><div class="acts"><button type="button" class="btn sm" data-act="sheet"' + a + '>' + icon('table') + 'Trip sheet</button><button type="button" class="btn sm solid" data-act="taccept"' + a + '>' + (t.dup ? 'Compare' : 'Accept') + '</button><button type="button" class="rnd" data-act="trefuse"' + a + ' aria-label="Remove ' + nm + '" title="Remove">' + icon('x') + '</button></div></li>';
+    }).join('') + '</ul>' + (cut.length < L.length ? '<button type="button" class="btn sm" data-act="tmore">' + icon('down') + 'Show ' + (L.length - cut.length) + ' more</button>' : '') + '</section>';
+  }
+  function tempOf(b) { return DB.S.temp.filter(function (t) { return t.r.id === b.dataset.id && t.from === b.dataset.from; })[0]; }
+
   /* ---------- the desk ---------- */
   function vHr() {
     var open = '<div class="amb" data-k="amb" style="background-image:url(' + TS.blur['singapore-dusk'] + ')"></div><main id="main" class="wrap" data-k="hr">';
     if (!DB.S.ready && !DB.requests().length) return open + '<div class="head"><h1 tabindex="-1">HR desk</h1></div><p class="scan"><span class="spin"></span>Loading requests</p></main>';
-    if (!DB.S.admin) return open + '<section class="pane empty" style="margin-top:60px"><h1 tabindex="-1">The HR desk is for HR</h1><p>' + (DB.S.cloud ? 'What your department sent is under Our requests.' : 'Your own requests are under My requests.') + '</p><a class="btn solid" href="#requests">' + A.my(1) + ' requests</a></section></main>';
+    if (!DB.S.admin && DB.S.cloud) return open + TS.cloud.closed('The HR desk opens with the HR key', 'What you sent is under ' + A.my(1) + ' requests.') + '</main>';
+    if (!DB.S.admin) return open + '<section class="pane empty" style="margin-top:60px"><h1 tabindex="-1">The HR desk is for HR</h1><p>Your own requests are under My requests.</p><a class="btn solid" href="#requests">' + A.my(1) + ' requests</a></section></main>';
     var L = rows(), V = live(L), pax = sum(V, 'pax'), tot = sum(V, 'total'), ev = uniq(V.map(function (r) { return r.ev.id; })).length, smp = DB.samples().length, tab = st.hr.tab;
     if (DB.S.solo && !rowsAll().length) return open + '<div class="head"><div><h1 tabindex="-1">HR desk</h1></div></div>' + TS.send.notes() + TS.send.zone() + A.foot() + '</main>';
     var T = [['events', 'Events'], ['depts', 'Departments'], ['reqs', 'All requests'], ['budget', 'Budget'], ['score', 'Scoring']];
@@ -123,8 +135,16 @@
       + (st.hr.link ? '<p class="note" role="status" style="margin:0 0 14px">' + icon('check') + '<span>Your sheet is ready. <a class="lnk" href="' + esc(st.hr.link) + '" target="_blank" rel="noopener">Open it in Google Sheets' + icon('out') + '</a></span></p>' : '')
       + (smp ? '<p class="note" style="margin:0 0 14px;align-items:center">' + icon('info') + '<span style="flex:1">These include sample requests, so you can see how the desk works.</span><button type="button" class="btn sm" data-act="askclear">Clear samples</button></p>' : '')
       + '<div class="pane kpis"><div><span>Budget needed</span><b class="num">' + money(tot) + '</b></div><div><span>Approved so far</span><b class="num">' + money(sum(L.filter(function (r) { return r.st === 'ok'; }), 'total')) + '</b></div><div><span>Requests to review</span><b class="num">' + L.filter(function (r) { return r.st === 'new'; }).length + '</b></div><div><span>Average score</span><b class="num">' + (avg(V) || 'None') + '</b></div></div>'
-      + filters() + '<div class="tabs"><div class="seg" role="tablist" aria-label="Views" style="overflow-x:auto;max-width:100%">' + T.map(function (t) { return '<button type="button" role="tab" aria-selected="' + (tab === t[0]) + '" data-act="htab" data-v="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' + (Object.keys(st.hr.f).some(function (k) { return k !== 'fy' && st.hr.f[k] !== ''; }) ? '<button type="button" class="btn sm" data-act="hclear">' + icon('x') + 'Clear filters</button>' : '') + '</div>'
+      + tempBox() + filters() + '<div class="tabs"><div class="seg" role="tablist" aria-label="Views" style="overflow-x:auto;max-width:100%">' + T.map(function (t) { return '<button type="button" role="tab" aria-selected="' + (tab === t[0]) + '" data-act="htab" data-v="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' + (Object.keys(st.hr.f).some(function (k) { return k !== 'fy' && st.hr.f[k] !== ''; }) ? '<button type="button" class="btn sm" data-act="hclear">' + icon('x') + 'Clear filters</button>' : '') + '</div>'
       + (L.length && (tab !== 'budget' || V.length) ? { events: tabEvents, depts: tabDepts, reqs: tabRequests, budget: tabBudget, score: tabScore }[tab](L) : '<section class="pane empty"><h2>Nothing here yet</h2><p>' + (rowsAll().length ? 'Try clearing a filter.' : 'Requests appear here as soon as a department submits one.') + '</p></section>') + A.foot() + '</main>';
+  }
+
+  /* two versions of one trip next to each other, or "are you sure" before one is removed */
+  function tempDlg(m) {
+    var t = tempOf({ dataset: m }), o = m.old, a = ' data-id="' + esc(m.id) + '" data-from="' + esc(m.from) + '"', nm = t && dn(t.r.dept); if (!t) return '';
+    if (m.no) return A.dlgHead('Remove ' + esc(t.r.ev.name) + '?', 'It leaves the desk. ' + (t.from ? 'Whoever sent it sees that HR did not take it.' : esc(nm) + ' no longer sees it under Our requests.')) + '<div class="dlg-f"><button type="button" class="btn" data-act="close">Keep it</button><button type="button" class="btn solid" data-act="tgone"' + a + '>Remove</button></div>';
+    var col = function (h, r) { return '<div><h3>' + h + '</h3><b class="num">' + money(r.total) + '</b><p>' + plural(r.pax, 'person', 'people') + ': ' + esc(A.roleText(r.roles)) + '</p><blockquote>' + esc(r.why) + '</blockquote></div>'; };
+    return A.dlgHead(esc(t.r.ev.name) + ', twice', esc(nm) + ' sent this trip already. The Temp one came from a device without its key.') + '<div class="twice">' + (o ? col('From ' + esc(nm), o) : '') + col('Temp', t.r) + '</div><div class="dlg-f"><button type="button" class="btn" data-act="tswap"' + a + '>Use the Temp one</button><button type="button" class="btn solid" data-act="tgone"' + a + '>Keep the first</button></div>';
   }
 
   /* ---------- setup ---------- */
@@ -133,9 +153,10 @@
   function field(label, path, v, type, extra) { return '<label class="fld">' + esc(label) + '<input class="in" id="se-' + esc(path.replace(/[^\w-]/g, '_')) + '" data-in="set" data-path="' + esc(path) + '" type="' + (type || 'number') + '"' + (type ? '' : ' step="any" min="0" inputmode="decimal"') + ' value="' + esc(v) + '"' + (extra || '') + '></label>'; }
   function vSetup() {
     var open = '<div class="amb" data-k="amb" style="background-image:url(' + TS.blur['singapore-dusk'] + ')"></div><main id="main" class="wrap" data-k="setup">';
+    if (!DB.S.admin && DB.S.cloud) return open + TS.cloud.closed('Setup opens with the HR key', 'It holds the departments, goals and rates, and the access keys.') + '</main>';
     if (!DB.S.admin) return open + '<section class="pane empty" style="margin-top:60px"><h1 tabindex="-1">Setup is for HR</h1><a class="btn solid" href="#search">Back to search</a></section></main>';
     var c = setup();
-    return open + '<div class="head"><div><h1 tabindex="-1">Setup</h1><p>' + (DB.S.cloud ? 'Who can use the app, and the departments, goals and rates behind it.' : 'Teams, rates and goals behind the app. Roles only: no names, contacts or staff numbers.') + '</p></div></div><div class="setup">' + (DB.S.cloud ? TS.cloud.people() : DB.S.solo && TS.solo ? TS.solo.share() : '')
+    return open + '<div class="head"><div><h1 tabindex="-1">Setup</h1><p>' + (DB.S.cloud ? 'The access keys, and the departments, goals and rates behind the app.' : 'Teams, rates and goals behind the app. Roles only: no names, contacts or staff numbers.') + '</p></div></div><div class="setup">' + (DB.S.cloud ? TS.cloud.keys() : DB.S.solo && TS.solo ? TS.solo.share() : '')
       + '<section class="blk"><h2>Departments</h2>' + c.depts.map(function (d, i) {
         var o = !!st.sOpen['d' + i]; return '<div class="pane dset" data-k="ds-' + i + '"><button type="button" class="dset-h" data-act="sopen" data-v="d' + i + '" aria-expanded="' + o + '">' + icon(d.icon || 'people') + '<span><b>' + esc(d.name || 'New department') + '</b><small>' + esc(d.duty) + '</small></span>' + icon('down', 'chev') + '</button>'
           + (o ? '<div class="dset-b"><div class="form">' + field('Short name', 'depts.' + i + '.name', d.name, 'text', ' maxlength="24"') + field('Full name', 'depts.' + i + '.full', d.full, 'text', ' maxlength="70"') + '<div class="full">' + field('What they do', 'depts.' + i + '.duty', d.duty, 'text', ' maxlength="120"') + '</div></div><label class="fld">Kinds of people, one per line<textarea class="in" id="se-roles-' + i + '" data-in="set" data-path="depts.' + i + '.roles" style="min-height:130px">' + esc(d.roles.join('\n')) + '</textarea></label><div role="group" aria-label="Topics"><p class="fld" style="margin-bottom:10px">Topics they care about</p><div class="chips">' + Object.keys(D.TOPICS).map(function (t) { return '<button type="button" class="chip" aria-pressed="' + has(d.topics, t) + '" data-act="stopic" data-i="' + i + '" data-v="' + t + '">' + esc(D.TOPICS[t]) + '</button>'; }).join('') + '</div></div><div><button type="button" class="btn sm" data-act="sdel" data-i="' + i + '">' + icon('trash') + 'Remove department</button></div></div>' : '') + '</div>';
@@ -163,6 +184,15 @@
     htab: function (t) { st.hr.tab = t.dataset.v; A.paint(); }, hopen: function (t) { st.hr.open[t.dataset.v] = !st.hr.open[t.dataset.v]; A.paint(); }, hsort: function (t) { st.hr.sort = t.dataset.v; A.paint(); },
     hclear: function () { var y = st.hr.f.fy; st.hr.f = { fy: y, dest: '', ev: '', dept: '', month: '', status: '' }; A.paint(); }, vtable: function (t) { st.hr.tables[t.dataset.v] = !st.hr.tables[t.dataset.v]; A.paint(); },
     decide: async function (t) { var r = rowsAll().filter(function (x) { return x.id === t.dataset.id; })[0], v = t.dataset.v; if (!r) return; try { await DB.decide(r.id, r.st === v ? 'new' : v); U.toast(r.st === v ? 'Back to waiting' : { ok: 'Approved', hold: 'Put on hold', no: 'Declined' }[v]); } catch (e) { U.toast('That did not save. Try again.'); } A.paint(); },
+    tmore: function () { st.hr.temps = true; A.paint(); },
+    /* a trip the department sent itself is never replaced without asking */
+    taccept: async function (b) {
+      var t = tempOf(b), d; if (!t) return; if (t.dup) { d = rowsAll().filter(function (r) { return r.id === t.r.id; })[0]; st.modal = { t: 'temp', id: t.r.id, from: t.from, old: d }; A.paint(); return; }
+      try { await DB.accept(t); U.toast(t.r.ev.name + ' is a real request now, ready to approve'); } catch (e) { U.toast('That did not save. Try again.'); } A.paint();
+    },
+    tswap: async function (b) { var t = tempOf(b); st.modal = null; A.paint(); if (!t) return; try { await DB.accept(t, true); U.toast('The new one counts now'); } catch (e) { U.toast('That did not save. Try again.'); } A.paint(); },
+    trefuse: function (b) { var t = tempOf(b); if (!t) return; st.modal = { t: 'temp', id: t.r.id, from: t.from, no: true }; A.paint(); },
+    tgone: async function (b) { var t = tempOf(b); st.modal = null; A.paint(); if (!t) return; try { await DB.refuse(t); U.toast('Removed'); } catch (e) { U.toast('That did not work. Try again.'); } A.paint(); },
     wreset: function () { st.w = null; A.paint(); }, wsave: async function () { var c = DB.clone(cfg()); c.weights = st.w; try { await DB.saveConfig(c); st.w = null; U.toast('Weights saved'); } catch (e) { U.toast('That did not save. Try again.'); } A.paint(); },
     askclear: function () { st.modal = { t: 'confirm', title: 'Clear the sample requests?', text: 'Real requests stay. This cannot be undone.', act: 'clear', yes: 'Clear samples' }; A.paint(); },
     clear: async function () { st.modal = null; A.paint(); try { await DB.clearSamples(); U.toast('Samples cleared'); } catch (e) { U.toast('That did not work. Try again.'); } A.paint(); },
@@ -185,7 +215,7 @@
     sadd: function () { var c = setup(); c.depts.push({ id: 'd' + Date.now().toString(36), name: 'New department', full: 'New department', icon: 'people', duty: '', roles: ['Manager', 'Executive'], topics: [] }); st.sOpen['d' + (c.depts.length - 1)] = true; st.dirty = true; A.paint(); },
     sdel: function (t) { setup().depts.splice(+t.dataset.i, 1); st.sOpen = {}; st.dirty = true; A.paint(); },
     ssave: async function () { try { await DB.saveConfig(setup()); st.setup = null; st.dirty = false; U.toast('Saved'); } catch (e) { U.toast('That did not save. Try again.'); } A.paint(); },
-    askreset: function () { st.modal = { t: 'confirm', title: 'Reset every setting?', text: DB.S.cloud ? 'Departments, rates, goals and weights go back to the setup file. People and requests stay.' : 'Departments, rates, goals and weights go back to the starting values.', act: 'reset', yes: 'Reset' }; A.paint(); },
+    askreset: function () { st.modal = { t: 'confirm', title: 'Reset every setting?', text: DB.S.cloud ? 'Departments, rates, goals and weights go back to the setup file. Keys and requests stay.' : 'Departments, rates, goals and weights go back to the starting values.', act: 'reset', yes: 'Reset' }; A.paint(); },
     reset: async function () { st.modal = null; try { await DB.resetConfig(); st.setup = null; st.dirty = false; st.w = null; U.toast('Reset'); } catch (e) { U.toast('That did not work. Try again.'); } A.paint(); }
   };
   for (var k in acts) A.acts[k] = acts[k];
@@ -197,5 +227,5 @@
     else if (t.type === 'number') { var v = parseFloat(t.value); if (!isFinite(v) || v < 0) return; o[last] = v; } else o[last] = t.value;
     st.dirty = true;
   };
-  TS.hr = { view: function (r) { return r === 'hr' ? vHr() : vSetup(); }, rows: rows, rowsAll: rowsAll };
+  TS.hr = { view: function (r) { return r === 'hr' ? vHr() : vSetup(); }, tempDlg: tempDlg, rows: rows, rowsAll: rowsAll };
 })(window);

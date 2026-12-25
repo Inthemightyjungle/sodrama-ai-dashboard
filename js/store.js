@@ -12,10 +12,12 @@
      data/users/<id>/list-<team>-<year>   their travel list for that team and year
      data/users/<id>/focus-<team>         what they want the scan to look for
      data/users/<id>/drafts               trips they are still working on, filed by team
-   With Firebase (S.cloud, see cloud.js and firestore.rules) people sign in, and a department works in one space:
-     teams/<team>/lists/<year>, drafts/<trip>, notes/focus   shared by the department. Nobody else can open them, HR included
-     teams/<team>/trips/<id>, answers/<id>                   what it sent to HR, and what HR said
-     app/config, past/<id>, feedback/<person>                as in Claude
+   With Firebase (S.cloud, see cloud.js and firestore.rules) access keys open things, and a department works in one space:
+     teams/<team>/lists/<year>, drafts/<trip>, notes/focus   shared by everyone with the department's key. The HR key does not open them
+     teams/<team>/trips/<id>, answers/<id>                   what it sent to HR, and what HR said. temp: sent without typing the key again
+     guests/<device>                                         what a device without a department's key sent (S.guest). HR sees it as Temp
+     app/config, past/<id>, feedback/<device>                as in Claude
+   A device without a department's key keeps its own list, drafts and focus in this browser until a key is typed.
    Opened anywhere else, the app runs on its own (S.solo) and keeps everything in this browser:
      mine     what this person has sent        sent   which of those are in a file already
      own      this person's trip ratings       desk   requests HR has added from files, by person (box.js)
@@ -23,13 +25,13 @@
    Trips then travel to HR as an Excel file (send.js).
 
    Who someone is, and what they may do, is decided in one place for each: S.uid (who), S.admin (HR), S.canWrite and
-   S.me.team (their team). Another sign-in only has to fill those four, and give cloud() a line to its database (TS.net). */
+   S.me.team (their team). Another way in only has to fill those four, and give cloud() a line to its database (TS.net). */
 (function (root) {
   'use strict';
-  var TS = root.TS, D = TS.data, H = TS.share;
+  var TS = root.TS, D = TS.data, H = TS.share, K = TS.keys;
   function LS() { return TS.lsKey || 'travel-scan.' + (D.ORG.id || 'sample'); } // the sample and a real company never share a drawer
   var S = { ready: false, mode: 'local', uid: 'me', admin: false, canWrite: true, late: false, cfg: clone(D.CONFIG), hasCfg: false,
-    found: {}, quotes: {}, scans: {}, mine: {}, all: {}, decisions: {}, drafts: {}, prefs: {}, past: {}, fb: {}, known: false, hosted: false, solo: false, cloud: false, offline: false, unsaved: false, full: false, gotFound: false, me: {}, focus: {}, lists: {}, pid: '', sent: {}, gone: {}, own: {}, desk: {}, off: {}, cfgAt: 0, pastAt: 0, demo: 0, rev: '' };
+    found: {}, quotes: {}, scans: {}, mine: {}, all: {}, decisions: {}, drafts: {}, prefs: {}, past: {}, fb: {}, known: false, hosted: false, solo: false, cloud: false, guest: false, temp: [], offline: false, unsaved: false, full: false, gotFound: false, me: {}, focus: {}, lists: {}, pid: '', sent: {}, gone: {}, own: {}, desk: {}, off: {}, cfgAt: 0, pastAt: 0, demo: 0, rev: '' };
   var db = null, subs = [], queue = {}, flying = {}, draftT, seen = 0, met, known = new Promise(function (ok) { met = ok; });
 
   function clone(x) { return JSON.parse(JSON.stringify(x)); }
@@ -40,9 +42,10 @@
   /* This browser keeps a copy of one person's own work, marked with their id. Someone else who signs in on the same computer starts clean. */
   function writeLS() {
     var o = { prefs: S.prefs, me: S.me, drafts: S.drafts, lists: S.lists, focus: S.focus };
-    if (S.cloud) o = { prefs: S.prefs }; // nothing about anyone's trips stays on the device
+    if (S.cloud && !S.guest) o = { prefs: S.prefs, lists: left.lists, drafts: left.drafts, focus: left.focus }; // a shared list never stays on the device. The rest was planned here for another department, before the key was typed
     try {
       if (S.hosted) { if (!S.known || (!S.uid && readLS().who)) return; o.who = S.uid || ''; }
+      else if (S.guest) o.rev = S.rev = Math.random().toString(36).slice(2);
       else if (!S.cloud) {
         ['pid', 'mine', 'sent', 'gone', 'own', 'desk', 'off', 'decisions', 'found', 'cfgAt', 'pastAt'].forEach(function (k) { o[k] = S[k]; });
         o.cfg = S.hasCfg ? S.cfg : null; o.past = S.pastAt ? S.past : null; o.demo = S.demo; o.rev = S.rev = Math.random().toString(36).slice(2);
@@ -120,28 +123,52 @@
     }, function () { /* this browser's own copy is still there */ });
   }
 
-  /* ---------- with a shared database: a department works in one space, and HR sees what it sends ---------- */
-  var net = null, base = {}, typed = {}, fly = {}, gone = {}, timer = {}, later = null, HOLD = 700;
+  /* ---------- with a shared database ----------
+     With a department's key, the department works in one space. Without one, plans stay in this browser and what is sent
+     waits in HR's Temp box. With the HR key, everything that was sent arrives here. */
+  var net = null, base = {}, typed = {}, fly = {}, gone = {}, timer = {}, later = null, left = { lists: {}, drafts: {}, focus: {} }, HOLD = 700;
   function cloud(n) {
-    net = n; var T = net.me.team, home = 'teams/' + T + '/', all = net.me.hr, wait = { cfg: 1, trips: 1, answers: 1 }, k; if (T) wait.lists = wait.drafts = 1;
-    S.cloud = true; S.mode = 'db'; S.uid = net.me.uid; S.admin = all; S.canWrite = true; S.me = { team: T, t: 1 }; S.prefs = readLS().prefs || {}; S.gotFound = true; S.found = {}; (D.FOUND || []).forEach(function (e) { S.found[e.id] = clone(e); });
+    net = n; var T = net.me.team, home = 'teams/' + T + '/', all = net.me.hr, had = readLS(), raw = {}, box = null, swept = false, tidied = {}, wait = { cfg: 1, sent: 1 }, lost = function (e) { net.lost(e); };
+    S.cloud = true; S.guest = !T; S.mode = 'db'; S.uid = net.me.uid; S.admin = all; S.canWrite = true; S.gotFound = true; S.found = {}; (D.FOUND || []).forEach(function (e) { S.found[e.id] = clone(e); });
+    if (T) { S.me = { team: T, t: 1 }; S.prefs = had.prefs || {}; left = { lists: had.lists || {}, drafts: had.drafts || {}, focus: had.focus || {} }; wait.lists = wait.drafts = wait.focus = wait.answers = 1; }
+    else { openMine(had); root.addEventListener('storage', function (e) { if (e.key === LS()) followMine(); }); }
+    if (all) wait.desk = wait.box = wait.answers = 1;
     var slow = setTimeout(function () { S.late = true; changed(); }, 12000);
-    function came(x) { delete wait[x]; if (!wait.lists && !wait.drafts) { S.known = true; met(); } if (!Object.keys(wait).length) { clearTimeout(slow); S.late = false; S.ready = true; } changed(); }
-    var lost = function (e) { net.lost(e); };
+    function came(x) {
+      delete wait[x]; if (T && !S.known && !wait.lists && !wait.drafts && !wait.focus) { S.known = true; met(); carry(T); }
+      if (all && !swept && !wait.desk && !wait.box) sweep(); if (!Object.keys(wait).length) { clearTimeout(slow); S.late = false; S.ready = true; } changed();
+    }
     net.doc('app/config', function (d) { var c = null; try { c = d && JSON.parse(d.j); } catch (e) { /* the setup itself still counts */ } later = c; S.hasCfg = !!c; S.cfg = mergeCfg(c); came('cfg'); }, lost);
-    net.list('past', function (o) { S.past = o; changed(); }, lost);
-    net.list('feedback', function (o) { S.fb = o; changed(); }, lost);
-    net.list(all ? '*/trips' : home + 'trips', function (o) { var m = {}; for (k in o) if (o[k].dept === T) m[k] = o[k]; S.mine = m; S.all = { all: { items: o } }; came('trips'); }, lost);
-    net.list(all ? '*/answers' : home + 'answers', function (o) { S.decisions = o; came('answers'); }, lost);
+    if (T || all) { net.list('past', function (o) { S.past = o; changed(); }, lost); net.list('feedback', function (o) { S.fb = o; changed(); }, lost); }
+    /* what this department sent, or this device when it has no key. Everything from the database is checked, field by field */
+    function mine(o) {
+      var m = {}, k, r; for (k in o) { r = o[k] && (!T || o[k].dept === T) && TS.box.clean(o[k], k); if (!r) continue; if (o[k].temp || !T) r.temp = true; if (!T && /^(in|no)$/.test(o[k].s)) r.s = o[k].s; if (r.temp && !r.s && K.late(r.ts, Date.now())) { if (!tidied[k]) { tidied[k] = 1; removeRequest(k).catch(function () { /* HR's desk clears it as well */ }); } continue; } m[k] = r; } S.mine = m;
+    }
+    function desk() { var o = K.sort(raw, box, Date.now()); S.all = { all: { items: o.real } }; S.temp = o.temp; return o; }
+    function sweep() { swept = true; desk().gone.forEach(function (g) { (g[1] ? net.put(g[0], [[['items', g[1]], null]]) : net.del(g[0])).catch(function () { /* next time */ }); }); } // Temp trips older than 14 days
+    if (all) { net.list('*/trips', function (o) { raw = o; desk(); if (T) { mine(o); came('sent'); } came('desk'); }, lost); net.list('guests', function (o) { box = o; desk(); came('box'); }, lost); }
+    else if (T) net.list(home + 'trips', function (o) { mine(o); came('sent'); }, lost);
+    if (!T) net.doc('guests/' + S.uid, function (d) { mine((d && d.items) || {}); came('sent'); }, lost);
+    if (T || all) net.list(all ? '*/answers' : home + 'answers', function (o) { S.decisions = o; came('answers'); }, lost);
     if (T) {
-      net.list(home + 'lists', function (o) { var next = {}; for (k in srv) next[k] = {}; for (k in o) next[listKey(T, k)] = o[k].items || {}; srv = next; for (k in srv) show(k); came('lists'); }, lost);
-      net.list(home + 'drafts', function (o) { base = {}; for (k in o) base[T + '~' + k] = o[k]; mixDrafts(); came('drafts'); }, lost);
-      net.doc(home + 'notes/focus', function (d) { var o = {}; if (d) o[T] = d; S.focus = o; changed(); }, lost);
+      net.list(home + 'lists', function (o) { var next = {}, k; for (k in srv) next[k] = {}; for (k in o) next[listKey(T, k)] = o[k].items || {}; srv = next; for (k in srv) show(k); came('lists'); }, lost);
+      net.list(home + 'drafts', function (o) { base = {}; for (var k in o) base[T + '~' + k] = o[k]; mixDrafts(); came('drafts'); }, lost);
+      net.doc(home + 'notes/focus', function (d) { var o = {}; if (d) o[T] = d; S.focus = o; came('focus'); }, lost);
     }
     var line = function () { S.offline = root.navigator.onLine === false; changed(); }; root.addEventListener('online', line); root.addEventListener('offline', line); S.offline = root.navigator.onLine === false;
     root.addEventListener('pagehide', flush); root.document.addEventListener('visibilitychange', function () { if (root.document.visibilityState === 'hidden') flush(); });
     changed();
   }
+  /* what was planned on this device before the key was typed joins the shared space. Where a colleague has started already, theirs stays */
+  function carry(T) {
+    var n = 0, jobs = [], k, m, a, d, key;
+    for (k in left.lists) { m = /^(.*)-(\d{4})$/.exec(k); if (!m || m[1] !== T) continue; a = TS.tl.add(list(T, m[2]), TS.tl.sorted(left.lists[k]).map(function (x) { return { id: x.id, e: x.e }; }), Date.now()); if (a.n) { n += a.n; jobs.push(saveList(T, m[2], a.part)); } delete left.lists[k]; }
+    for (k in left.drafts) { if (k.indexOf(T + '~') !== 0 && k.indexOf('none~') !== 0) continue; d = left.drafts[k]; key = T + k.slice(k.indexOf('~')); if (d && !d.x && !base[key]) { d = clone(d); d.dept = T; cloudDraft(key, d); } delete left.drafts[k]; }
+    if (left.focus[T]) { if (!S.focus[T]) jobs.push(saveFocus(T, left.focus[T])); delete left.focus[T]; }
+    writeLS(); if (n) net.joined(n); Promise.all(jobs).catch(function (e) { unsaved(e); });
+  }
+  /* without a key, the app can be open in two tabs: take over what the other one saved */
+  function followMine() { var l = readLS(), k; if (!l.rev || l.rev === S.rev) return; S.rev = l.rev; ['prefs', 'drafts', 'focus'].forEach(function (n) { S[n] = l[n] && typeof l[n] === 'object' ? l[n] : {}; }); if (l.me) S.me = l.me; srv = l.lists || {}; S.lists = {}; for (k in srv) show(k); for (k in ops) show(k); changed(); }
   /* HR loaded a new setup while the app was open */
   function reload() { S.cfg = mergeCfg(later); changed(); }
   /* what the department has, with this person's newest changes on top until they are saved */
@@ -156,7 +183,7 @@
   function draftAt(key) { return 'teams/' + net.me.team + '/drafts/' + key.slice(net.me.team.length + 1); }
   function cloudDraft(key, d) {
     var had = S.drafts[key], p, k; clearTimeout(timer[key]);
-    if (!net.me.team || key.indexOf(net.me.team + '~') !== 0) { if (d) S.drafts[key] = d; else delete S.drafts[key]; return; } // started before there was a department
+    if (key.indexOf(net.me.team + '~') !== 0) { if (d) S.drafts[key] = d; else delete S.drafts[key]; return; } // made for another department
     if (!d) {
       delete typed[key]; delete S.drafts[key]; if (!had) return; gone[key] = 1; var back = function () { delete gone[key]; mixDrafts(); changed(); };
       write(draftAt(key), function () { return net.del(draftAt(key)); }).then(back, function (e) { back(); unsaved(e); }); return;
@@ -235,13 +262,14 @@
 
   function savePrefs(p) { for (var k in p) S.prefs[k] = p[k]; writeLS(); }
   function mineAt(name) { return 'data/users/' + S.uid + '/' + name; }
-  function shared() { return S.mode === 'db' && !!S.uid && S.canWrite; }
+  function shared() { return !net && S.mode === 'db' && !!S.uid && S.canWrite; }
+  function together() { return !!net && !S.guest; } // working in a department's shared space
   /* the team someone is in follows them to any device */
-  function saveMe(team) { if (net) { if (net.me.hr && team && team !== net.me.team) net.join(team); return; } S.me = { team: team || '', t: Date.now() }; writeLS(); known.then(function () { if (shared()) put(mineAt('me'), S.me).catch(function () {}); }); }
+  function saveMe(team) { if (together()) return; S.me = { team: team || '', t: Date.now() }; writeLS(); known.then(function () { if (shared()) put(mineAt('me'), S.me).catch(function () {}); }); }
   function draft(key) { var d = S.drafts[key]; return d && !d.x ? d : null; }
   /* a finished draft leaves a small mark, so an older copy on another device does not bring it back */
   function saveDraft(key, d) {
-    if (net) { cloudDraft(key, d); changed(); return; }
+    if (together()) { cloudDraft(key, d); changed(); return; }
     d = d || { x: 1 }; d.t = Date.now(); S.drafts[key] = d; clearTimeout(draftT);
     var all = Object.keys(S.drafts); if (all.length > 200) all.sort(function (a, b) { return (S.drafts[a].t || 0) - (S.drafts[b].t || 0); }).slice(0, all.length - 200).forEach(function (k) { delete S.drafts[k]; });
     writeLS();
@@ -255,18 +283,25 @@
   function lay(o, part) { for (var k in part) if (part[k]) o[k] = part[k]; else delete o[k]; return o; }
   function show(key) { var a = {}, k, o = lay({}, srv[key] || {}); (ops[key] || []).forEach(function (p) { lay(o, p); }); for (k in S.lists) a[k] = S.lists[k]; a[key] = o; S.lists = a; }
   async function saveList(team, fy, part) {
-    var key = listKey(team, fy), q = ops[key] = ops[key] || [], end = function (ok) { q.splice(q.indexOf(part), 1); if (ok && !net) srv[key] = lay(lay({}, srv[key] || {}), part); show(key); writeLS(); changed(); };
+    var key = listKey(team, fy), q = ops[key] = ops[key] || [], end = function (ok) { q.splice(q.indexOf(part), 1); if (ok && !together()) srv[key] = lay(lay({}, srv[key] || {}), part); show(key); writeLS(); changed(); };
     q.push(part); show(key); changed(); await known;
     try {
-      if (net) { var at = 'teams/' + team + '/lists/' + fy; await write(at, function () { return net.put(at, Object.keys(part).map(function (k) { return [['items', k], part[k]]; })); }); }
+      if (together()) { var at = 'teams/' + team + '/lists/' + fy; await write(at, function () { return net.put(at, Object.keys(part).map(function (k) { return [['items', k], part[k]]; })); }); }
       else if (shared()) { var path = mineAt('list-' + key); await write(path, async function () { var ref = db.doc(path), s = await ref.get(); if (s.exists) await ref.update({ items: part }); else await ref.set({ items: part }); }); }
     } catch (e) { end(false); throw e; }
     end(true);
   }
-  async function saveRequest(item) {
+  /* a trip to HR. With a shared database it goes to the department's space when this device has the key, marked Temp when the key
+     was not typed again. Without a key it waits in HR's Temp box */
+  async function saveRequest(item, temp) {
     if (S.mode === 'local') { S.mine[item.id] = clone(item); keepSolo(); return; }
     if (!S.uid) throw { code: 'signed_out' };
-    if (net) { var r = clone(item); r.ts = H.after(Date.now(), (S.decisions[r.id] || {}).at); await soon(function () { return net.set('teams/' + net.me.team + '/trips/' + r.id, r); }); return; }
+    if (net) {
+      var r = clone(item), T = net.me.team || (!temp && net.me.next); r.ts = H.after(Date.now(), (S.decisions[r.id] || {}).at); delete r.temp; delete r.s;
+      if (!T) { if (!S.mine[r.id] && Object.keys(S.mine).length >= 20) throw { code: 'many' }; await soon(function () { return net.put('guests/' + S.uid, [[['items', r.id], r], [['at'], net.now()]]); }); return; }
+      if (!net.me.team) { var old = await soon(function () { return net.once('teams/' + T + '/trips/' + r.id); }); if (old && !old.temp) throw { code: 'there' }; } // the department sent this one itself
+      if (temp) r.temp = true; await soon(function () { return net.set('teams/' + T + '/trips/' + r.id, r); }); return;
+    }
     var path = 'requests/' + S.uid, part = { items: {} }; part.items[item.id] = item;
     await write(path, async function () {
       var ref = db.doc(path), s = await ref.get();
@@ -281,11 +316,20 @@
   }
   async function removeRequest(id) {
     if (S.mode === 'local') { if (S.sent[id]) S.gone[id] = 1; delete S.sent[id]; delete S.mine[id]; keepSolo(); return; }
-    if (net) { await soon(function () { return net.del('teams/' + net.me.team + '/trips/' + id); }); return; }
+    if (net) { await soon(function () { return S.guest ? net.put('guests/' + S.uid, [[['items', id], null], [['at'], net.now()]]) : net.del('teams/' + net.me.team + '/trips/' + id); }); return; }
     var part = { items: {} }; part.items[id] = null;
     await write('requests/' + S.uid, function () { return db.doc('requests/' + S.uid).update(part); });
     mineNow(id, null);
   }
+  /* the key was typed: a Temp trip of the department counts from now on */
+  function makeReal(id) { return soon(function () { return net.put('teams/' + net.me.team + '/trips/' + id, [[['temp'], null]]); }); }
+  /* HR takes a Temp trip in (t: a row of S.temp). swap: in the place of the one the department sent */
+  async function accept(t, swap) {
+    var to = 'teams/' + t.r.dept + '/trips/' + t.r.id, r; if (!t.from) { await soon(function () { return net.put(to, [[['temp'], null]]); }); return; }
+    r = clone(t.r); r.ts = H.after(Date.now(), (S.decisions[r.id] || {}).at); if (swap) await soon(function () { return net.del(to); });
+    await soon(function () { return net.set(to, r); }); await soon(function () { return net.put('guests/' + t.from, [[['items', r.id, 's'], 'in']]); });
+  }
+  function refuse(t) { return soon(function () { return t.from ? net.put('guests/' + t.from, [[['items', t.r.id, 's'], 'no']]) : net.del('teams/' + t.r.dept + '/trips/' + t.r.id); }); }
   async function decide(id, s) {
     var d = { s: s, at: Date.now() };
     if (S.mode === 'local') { S.decisions[id] = d; writeLS(); changed(); return; }
@@ -323,7 +367,7 @@
   }
   function savePast(t) { return keep('past', t.id, t); }
   function removePast(id) { return keep('past', id, null); }
-  async function saveFocus(team, f) { var o = {}; for (var k in S.focus) o[k] = S.focus[k]; o[team] = f; S.focus = o; writeLS(); changed(); await known; if (net) await net.set('teams/' + team + '/notes/focus', f); else if (shared()) await put(mineAt('focus-' + team), f); }
+  async function saveFocus(team, f) { var o = {}; for (var k in S.focus) o[k] = S.focus[k]; o[team] = f; S.focus = o; writeLS(); changed(); await known; if (together()) await net.set('teams/' + team + '/notes/focus', f); else if (shared()) await put(mineAt('focus-' + team), f); }
 
   /* trip ratings: one document per person, one entry per trip, so nobody can write over someone else's */
   var fbSeen = null, fbList = [];
@@ -356,7 +400,7 @@
   }
   function myRequests() { return Object.keys(S.mine).map(function (k) { return S.mine[k]; }).filter(Boolean).sort(function (a, b) { return b.ts - a.ts; }); }
   /* a request edited after HR answered goes back to waiting */
-  function status(r) { var d = S.decisions[r.id]; return d && d.s && d.at >= r.ts ? d.s : 'new'; }
+  function status(r) { if (r.s === 'no') return 'no'; var d = S.decisions[r.id]; return d && d.s && d.at >= r.ts ? d.s : 'new'; }
   function samples() { return Object.keys(S.all).filter(function (u) { return S.all[u] && S.all[u].sample; }); }
   async function clearSamples() {
     var ids = samples(); if (S.solo) { ids.forEach(function (u) { for (var k in S.desk[u].req) delete S.decisions[k]; delete S.desk[u]; }); S.demo = 2; keepSolo(); return; }
@@ -367,6 +411,6 @@
     }
   }
 
-  TS.store = { flush: flush, reload: reload, inFile: inFile, unsent: unsent, outbox: outbox, markSent: markSent, take: take, dropReq: dropReq, deskPart: deskPart, reply: reply, renew: renew, keepSolo: keepSolo, S: S, on: on, start: start, use: useSoon, savePrefs: savePrefs, saveMe: saveMe, draft: draft, saveDraft: saveDraft, list: list, saveList: saveList, saveRequest: saveRequest, removeRequest: removeRequest, decide: decide, saveConfig: saveConfig, resetConfig: resetConfig,
+  TS.store = { flush: flush, reload: reload, inFile: inFile, unsent: unsent, outbox: outbox, markSent: markSent, take: take, dropReq: dropReq, deskPart: deskPart, reply: reply, renew: renew, keepSolo: keepSolo, S: S, on: on, start: start, use: useSoon, savePrefs: savePrefs, saveMe: saveMe, draft: draft, saveDraft: saveDraft, list: list, saveList: saveList, saveRequest: saveRequest, removeRequest: removeRequest, makeReal: makeReal, accept: accept, refuse: refuse, decide: decide, saveConfig: saveConfig, resetConfig: resetConfig,
     saveFound: saveFound, removeFound: removeFound, saveQuotes: saveQuotes, saveScan: saveScan, savePast: savePast, removePast: removePast, saveFocus: saveFocus, feedback: feedback, saveFeedback: saveFeedback, removeFeedback: removeFeedback, requests: requests, myRequests: myRequests, status: status, samples: samples, clearSamples: clearSamples, clone: clone };
 })(window);

@@ -15,9 +15,10 @@
   var st = TS.st = { route: 'search', trip: null, dept: null, fy: FY0 + 1, topics: null, area: 'all', month: null, sort: 'imp', csort: {}, more: {}, rest: false, sel: [], pick: false, open: {}, local: false, fx: {}, tier: {},
     scan: { s: 'idle' }, live: {}, drafting: false, miss: null, modal: null, scroll: {}, hr: { tab: 'events', f: { fy: String(FY0 + 1), dest: '', ev: '', dept: '', month: '', status: '' }, open: {}, tables: {} }, setup: null, sOpen: {} };
 
-  /* with a shared database a department works together, so "my list" is "our list" */
-  function my(big) { return DB.S.cloud ? (big ? 'Our' : 'our') : (big ? 'My' : 'my'); }
-  function your() { return DB.S.cloud ? 'our' : 'your'; }
+  /* with a department's key a department works together, so "my list" is "our list" */
+  function ours() { return DB.S.cloud && !DB.S.guest; }
+  function my(big) { return ours() ? (big ? 'Our' : 'our') : (big ? 'My' : 'my'); }
+  function your() { return ours() ? 'our' : 'your'; }
   function cfg() { return DB.S.cfg; }
   function dept(id) { id = id || st.dept; return cfg().depts.filter(function (d) { return d.id === id; })[0] || null; }
   /* what a department added to its scan, cleaned on the way in */
@@ -138,7 +139,7 @@
 
   /* ================= shared parts ================= */
   function bar() {
-    var num = { list: st.dept ? entries(st.fy).length : 0, requests: myReqs().length }, late = TS.past ? TS.past.due().length : 0, r = st.route, L = [['list', 'list', my(1) + ' list'], ['requests', 'ticket', my(1) + ' requests'], ['past', 'hist', 'Past trips']];
+    var num = { list: st.dept ? entries(st.fy).length : 0, requests: myReqs().length }, late = TS.past ? TS.past.due().length : 0, r = st.route, L = DB.S.guest && DB.S.admin && !st.dept ? [] : [['list', 'list', my(1) + ' list'], ['requests', 'ticket', my(1) + ' requests']]; if (!DB.S.guest || DB.S.admin) L.push(['past', 'hist', 'Past trips']);
     if (DB.S.admin) L.push(['hr', 'chart', 'HR desk'], ['setup', 'sliders', 'Setup']);
     return '<div class="bar-w" data-k="bar"><header class="bar glass' + (DB.S.admin ? ' full' : '') + '"><a class="brand" href="#search" aria-label="' + esc(TS.setup.named('Travel Scanner')) + ', search">' + (D.ORG.logo ? '<img src="' + esc(D.ORG.logo) + '" alt="' + esc(D.ORG.full || D.ORG.name) + '">' : icon('brand', 'mark')) + '<span>Travel Scanner</span></a><nav class="nav" aria-label="Main">'
       + L.map(function (x) { return '<a href="#' + x[0] + '"' + (r === x[0] ? ' aria-current="page"' : '') + ' aria-label="' + x[2] + (x[0] === 'requests' && late ? ', ' + plural(late, 'trip') + ' to rate' : '') + '">' + icon(x[1]) + '<span class="tx">' + x[2] + '</span>' + (num[x[0]] ? '<span class="n">' + num[x[0]] + '</span>' : '') + (x[0] === 'requests' && late ? '<span class="due">' + icon('star') + '</span>' : '') + '</a>'; }).join('')
@@ -191,15 +192,15 @@
     return '<div class="sky" data-k="sky" aria-hidden="true"><img src="img/sky.jpg" alt=""><div class="jet"><svg viewBox="0 0 120 44"><path d="M4 23 0 6h9l14 13 66-1c12 0 22 2 26 6-3 4-14 6-26 6H24C14 30 6 28 4 23z"/><path d="M50 26 30 43h9l33-16zM58 19 44 6h7l22 13z"/><circle cx="31" cy="43" r="1.800"/><circle cx="45" cy="6" r="1.400"/></svg></div></div>'
       + '<main id="main"><section class="wrap home" data-k="home">' + (TS.solo ? TS.solo.notes(true) : '') + '<h1 tabindex="-1">Find trips worth taking</h1>'
       + '<div class="glass finder" data-k="finder">' + (!DB.S.known ? '<p class="scan" data-k="wait"><span class="spin"></span>Opening your space</p>' : !d || st.pick ? teamGrid() : '')
-      + (d && !st.pick ? '<div class="about" data-k="about"><div><h2>' + icon(d.icon) + esc(d.full) + '</h2><p>' + esc(d.duty) + '</p>' + (DB.S.cloud ? '' : '<button type="button" class="lnk" data-act="chteam">Change team</button>') + '</div><div class="chips" role="group" aria-label="Topics to search">' + topicChips(d) + '</div></div>' + focusPanel(d) : '')
+      + (d && !st.pick ? '<div class="about" data-k="about"><div><h2>' + icon(d.icon) + esc(d.full) + '</h2><p>' + esc(d.duty) + '</p>' + (ours() ? '' : '<button type="button" class="lnk" data-act="chteam">Change team</button>') + '</div><div class="chips" role="group" aria-label="Topics to search">' + topicChips(d) + '</div></div>' + focusPanel(d) : '')
       + '<div class="go" data-k="go">' + year('home') + '<button type="button" class="btn solid xl" data-act="search">' + icon('search') + 'Search</button></div>'
       + (st.miss === 'team' ? '<p class="err" role="alert" data-k="miss">' + icon('info') + 'Pick your team first.</p>' : '') + '</div>'
-      + '<div class="under onphoto" data-k="under"><button type="button" class="btn" data-act="special">' + icon('plus') + 'Special request</button>' + (TS.solo ? TS.solo.under() : '') + '</div>' + (TS.solo ? TS.solo.notes() : '') + '</section></main>'
+      + '<div class="under onphoto" data-k="under"><button type="button" class="btn" data-act="special">' + icon('plus') + 'Special request</button>' + (DB.S.cloud ? TS.cloud.under() : '') + (TS.solo ? TS.solo.under() : '') + '</div>' + (TS.solo ? TS.solo.notes() : '') + '</section></main>'
       + '<div class="hdock glass" data-k="hdock"><span><b>' + (d ? esc(d.name) : 'Pick your team') + '</b><span>' + fyText(st.fy) + '</span></span><button type="button" class="btn solid" data-act="search">' + icon('search') + 'Search</button></div>';
   }
   function teamGrid() {
-    var d = dept(); if (DB.S.cloud && !DB.S.admin) return '<p class="scan" data-k="noteam">' + icon('info') + 'Your department is no longer in the setup. Ask HR to set it again.</p>';
-    return '<div class="pickt" data-k="pickt"><h2>Which team are you in?</h2>' + (d ? '<button type="button" class="btn sm" data-act="keepteam">Stay with ' + esc(d.name) + '</button>' : '<span>' + (DB.S.cloud ? 'You can change it later in Setup, under People.' : 'Other teams cannot see what you plan here.') + '</span>') + '</div>'
+    var d = dept(); if (ours()) return '<p class="scan" data-k="noteam">' + icon('info') + 'Your department is no longer in the setup. Ask HR to add it again.</p>';
+    return '<div class="pickt" data-k="pickt"><h2>Which team are you in?</h2>' + (d ? '<button type="button" class="btn sm" data-act="keepteam">Stay with ' + esc(d.name) + '</button>' : '<span>' + (DB.S.guest ? 'What you plan stays on this device until you type an access key.' : 'Other teams cannot see what you plan here.') + '</span>') + '</div>'
       + '<div class="teams" data-k="teams" role="radiogroup" aria-label="Pick your team">' + cfg().depts.map(function (x) { return '<button type="button" class="team" role="radio" data-k="tm-' + esc(x.id) + '" aria-checked="' + (st.dept === x.id) + '" data-act="team" data-v="' + esc(x.id) + '" title="' + esc(x.full) + '">' + icon(x.icon) + '<span>' + esc(x.name) + '</span></button>'; }).join('') + '</div>';
   }
   /* what the team wants to scan for: rough points in, a clear brief out */
@@ -211,7 +212,7 @@
       + (DB.S.canWrite ? '<div class="fadd"><label class="vh" for="fadd-' + id + '">Add a point</label><input class="in" id="fadd-' + id + '" data-enter="fadd" maxlength="90" placeholder="' + (n ? 'Add another point' : 'For example: faster 3D set building') + '"><button type="button" class="btn" data-act="fadd" data-v="' + id + '">' + icon('plus') + 'Add</button>'
         + (n ? (x.busy ? '<button type="button" class="btn solid" data-act="fstop"><span class="spin"></span>Stop</button>' : '<button type="button" class="btn solid" data-act="frefine">' + icon('spark') + (DB.S.hosted ? 'Refine with AI' : 'Tidy up') + '</button>') : '') + '</div>' : '')
       + (x.err ? '<p class="err" role="alert">' + icon('info') + esc(x.err) + '</p>' : '') + (x.r ? refined(d, x.r) : '')
-      + '<p class="lbl fine">' + (DB.S.solo ? 'Kept on this device only.' : DB.S.cloud ? 'Only your department can see this.' : 'Only you can see this.') + ' Leave out names, clients and budgets.</p>';
+      + '<p class="lbl fine">' + (DB.S.solo || DB.S.guest ? 'Kept on this device only.' : DB.S.cloud ? 'Only your department can see this.' : 'Only you can see this.') + ' Leave out names, clients and budgets.</p>';
     if (dlg) return '<div class="focus on" data-k="focus">' + body + '</div>';
     return '<div class="focus' + (open ? ' on' : '') + '" data-k="focus"><button type="button" class="focus-h" data-act="focus" aria-expanded="' + !!open + '">' + icon('compass') + '<span><b>Our focus this year</b><small>' + (n ? esc(f.brief || U.listing(f.pts.slice(0, 2)) + (n > 2 ? ' and ' + (n - 2) + ' more' : '')) : 'Tell the scan what your team is looking for') + '</small></span>' + icon('down', 'chev') + '</button>' + (open ? '<div class="focus-b">' + body + '</div>' : '') + '</div>';
   }
@@ -384,7 +385,7 @@
   /* this trip already went to HR: offer that request, so nobody sends it twice by accident */
   function sentBox(e, d) {
     var r = st.dept && !d.req && myReqs().filter(function (x) { return x.ev && x.ev.id === e.id && x.fy === C.fyOf(e.from); })[0];
-    return r ? '<p class="note" data-k="sentbox">' + icon('ticket') + '<span>' + (DB.S.solo && !DB.inFile(r) ? 'This trip is under My requests already.' : DB.S.cloud ? 'Your department already sent this trip to HR.' : 'You already sent this trip to HR.') + ' <button type="button" class="lnk" data-act="editreq" data-id="' + esc(r.id) + '">Open that request</button></span></p>' : '';
+    return r ? '<p class="note" data-k="sentbox">' + icon('ticket') + '<span>' + (DB.S.solo && !DB.inFile(r) ? 'This trip is under My requests already.' : ours() ? 'Your department already sent this trip to HR.' : 'You already sent this trip to HR.') + (r.temp && !r.s ? ' It is marked Temp.' : '') + ' <button type="button" class="lnk" data-act="editreq" data-id="' + esc(r.id) + '">Open that request</button></span></p>' : '';
   }
   function repeatBox(past, d, s) {
     if (!past.length) return ''; var t = past[0], mine = dept() && (Array.isArray(t.d) ? t.d : []).some(function (x) { return x.id === st.dept; }), n = +t.n || 0;
@@ -493,15 +494,18 @@
   var STAT = { 'new': ['clock', 'With HR', ''], ok: ['check', 'Approved', 'ok'], hold: ['pause', 'On hold', 'hold'], no: ['x', 'Declined', 'no'] };
   /* on its own, the app cannot see what HR received, so it says what this person did */
   function reqTag(r) {
-    var s = DB.status(r); if (!DB.S.solo || s !== 'new') return statTag(s); var at = DB.inFile(r);
+    var s = DB.status(r); if (r.temp && !r.s && s === 'new') return '<span class="stat hold">' + icon('key') + 'Temp</span>'; if (!DB.S.solo || s !== 'new') return statTag(s); var at = DB.inFile(r);
     return at ? '<span class="stat">' + icon('check') + 'In your file of ' + C.fmtDate(C.ds(new Date(at)), true) + '</span>' : '<span class="stat hold">' + icon('send') + 'Not sent yet</span>';
   }
   function statTag(s) { var x = STAT[s] || STAT['new']; return '<span class="stat ' + x[2] + '">' + icon(x[0]) + x[1] + '</span>'; }
+  /* sent, but it does not count yet: nobody typed the key */
+  function waits(r) { return !!r.temp && !r.s && DB.status(r) === 'new'; }
   function vRequests() {
-    var L = myReqs(), sum = L.filter(function (r) { return DB.status(r) !== 'no'; }).reduce(function (s, r) { return s + r.total; }, 0), other = [];
+    var L = myReqs(), tmp = L.filter(waits), real = L.length - tmp.length, sum = L.filter(function (r) { return DB.status(r) !== 'no' && !waits(r); }).reduce(function (s, r) { return s + r.total; }, 0), other = [];
     DB.myRequests().forEach(function (r) { if (st.dept && r.dept !== st.dept && !has(other, r.dept)) other.push(r.dept); });
-    return '<div class="amb" data-k="amb" style="background-image:url(' + TS.blur['sky'] + ')"></div><main id="main" class="wrap" data-k="reqs"><div class="head two"><div><h1 tabindex="-1">' + (L.length ? plural(L.length, 'request') + ', ' + money(sum) : 'No requests yet') + '</h1>' + (L.length ? '' : '<p>Find an event, check the cost and send it to HR.</p>') + '</div><div class="act3">' + (DB.S.solo && TS.send ? TS.send.head() : '') + '<a class="btn' + (DB.S.solo && L.length ? '' : ' solid') + '" href="#search">' + icon('search') + 'Find an event</a></div></div>'
+    return '<div class="amb" data-k="amb" style="background-image:url(' + TS.blur['sky'] + ')"></div><main id="main" class="wrap" data-k="reqs"><div class="head two"><div><h1 tabindex="-1">' + (real ? plural(real, 'request') + ', ' + money(sum) : L.length ? plural(L.length, 'Temp trip') : 'No requests yet') + '</h1>' + (L.length ? '' : '<p>Find an event, check the cost and send it to HR.</p>') + '</div><div class="act3">' + (DB.S.solo && TS.send ? TS.send.head() : '') + '<a class="btn' + (DB.S.solo && L.length ? '' : ' solid') + '" href="#search">' + icon('search') + 'Find an event</a></div></div>'
       + (!DB.S.ready ? '<p class="scan"><span class="spin"></span>Loading your requests</p>' : '') + (DB.S.late ? '<p class="note">' + icon('info') + '<span>Saved requests are taking a while to load. They may be out of date.</span></p>' : '')
+      + (tmp.length ? '<p class="note tmpn">' + icon('key') + '<span><b>' + (tmp.length === 1 ? 'One trip is' : tmp.length + ' trips are') + ' marked Temp.</b> HR sees ' + (tmp.length === 1 ? 'it' : 'them') + ', but does not count ' + (tmp.length === 1 ? 'it' : 'them') + ' until someone types the access key. After 14 days a Temp trip is removed.</span><button type="button" class="btn solid" data-act="creal">Confirm with the key</button></p>' : '')
       + (TS.past ? TS.past.ask() : '') + (L.length ? '<div class="reqs">' + L.map(function (r) {
         var dp = dept(r.dept); return '<article class="pane ev" data-k="q-' + esc(r.id) + '"><div class="ph"><img src="img/t/' + imgOf(r.ev) + '.jpg" alt=""' + pos(r.ev) + '></div><div class="bd2"><h3>' + esc(r.ev.name) + '</h3><p class="where">' + esc(r.ev.city) + ', ' + C.fmtRange(r.ev.from, r.ev.to) + '</p><p class="ln">' + esc(dp ? dp.name : r.dept) + ', ' + plural(r.pax, 'person', 'people') + '</p><div class="marks">' + reqTag(r) + '</div></div><div class="end"><b class="num">' + money(r.total) + '</b><span>' + money(r.per) + ' each</span><div class="acts"><button type="button" class="btn sm" data-act="sheet" data-id="' + esc(r.id) + '">' + icon('table') + 'Trip sheet</button>' + (TS.past ? TS.past.again(r) : '') + '<button type="button" class="rnd" data-act="editreq" data-id="' + esc(r.id) + '" aria-label="Edit ' + esc(r.ev.name) + '">' + icon('pen') + '</button><button type="button" class="rnd" data-act="askremove" data-id="' + esc(r.id) + '" aria-label="Withdraw ' + esc(r.ev.name) + '">' + icon('trash') + '</button></div></div></article>';
       }).join('') + '</div>' : '')
@@ -536,13 +540,14 @@
           + C.LINES.map(function (l) { var v = C.lineAmt(p, l.key); return '<dt>' + l.label + '</dt><dd>' + (v ? money(v) : 'None') + '</dd>'; }).join('') + '<dt>Buffer</dt><dd>' + money(p.buffer) + '</dd></dl><a class="btn solid" style="align-self:end" href="#trip-' + esc(e.id) + '" data-act="openfrom" data-id="' + esc(e.id) + '" data-v="' + C.fyOf(e.from) + '">Choose this</a></div></div>';
       }).join('') + '</div>';
     }
-    if (m.t === 'sheet') { var r = DB.myRequests().concat(DB.requests()).filter(function (x) { return x.id === m.id; })[0]; if (r) { var dp = dept(r.dept); h = dlgHead(esc(r.ev.name), esc(r.ev.city) + ', ' + C.fmtRange(r.ev.from, r.ev.to) + '. ' + esc(dp ? dp.name : '') + '.') + sheetTable(r) + (r.why ? '<p class="note">' + icon('pen') + '<span>' + esc(r.why) + '</span></p>' : ''); } }
+    if (m.t === 'sheet') { var r = (m.from != null ? DB.S.temp.filter(function (x) { return x.from === m.from; }).map(function (x) { return x.r; }) : DB.myRequests().concat(DB.requests())).filter(function (x) { return x.id === m.id; })[0]; if (r) { var dp = dept(r.dept); h = dlgHead(esc(r.ev.name), esc(r.ev.city) + ', ' + C.fmtRange(r.ev.from, r.ev.to) + '. ' + esc(dp ? dp.name : '') + '.') + sheetTable(r) + (r.why ? '<p class="note">' + icon('pen') + '<span>' + esc(r.why) + '</span></p>' : ''); } }
     if (m.t === 'focus' && dept()) h = dlgHead('Our focus this year', 'What ' + esc(dept().name) + ' wants to learn, find or fix. The scan and the ranking use it.') + focusPanel(dept(), true);
     if (m.t === 'past' && TS.past) h = TS.past.form(m);
     if (m.t === 'rate' && TS.past) h = TS.past.rateForm(m);
     if (m.t === 'said' && TS.past) h = TS.past.saidDlg(m);
     if (m.t === 'why' && TS.list) h = TS.list.whyDlg(m);
     if (m.t === 'sendall' && TS.list) h = TS.list.sendDlg(m);
+    if (m.t === 'temp' && TS.hr) h = TS.hr.tempDlg(m);
     if (m.t === 'file' && TS.send) h = TS.send.dlg(m);
     if (/^solo-/.test(m.t) && TS.solo) h = TS.solo.dlg(m); if (/^cloud-/.test(m.t) && TS.cloud) h = TS.cloud.dlg(m);
     if (m.t === 'confirm') h = dlgHead(esc(m.title), esc(m.text)) + '<div class="dlg-f"><button type="button" class="btn" data-act="close">Keep it</button><button type="button" class="btn solid" data-act="' + m.act + '" data-id="' + esc(m.id || '') + '">' + esc(m.yes) + '</button></div>';
@@ -561,9 +566,10 @@
 
   /* ================= drawing and routes ================= */
   var raf = 0;
+  function shutPage(h, t) { return '<div class="amb" data-k="amb" style="background-image:url(' + TS.blur['sky'] + ')"></div><main id="main" class="wrap" data-k="shut">' + TS.cloud.closed(h, t) + foot() + '</main>'; }
   function view() {
     var r = st.route;
-    if (r === 'results') return vResults(); if (r === 'trip') return vTrip(); if (r === 'plan' && TS.plan) return TS.plan.view(evGet(st.trip)); if (r === 'list' && TS.list) return TS.list.view(); if (r === 'requests') return vRequests(); if (r === 'past' && TS.past) return TS.past.view();
+    if (r === 'results') return vResults(); if (r === 'trip') return vTrip(); if (r === 'plan' && TS.plan) return TS.plan.view(evGet(st.trip)); if (r === 'list' && TS.list) return TS.list.view(); if (r === 'requests') return vRequests(); if (r === 'past' && DB.S.guest && !DB.S.admin) return shutPage('Past trips open with a key', 'With your department\u2019s access key you see who went where, and what they thought of it.'); if (r === 'past' && TS.past) return TS.past.view();
     if ((r === 'hr' || r === 'setup') && TS.hr) return TS.hr.view(r);
     return vSearch();
   }
@@ -629,7 +635,7 @@
   /* the team saved on another device, or by an earlier visit */
   function syncMe() {
     var m = DB.S.me, y = DB.S.prefs.fy; if (!DB.S.known) return;
-    if (DB.S.cloud && st.dept !== m.team && dept(m.team)) setDept(m.team); // the people list decides, not this device
+    if (DB.S.cloud && st.dept !== m.team && dept(m.team)) setDept(m.team); // the access key decides
     if (m !== st.me && (dept(m.team) || DB.S.ready)) { st.me = m; if (m.team && m.team !== st.dept && dept(m.team)) setDept(m.team); }
     if (!st.fyOk) { st.fyOk = true; if (y >= FY0 && y <= FY0 + 3) { st.fy = y; var e = st.trip && evGet(st.trip); if (e) st.fy = C.fyOf(e.from); } }
     oldSaved();
@@ -707,6 +713,7 @@
     submit: async function () {
       var e = evGet(st.trip), d = DB.clone(draftOf(e)), dep = dept(), p = planOf(e, d), box = doc.getElementById('why'); if (box) d.why = box.value;
       st.miss = lacks(d, dep, p).t; if (st.miss) { paint(); return; }
+      if (DB.S.cloud) { var had = DB.S.mine[request(e, d, dep, p).id]; st.modal = { t: 'sendall', one: { e: e, d: d, p: p, pax: p.pax, total: p.total, real: !!had && !had.temp } }; paint(); return; } // the Send window asks for the access key
       st.sending = true; paint(); var key = dkey(e, dep.id);
       try { await DB.saveRequest(request(e, d, dep, p)); DB.saveDraft(key, null); st.sending = false; if (DB.S.solo) { TS.send.open('#requests'); return; } go('#requests'); U.toast(d.req ? 'Request updated' : 'Sent to HR'); }
       catch (x) { st.sending = false; st.miss = x && x.code === 'invalid_argument' ? 'You do not have access to submit yet. Ask the page owner for Contributor access. Your draft is saved.' : x && x.code === 'offline' ? 'No connection. Your draft is safe, so send it when you are back online.' : 'It did not send. Your draft is saved, so try again in a moment.'; paint(); }
@@ -719,7 +726,7 @@
     },
     askremove: function (t) { st.modal = { t: 'confirm', title: 'Withdraw this request?', text: DB.S.solo ? 'It comes off your list. If HR has it already, send them a new file so they know.' : 'HR will no longer see it.', act: 'remove', yes: 'Withdraw', id: t.dataset.id }; paint(); },
     remove: async function (t) { st.modal = null; try { await DB.removeRequest(t.dataset.id); U.toast('Request withdrawn'); } catch (e) { U.toast('That did not work. Try again.'); } paint(); },
-    sheet: function (t) { st.modal = { t: 'sheet', id: t.dataset.id }; paint(); }, credits: function () { st.modal = { t: 'credits' }; paint(); }, close: function () { var m = st.modal; st.modal = null; if (m && m.leave) m.leave(); if (m && m.then) go(m.then); paint(); },
+    sheet: function (t) { st.modal = { t: 'sheet', id: t.dataset.id, from: t.dataset.from }; paint(); }, credits: function () { st.modal = { t: 'credits' }; paint(); }, close: function () { var m = st.modal; st.modal = null; if (m && m.leave) m.leave(); if (m && m.then) go(m.then); paint(); },
     special: function () { st.modal = { t: 'special', f: { name: '', city: '', country: '', from: '', to: '', cat: 'ai', url: '' } }; paint(); },
     makespecial: function () {
       var m = st.modal, f = m.f; m.err = !f.name.trim() ? 'Type the event name.' : !f.city.trim() ? 'Type the city.' : !f.country ? 'Choose the country or region.' : !f.from ? 'Pick the first day.' : (f.to && f.to < f.from) ? 'The last day is before the first day.' : f.url && !U.safeUrl(f.url) ? 'The website should start with https://' : null;
@@ -733,7 +740,7 @@
     pick: function (t) { edit(function (d) { d.picks[t.dataset.key] = t.value; }); }, why: function (t) { st.miss = null; edit(function (d) { d.why = t.value; }); },
     csort: function (t) { st.csort[t.dataset.key] = t.value; }, dept: function (t) { pickDept(t.value); }, sp: function (t) { st.modal.f[t.dataset.key] = t.value; if (t.dataset.key === 'city') { var c = D.CITY[t.value.trim()]; if (c) st.modal.f.country = c.country; } }
   };
-  TS.app = { my: my, your: your, reqTag: reqTag, dlgHead: dlgHead, evGet: evGet, evAt: evAt, evs: evs, draftOf: draftOf, edit: edit, planOf: planOf, draw: draw, year: year, teamGrid: teamGrid, entries: entries, onList: onList, toList: toList, brief: brief, lacks: lacks, request: request, rolesOf: rolesOf, importance: importance, roleList: roleList, reasons: reasons, repPill: repPill, setFy: setFy, calm: calm, cash: cash, stepper: stepper, dkey: dkey, pastOf: pastOf, pastList: pastList, onEvent: onEvent, ratePill: ratePill, rating: rating, wentWho: wentWho, wentWhen: wentWhen, histText: histText, isNew: isNew, ring: ring, plainName: plainName, planBtn: planBtn, acts: acts, ins: ins, paint: paint, go: go, dept: dept, imgOf: imgOf, okEv: okEv, statTag: statTag, STAT: STAT, sheetTable: sheetTable, catDot: catDot, cfg: cfg, has: has, flip: flip, TODAY: TODAY, FY0: FY0, pos: pos, roleText: roleText, foot: foot, fyText: fyText };
+  TS.app = { my: my, your: your, ours: ours, waits: waits, reqTag: reqTag, dlgHead: dlgHead, evGet: evGet, evAt: evAt, evs: evs, draftOf: draftOf, edit: edit, planOf: planOf, draw: draw, year: year, teamGrid: teamGrid, entries: entries, onList: onList, toList: toList, brief: brief, lacks: lacks, request: request, rolesOf: rolesOf, importance: importance, roleList: roleList, reasons: reasons, repPill: repPill, setFy: setFy, calm: calm, cash: cash, stepper: stepper, dkey: dkey, pastOf: pastOf, pastList: pastList, onEvent: onEvent, ratePill: ratePill, rating: rating, wentWho: wentWho, wentWhen: wentWhen, histText: histText, isNew: isNew, ring: ring, plainName: plainName, planBtn: planBtn, acts: acts, ins: ins, paint: paint, go: go, dept: dept, imgOf: imgOf, okEv: okEv, statTag: statTag, STAT: STAT, sheetTable: sheetTable, catDot: catDot, cfg: cfg, has: has, flip: flip, TODAY: TODAY, FY0: FY0, pos: pos, roleText: roleText, foot: foot, fyText: fyText };
 
   doc.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-act]'); if (!t || t.disabled) return; if (e.metaKey || e.ctrlKey) { if (t.tagName === 'A') return; } var f = acts[t.dataset.act]; if (f) f(t, e); });
   ['input', 'change'].forEach(function (n) { doc.addEventListener(n, function (e) { var t = e.target.closest && e.target.closest('[data-in]'); if (!t) return; var f = ins[t.dataset.in]; if (f) { f(t, e); paint(); } }); });
@@ -756,7 +763,7 @@
   });
 
   TS.boot = function () {
-    root.addEventListener('hashchange', function () { if (!TS.net && TS.setup.readLink(location.hash)) location.reload(); else route(); }); // a staff link pasted over the open page
+    root.addEventListener('hashchange', function () { if ((TS.net ? TS.keys : TS.setup).readLink(location.hash)) location.reload(); else route(); }); // a link from HR, pasted over the open page
     DB.on(function () { syncMe(); paint(); });
     DB.start(); // reads what this browser remembers straight away, then connects
     syncMe();

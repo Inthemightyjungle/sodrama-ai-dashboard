@@ -19,10 +19,11 @@
   /* the record HR would keep for an approved request once the event is over */
   function fromReq(r) { return { id: 'q' + r.id, rq: r.id, name: r.ev.name, ev: /^sp-/.test(r.ev.id) ? '' : r.ev.id, city: r.ev.city, country: r.ev.country || '', from: r.ev.from, to: r.ev.to, n: r.pax, d: [{ id: r.dept }], cat: r.ev.cat }; }
   function myTrips() { return DB.myRequests().filter(function (r) { return r.ev && A.okEv(r.ev) && r.ev.to < A.TODAY && DB.status(r) === 'ok'; }).map(function (r) { var t = fromReq(r); t.pic = A.imgOf(r.ev); return t; }); }
-  function due() { return DB.S.canWrite ? myTrips().filter(function (t) { return !mine(t.id); }) : []; }
+  function may() { return DB.S.canWrite && !DB.S.guest; } // with a shared database, rating takes a department's key
+  function due() { return may() ? myTrips().filter(function (t) { return !mine(t.id); }) : []; }
   function tripOf(id) { return A.pastList().concat(myTrips()).filter(function (t) { return t.id === id; })[0] || null; }
   function rateBtn(t, solid) {
-    if (!DB.S.canWrite || (t.to || t.from) >= A.TODAY) return ''; var m = mine(t.id);
+    if (!may() || (t.to || t.from) >= A.TODAY) return ''; var m = mine(t.id);
     return '<button type="button" class="btn ' + (solid ? 'solid' : 'sm') + '" data-act="rate" data-id="' + esc(t.id) + '">' + icon(m ? 'pen' : 'star') + (m ? 'Edit my rating' : 'Rate this trip') + '</button>';
   }
   function bars(s) { return '<div class="fbars">' + [['Overall experience', s.x], ['Relevant to our work', s.r]].map(function (b) { return '<div><span>' + b[0] + '</span><b class="num">' + A.rating(b[1]) + '</b><div class="meter"><i style="width:' + b[1] * 20 + '%"></i></div></div>'; }).join('') + '</div>'; }
