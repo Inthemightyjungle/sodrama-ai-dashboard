@@ -1,0 +1,136 @@
+rules_version = '2';
+
+// Travel Scan: who can read and change what in the database.
+//
+//   people/{email}               who may come in: { email, role: "staff" or "hr", team, added, addedBy, changed?, changedBy?, seen?, owner? }
+//   app/setup                    the company's setup: teams, goals, rates. HR loads it once
+//   app/config                   what HR changed since, on the Setup page
+//   past/{id}                    trips already taken: event, dates, departments, headcount. No names
+//   feedback/{person}            one person's trip ratings: { items: { trip: rating } }
+//   teams/{team}/lists/{year}    a department's travel list
+//   teams/{team}/drafts/{trip}   trips a department is still working on
+//   teams/{team}/notes/focus     what a department wants the scan to look for
+//   teams/{team}/trips/{id}      trips the department has sent to HR
+//   teams/{team}/answers/{id}    HR's answer to each
+//
+// A person gets in only when they are signed in, have confirmed their email address, and are on the people list.
+// Staff see their own department and nothing of any other. HR sees what departments have sent, not what they are still planning.
+// Nobody can take HR away from themselves or from the owner, so there is always someone who can manage the list.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function next() { return request.resource.data; }
+    function text(v, most) { return v is string && v.size() <= most; }
+    function goodId(id) { return id.matches('^[A-Za-z0-9_.-]{1,120}$'); }
+
+    function signedIn() {
+      return request.auth != null
+        && request.auth.token.email is string
+        && request.auth.token.email_verified == true;
+    }
+    function me() { return request.auth.token.email.lower(); }
+    function card() { return /databases/$(database)/documents/people/$(me()); }
+    function member() { return signedIn() && exists(card()); }
+    function hr() { return member() && get(card()).data.role == 'hr'; }
+    function inTeam(team) { return member() && get(card()).data.team == team; }
+
+    // ---------- people ----------
+    match /people/{email} {
+      function changed() { return next().diff(resource.data).affectedKeys(); }
+      function isOwner() { return resource.data.get('owner', false) == true; }
+      function goodPerson() { return next().role in ['staff', 'hr'] && text(next().team, 60); }
+
+      // Anyone signed in may look up their own record, to learn whether they are on the list. Only HR sees the list
+      allow get: if signedIn() && (email == me() || hr());
+      allow list: if hr();
+      allow create: if hr() && goodPerson()
+        && email.matches('^[a-z0-9._%+-]+@[a-z0-9.-]+[.][a-z]{2,}$')
+        && next().keys().hasOnly(['email', 'role', 'team', 'added', 'addedBy'])
+        && next().email == email
+        && next().addedBy == me()
+        && next().added == request.time;
+      allow update: if hr() && goodPerson()
+        && changed().hasOnly(['role', 'team', 'changed', 'changedBy'])
+        && next().changedBy == me()
+        && next().changed == request.time
+        && (next().role == resource.data.role || (email != me() && !isOwner()));
+      // the one thing people write on their own record: when they last opened the app
+      allow update: if member() && email == me()
+        && changed().hasOnly(['seen'])
+        && next().seen == request.time;
+      allow delete: if hr() && email != me() && !isOwner();
+    }
+
+    // ---------- the company ----------
+    match /app/{name} {
+      allow read: if member();
+      allow create, update: if hr() && name in ['setup', 'config']
+        && next().keys().hasOnly(['j', 'at'])
+        && text(next().j, 500000)
+        && next().at is number;
+      allow delete: if hr() && name == 'config';
+    }
+    match /past/{id} {
+      allow read: if member();
+      allow create, update: if hr() && goodId(id) && next().id == id && text(next().name, 120) && next().keys().size() <= 24;
+      allow delete: if hr();
+    }
+    match /feedback/{person} {
+      function goodList() { return next().keys().hasOnly(['items']) && next().items is map && next().items.size() <= 300; }
+      allow read: if member();
+      allow create, update: if member() && person == request.auth.uid && goodList();
+      // HR can take a rating away, and change nothing else
+      allow update: if hr() && goodList()
+        && next().items.diff(resource.data.items).affectedKeys().size() == next().items.diff(resource.data.items).removedKeys().size();
+    }
+
+    // ---------- each department's own space ----------
+    match /teams/{team} {
+      match /lists/{year} {
+        allow read: if inTeam(team);
+        allow create, update: if inTeam(team) && year.matches('^20[0-9][0-9]$')
+          && next().keys().hasOnly(['items']) && next().items is map && next().items.size() <= 300;
+      }
+      match /drafts/{trip} {
+        allow read, delete: if inTeam(team);
+        allow create, update: if inTeam(team) && goodId(trip)
+          && next().keys().hasOnly(['d', 'picks', 'own', 'book', 'roles', 'gains', 'stays', 'goals', 'why', 'dept', 'arr', 'post', 'room', 'ev', 'req', 'ch', 'off', 'chk', 't'])
+          && next().t is number
+          && text(next().get('why', ''), 4000);
+      }
+      match /notes/{name} {
+        allow read: if inTeam(team);
+        allow create, update: if inTeam(team) && name == 'focus'
+          && next().keys().hasOnly(['pts', 'brief', 'topics', 'words', 'ai', 'at']);
+      }
+      match /trips/{id} {
+        allow read: if inTeam(team) || hr();
+        allow create, update: if inTeam(team) && goodId(id)
+          && next().id == id && next().dept == team
+          && next().ts is number && next().fy is number
+          && next().ev is map && text(next().ev.name, 120)
+          && next().pax is number && next().pax > 0
+          && next().total is number && next().total >= 0
+          && text(next().why, 1500)
+          && next().keys().size() <= 40;
+        allow delete: if inTeam(team) || hr();
+      }
+      match /answers/{id} {
+        allow read: if inTeam(team) || hr();
+        allow create, update: if hr() && goodId(id)
+          && next().keys().hasOnly(['dept', 's', 'at'])
+          && next().dept == team
+          && next().s in ['new', 'ok', 'hold', 'no']
+          && next().at is number;
+        allow delete: if hr();
+      }
+    }
+
+    // HR's desk reads what every department has sent, all at once
+    match /{path=**}/trips/{id} { allow read: if hr(); }
+    match /{path=**}/answers/{id} { allow read: if hr(); }
+
+    // everything else is closed
+  }
+}

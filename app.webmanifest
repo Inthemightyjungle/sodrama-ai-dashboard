@@ -1,0 +1,22 @@
+{
+  "id": "/travel-scan/",
+  "name": "Travel Scan",
+  "short_name": "Travel Scan",
+  "description": "Plan work trips from Singapore. Find the events worth going to, see the cost for each person, and send the request to HR.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#dfe5ec",
+  "theme_color": "#dfe5ec",
+  "categories": ["business", "travel"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "My list", "url": "./#list" },
+    { "name": "My requests", "url": "./#requests" }
+  ]
+}

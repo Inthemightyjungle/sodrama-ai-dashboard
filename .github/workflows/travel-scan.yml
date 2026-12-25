@@ -1,0 +1,114 @@
+name: Travel Scan
+
+# Tests Travel Scan on Firebase's own emulators, then publishes it to Firebase Hosting, together with the database rules.
+# Publishing starts once cloud.json names the project (tools/go-live.sh prints what goes in it).
+# No key is stored anywhere: Google accepts this workflow because it runs from this branch of this repository.
+on:
+  push:
+    branches: [travel-scan]
+    paths-ignore: ['vendor/FIREBASE', '**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: travel-scan
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Install the test tools
+        run: |
+          npm install --no-save --no-audit --no-fund --loglevel=error firebase-tools@15 "firebase@$(cat vendor/FIREBASE)" @firebase/rules-unit-testing || \
+            npm install --no-save --no-audit --no-fund --loglevel=error --legacy-peer-deps firebase-tools@15 "firebase@$(cat vendor/FIREBASE)" @firebase/rules-unit-testing
+          python3 -m pip install --quiet playwright
+          python3 -m playwright install --with-deps chromium >/dev/null
+      - name: Test
+        run: |
+          set -o pipefail
+          {
+            echo "firebase-tools $(npx firebase --version)"
+            ls node_modules/firebase-tools/lib/deploy node_modules/firebase-tools/lib/deploy/auth; cat node_modules/firebase-tools/lib/deploy/auth/*.js | head -150; grep -rl 'provisionFirebaseApp\|initializeAuth' node_modules/firebase-tools/lib | head; # look once
+            node tests/run.js && python3 tests/cloud/e2e.py &&
+            npx firebase emulators:exec --only auth,firestore --project demo-travel "node tests/cloud/emulator.mjs && BACK=emulator python3 tests/cloud/e2e.py"
+          } 2>&1 | tee test.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test
+          path: test.txt
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is there a project yet?
+        id: go
+        run: |
+          if [ ! -f cloud.json ]; then echo "No cloud.json yet, so nothing was published." | tee publish.txt; exit 0; fi
+          for k in project provider account; do echo "$k=$(jq -er ".$k" cloud.json)" >> "$GITHUB_OUTPUT"; done
+      - uses: google-github-actions/auth@v3
+        if: steps.go.outputs.project
+        with:
+          workload_identity_provider: ${{ steps.go.outputs.provider }}
+          service_account: ${{ steps.go.outputs.account }}
+      - uses: actions/setup-node@v4
+        if: steps.go.outputs.project
+        with:
+          node-version: 22
+      - name: Publish
+        if: steps.go.outputs.project
+        env:
+          PROJECT: ${{ steps.go.outputs.project }}
+        run: |
+          set -o pipefail
+          {
+            mkdir -p "$RUNNER_TEMP/t" && (cd "$RUNNER_TEMP/t" && npm init -y >/dev/null && npm install --no-audit --no-fund --loglevel=error firebase-tools@15) &&
+            curl -fsS "https://$PROJECT.web.app/js/where.js" -o "$RUNNER_TEMP/where.js" && grep -q "\"$PROJECT\"" "$RUNNER_TEMP/where.js" &&
+            node tools/site.js "$RUNNER_TEMP/where.js" &&
+            "$RUNNER_TEMP/t/node_modules/.bin/firebase" deploy --only hosting,firestore:rules --project "$PROJECT" --non-interactive &&
+            sleep 5 && curl -fsS "https://$PROJECT.web.app/sw.js" | grep -F "$(grep -m1 VERSION site/sw.js)" && echo "Live at https://$PROJECT.web.app"
+          } 2>&1 | tee publish.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: publish
+          path: publish.txt
+
+  # Pins what happened to the commit, as a git note: git fetch origin refs/notes/travel-scan:refs/notes/travel-scan && git notes --ref=travel-scan show
+  note:
+    needs: [test, publish]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: logs
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          { echo "test: ${{ needs.test.result }}, publish: ${{ needs.publish.result }}"; for f in logs/*/*.txt; do echo "--- $(basename "$f")"; tail -c 40000 "$f"; done; } > note.txt
+          git fetch -q origin +refs/notes/travel-scan:refs/notes/travel-scan || true
+          git notes --ref=travel-scan add -f -F note.txt "$GITHUB_SHA"
+          git push -q origin refs/notes/travel-scan
