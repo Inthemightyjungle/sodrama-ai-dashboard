@@ -40,6 +40,7 @@ jobs:
           set -o pipefail
           {
             echo "firebase-tools $(npx firebase --version)"
+            (cd node_modules/firebase-tools/lib && for f in commands/apps-sdkconfig.js commands/apps-list.js commands/apps-create.js commands/hosting-sites-list.js commands/hosting-sites-create.js commands/projects-addfirebase.js requireAuth.js; do echo "@@ $f"; tail -n +20 $f | head -90; done; echo '@@ getAppConfigFile'; grep -n -A45 'function getAppConfigFile\|async function getAppConfig(' management/apps.js | head -120; echo '@@ firestore prepare'; ls deploy/firestore; head -170 deploy/firestore/prepare.js; echo '@@ firestore deploy'; head -120 deploy/firestore/deploy.js) # look once
             node tests/run.js && python3 tests/cloud/e2e.py &&
             npx firebase emulators:exec --only auth,firestore --project demo-travel "node tests/cloud/emulator.mjs && BACK=emulator python3 tests/cloud/e2e.py"
           } 2>&1 | tee test.txt
