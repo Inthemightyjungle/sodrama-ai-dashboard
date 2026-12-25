@@ -1,5 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "3b32254bd60001b3",
+  "_for": "8d23a677407b8480",
   "luma-build-creative-app-store-timeline-editor": {
     "src": "assets/img/news/luma-build-creative-app-store-timeline-editor.jpg",
     "w": 960,
@@ -10,10 +10,13 @@ window.SD_NEWS_THUMBS = {
     "image": "https://static.cdn-luma.com/files/sanity/09525937-0074-435b-a9c7-b4503b1bf0b8.jpg"
   },
   "dutch-court-meta-camera-glasses-sales-ban": {
-    "src": null,
-    "error": "the site answered 403 Forbidden",
-    "page": "https://apnews.com/article/netherlands-meta-glasses-ban-18dbbeb3bfd5f4401945d70ae9c43b5f",
-    "wanted": ""
+    "src": "assets/img/news/dutch-court-meta-camera-glasses-sales-ban.jpg",
+    "w": 960,
+    "h": 499,
+    "v": "162c1951",
+    "page": "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands",
+    "wanted": "",
+    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/268640_RayBan_Meta_Gen2_AKrales_0059.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
   },
   "claude-opus-5-6-sonnet-5-6-released": {
     "src": "assets/img/news/claude-opus-5-6-sonnet-5-6-released.jpg",
@@ -34,9 +37,12 @@ window.SD_NEWS_THUMBS = {
     "image": "https://wimg.sedaily.com/news/cms/2026/12/22/news-p.v1.20261222.1c6cdd00ed9d4b1aaf1eddbce23bc2f0_P1.jpg"
   },
   "fake-meta-muse-app-steals-facebook-logins": {
-    "src": null,
-    "error": "the site answered 403 Forbidden",
-    "page": "https://cybernews.com/security/fake-muse-account",
-    "wanted": ""
+    "src": "assets/img/news/fake-meta-muse-app-steals-facebook-logins.jpg",
+    "w": 800,
+    "h": 420,
+    "v": "f80d7fe4",
+    "page": "https://www.bitdefender.com/en-us/blog/hotforsecurity/fake-muse-apps-app-store-facebook-hijacking",
+    "wanted": "",
+    "image": "https://blogapp.bitdefender.com/hotforsecurity/content/images/2026/12/fake-meta-app.jpg"
   }
 };
