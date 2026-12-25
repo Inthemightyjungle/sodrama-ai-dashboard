@@ -1,5 +1,5 @@
 /* test stand-in: see ../fake.js. Like the real one, a change shows on this device at once and is taken back if the server says no.
-   And like the real one it remembers every document it has read or written, and shows those before it hears that a list is not allowed */
+   And like the real one it remembers every document it has read or written, or is listening to, and shows those before it hears that a list is not allowed */
 import { call } from './firebase-app.js';
 class Stamp { constructor(ms) { this.ms = ms; } toMillis() { return this.ms; } toDate() { return new Date(this.ms); } }
 export class FieldPath { constructor(...a) { this.a = a; } }
@@ -33,7 +33,7 @@ async function pull(l) {
   catch (e) { if (n !== l.n || !D.L.has(l)) return; if (/denied|exhausted/.test(e.code)) { D.L.delete(l); if (l.err) l.err(e); } else if (!l.got) setTimeout(() => { if (!l.got && D.L.has(l) && n === l.n) { l.docs = {}; l.got = true; l.cache = true; show(l); l.got = false; } }, 900); }
 }
 const remember = (p, d) => { if (d) D.mem[p] = d; else delete D.mem[p]; };
-function recall(l) { const m = Object.keys(D.mem).filter(p => covers(l.ref, p)); if (l.ref.kind === 'list' && m.length) { const all = m.map(p => ({ id: p.split('/').pop(), data: () => lift(D.mem[p]) })); l.next({ docs: all, size: all.length, forEach: f => all.forEach(f), metadata: { fromCache: true } }); } }
+function recall(l) { const all = { ...D.mem }, kind = l.ref.path.split('?')[1]; for (const x of D.L) if (x !== l && x.got) Object.assign(all, x.docs); const m = Object.keys(all).filter(p => covers(l.ref, p) && (!kind || all[p].kind === kind)); if (l.ref.kind === 'list' && m.length) { const L = m.map(p => ({ id: p.split('/').pop(), data: () => lift(all[p]) })); l.next({ docs: L, size: L.length, forEach: f => L.forEach(f), metadata: { fromCache: true } }); } }
 export function onSnapshot(ref, ...a) { const o = typeof a[0] === 'function' ? {} : a.shift(), l = { ref, meta: !!o.includeMetadataChanges, next: a[0], err: a[1], docs: {}, got: false, cache: false }; D.L.add(l); Promise.resolve().then(() => recall(l)).then(() => pull(l)); return () => D.L.delete(l); }
 let busy = false;
 async function drain() {
