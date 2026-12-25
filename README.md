@@ -25,7 +25,7 @@ These rules are in `firestore.rules`. Google's database checks them on every rea
 - **Hand out the keys:** on the **Setup** page press **Make keys**, then **Copy message** next to each department and send it to that department only.
 - **A key got out, or someone left:** press the round arrow next to the department. The old key stops working at once, and everyone there types the new one. The list and the trips stay.
 - **Keep an eye on it:** each key shows how many devices use it and when it was last typed.
-- **The HR key:** keep it in a password manager, inside HR. **New HR key** replaces it.
+- **The HR key:** keep it in a password manager, inside HR. It is shown once, when it is made. After that nobody can look it up, not even HR. **New HR key** makes another one, and the one before stops working in that same moment.
 - **Requests:** trips land on the **HR desk** by themselves. Approve, hold or decline, and the department sees it at once. **Download Excel** gives the workbook with the budget charts.
 - **Shared computer:** press the key at the top right, then **Lock this device**.
 - **A new year, or new teams:** change them on the **Setup** page, or load a new setup file there.
@@ -38,7 +38,8 @@ A key says which department someone belongs to, not who they are, and it can be 
 
 - Everything is in one Firebase database in Singapore. A department's plans are never stored on a device. Plans made without a key stay in that browser until a key is typed.
 - No names, no email addresses, no passwords. The database knows a device only by a random number. Requests hold roles and headcounts.
-- A key is never stored on a device, and it is hidden while it is typed. The database holds the keys, and only HR can list them.
+- A key is never stored on a device, and it is hidden while it is typed. It does not stay in the page after that, or in any address.
+- The database holds the keys. HR can look up the keys of the departments. The HR key cannot be read back by anyone.
 - The page loads nothing from other websites. It talks only to Google's database.
 - The company's own teams, goals and rates are not in these files. HR loads them once, and they stay in the database.
 
@@ -52,7 +53,7 @@ rm -rf ts && git clone -q --depth 1 -b travel-scan https://github.com/Inthemight
 
 It makes a free Firebase project with the database and the website. It can be run again at any time: it carries on where it stopped, and brings the newest version online.
 
-At the end it prints a **start link**. Open it yourself. It makes the HR key, once, and then stops working. The app then asks for the company's setup file and opens on the Setup page, where the keys for the departments are made.
+At the end it prints a **start link**. Open it yourself. It shows the HR key, and once that is saved the link stops working. The app then asks for the company's setup file and opens on the Setup page, where the keys for the departments are made.
 
 - **HR lost its key:** run `NEWKEY=1 bash ts/tools/go-live.sh` for a new start link. The HR key it makes replaces the old one.
 - **Publishing from GitHub:** not switched on. `GITHUB=1 bash ts/tools/go-live.sh` allows it and prints one line for a file called `cloud.json`. Once that file is on this branch, every change to the branch is tested and then published by `.github/workflows/travel-scan.yml`. No key is stored for that: Google accepts the job because it runs from this branch.

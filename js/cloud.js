@@ -3,7 +3,7 @@
      a department's key   the space that department shares. It is typed again to send a trip for real
      the HR key           the HR desk and Setup, for twelve hours
      the app link         for looking around. Plans stay on the device, and what is sent waits for HR as Temp
-   A key is never kept on the device: not in the page, not in the browser's storage.
+   A key is never kept on the device: not in the browser's storage, and not in the page once it has been used.
    js/where.js names the project. Without it, the app runs on its own (solo.js).
    This file only decides what to show. What each key may read and change is decided by firestore.rules, on Google's side. */
 (function (root) {
@@ -39,8 +39,8 @@
     me: me, now: now, lost: lost,
     doc: function (path, cb, err) { return listen(FS.onSnapshot(at(path), function (s) { if (s.metadata.fromCache && !s.exists()) return; cb(s.exists() ? s.data() : null); }, err)); },
     list: function (path, cb, err) {
-      var group = path.indexOf('*/') === 0; // "*" stands for every department
-      return listen(FS.onSnapshot(group ? FS.collectionGroup(db, path.slice(2)) : FS.collection(db, path), function (s) { if (s.metadata.fromCache && !s.size) return; var o = {}; s.forEach(function (d) { o[d.id] = d.data(); }); cb(o); }, err));
+      var q = path.split('?'), c = path.indexOf('*/') === 0 ? FS.collectionGroup(db, path.slice(2)) : FS.collection(db, q[0]); // "*" stands for every department, "?team" for documents of that kind
+      return listen(FS.onSnapshot(q[1] ? FS.query(c, FS.where('kind', '==', q[1])) : c, function (s) { if (s.metadata.fromCache && !s.size) return; var o = {}; s.forEach(function (d) { o[d.id] = d.data(); }); cb(o); }, err));
     },
     once: async function (path) { var s = await FS.getDocFromServer(at(path)); return s.exists() ? s.data() : null; },
     set: function (path, data) { return FS.setDoc(at(path), data); },
@@ -48,6 +48,25 @@
     del: function (path) { return FS.deleteDoc(at(path)); },
     joined: function (n) { U.toast((later ? later + '. ' : '') + plural(n, 'trip') + ' from this device joined the shared list'); }
   };
+  /* ---------- keys go by a plain request ----------
+     Google's library remembers every document it has touched for as long as the page is open, and a key must not stay behind.
+     The key is in the body, never in the address. */
+  var DOCS = 'projects/' + (conf || {}).projectId + '/databases/(default)/documents';
+  async function plainly(verb, body) {
+    var e = conf.emulator, r = await root.fetch((e ? 'http://' + e.db[0] + ':' + e.db[1] : 'https://firestore.googleapis.com') + '/v1/' + DOCS + ':' + verb, { method: 'POST', headers: { Authorization: 'Bearer ' + await auth.currentUser.getIdToken(), 'Content-Type': 'application/json', 'X-Goog-Api-Key': conf.apiKey }, body: JSON.stringify(body), cache: 'no-store', referrerPolicy: 'no-referrer' });
+    if (!r.ok) throw { code: r.status === 403 ? 'permission-denied' : r.status === 429 ? 'resource-exhausted' : r.status >= 500 ? 'unavailable' : 'refused' }; return r.json();
+  }
+  function boxed(o) { var f = {}; for (var k in o) f[k] = typeof o[k] === 'number' ? { integerValue: String(o[k]) } : typeof o[k] === 'string' ? { stringValue: o[k] } : { mapValue: { fields: boxed(o[k]) } }; return f; }
+  /* one change: the fields of a document, only: just these fields, stamp: the field that gets the database's own time */
+  function change(path, o, only, stamp) { var w = { update: { name: DOCS + '/' + path, fields: boxed(o) } }; if (only) w.updateMask = { fieldPaths: only }; if (stamp) w.updateTransforms = [{ fieldPath: stamp, setToServerValue: 'REQUEST_TIME' }]; return w; }
+  /* what does this key open? null: nothing */
+  async function door(k) { var r = await quick(plainly('batchGet', { documents: [DOCS + '/doors/' + k] })), f = r[0] && r[0].found && r[0].found.fields; return f ? { kind: f.kind.stringValue, team: f.team.stringValue } : null; }
+  /* put a key on this device. For a department's key and the HR key, with proof that it was typed just now */
+  async function pass(field, k) { var o = {}, v = o[field] = { k: k }; if (field === 'team' || field === 'desk') { v.n = K.once(); v.p = await K.proof(k, v.n); } return quick(plainly('commit', { writes: [change('passes/' + me.uid, o, [field], v.n && field + '.at')] })); }
+  /* a new HR key. It carries the next number, so the one before it ends in the same step. start: the start link that is used up with it */
+  async function newHr(k, start) {
+    if (nav.onLine === false) throw { code: 'offline' }; var n = ((await quick(net.once('app/keys'))) || {}).hr || 0, w = [change('doors/' + k, { kind: 'hr', team: '', gen: n + 1 }, null, 'at'), change('app/keys', { hr: n + 1 }, ['hr'])]; if (start) w.push({ delete: DOCS + '/doors/' + start }); return quick(plainly('commit', { writes: w }));
+  }
   function listen(off) { stop.push(off); return off; }
   function hush() { stop.forEach(function (f) { f(); }); stop = []; }
   /* something we wait for on screen: no answer after a while is an answer too */
@@ -69,7 +88,7 @@
   function dn(id) { var d = up && A.dept(id); return d ? d.name : ''; }
 
   /* ---------- opening ---------- */
-  var SHUT = 'The HR desk closes after 12 hours. Type the HR key to open it again.', NOLINK = 'That link does not work any more. Ask HR for the new one.';
+  var SHUT = 'The HR desk closes after 12 hours. Type the HR key to open it again.', NOLINK = 'That link does not work any more. Ask HR for the new one.', USED = 'That start link was used already. Ask whoever set up the app for a new one.', NEWHR = 'There is a new HR key. Type it to open the HR desk again.';
   async function begin() {
     code = K.readLink(loc.hash); if (code) try { root.history.replaceState(null, '', loc.pathname + loc.search); } catch (e) { /* the code stays in the address bar */ }
     var n = note(); later = word(); if (TS.solo) setTimeout(TS.solo.worker, 1500);
@@ -80,10 +99,10 @@
   root.addEventListener('storage', function (e) { if (e.key !== NOTE || !up || ended) return; var n = note(); if (n.team !== me.team || !!n.desk !== me.hr) again(); }); // a key was typed in another tab
   /* a link from HR: the app link, or the one that makes the first HR key */
   async function byLink(n) {
-    var c = code, d = await quick(net.once('doors/' + c.k));
-    if (c.start) { if (!d || d.kind !== 'start') { show('key', '', 'That start link was used already. Ask whoever set up the app for a new one.'); return; } await quick(net.put('passes/' + me.uid, [[['start'], { k: c.k }]])); show('start'); return; }
+    var c = code, d = await door(c.k);
+    if (c.start) { if (!d || d.kind !== 'start') { show('key', '', USED); return; } await pass('start', c.k); show('start'); return; }
     if (n.team || n.desk) { start(); return; } if (!d || d.kind !== 'link') { n.link = n.look = false; keepNote(n); show('key', '', NOLINK); return; }
-    await quick(net.put('passes/' + me.uid, [[['link'], { k: c.k }]])); n.link = true; keepNote(n); start();
+    await pass('link', c.k); n.link = true; keepNote(n); count(n); start();
   }
   function start() {
     var n = note(), hr = n.desk > Date.now() - HALF + MIN; if (n.desk && !hr) { n.desk = 0; keepNote(n); later = later || SHUT; }
@@ -102,8 +121,8 @@
   function ready() { if (up || setup === undefined) return; try { if (!setup) throw 0; P.apply(setup); } catch (e) { first = me.hr; show(me.hr ? 'load' : 'soon'); return; } open(); }
   function open() {
     TS.net = net; up = true; doc.getElementById('app').innerHTML = ''; if (me.hr && (first || (!me.team && loc.hash.length < 2))) try { root.history.replaceState(null, '', first ? '#setup' : '#hr'); } catch (e) { /* it opens on the first page */ }
-    TS.boot(); if (later) U.toast(later); watch(); var seen = null, mark = function (a) { return JSON.stringify([me.team && a[me.team], me.hr && a['*hr'], !me.team && !me.hr && a['*link']]); };
-    net.doc('app/keys', function (d) { var a = mark((d && d.at) || {}); if (seen !== null && a !== seen) changed(); seen = a; }, lost); // HR replaced a key
+    TS.boot(); if (later) U.toast(later); watch(); var seen = null, mark = function (d) { var a = d.at || {}; return JSON.stringify([me.team && a[me.team], me.hr && d.hr, !me.team && !me.hr && a['*link']]); };
+    net.doc('app/keys', function (d) { var a = mark(d || {}); if (seen !== null && a !== seen) changed(); seen = a; }, lost); // HR replaced a key
   }
   /* the HR desk closes by itself. Ten minutes before that, it says so */
   var bell = [];
@@ -117,12 +136,12 @@
   /* which key stopped working? Forget that one, and say so */
   async function stale() {
     var n = note(), t = '', d = dn(n.team);
-    if (n.desk && (n.desk < Date.now() - HALF + MIN || !await works('guests/-'))) { t = n.desk < Date.now() - HALF + MIN ? SHUT : 'There is a new HR key. Type it to open the HR desk again.'; n.desk = 0; }
+    if (n.desk && (n.desk < Date.now() - HALF + MIN || !await works('guests/-'))) { t = n.desk < Date.now() - HALF + MIN ? SHUT : NEWHR; n.desk = 0; }
     if (n.team && !await works('teams/' + n.team + '/notes/focus')) { t = (d ? d + ' has' : 'There is') + ' a new access key. Ask HR for it, then type it here.'; n.team = ''; n.look = false; }
     if (n.link && !n.team && !n.desk && !await works('app/keys')) { t = t || 'That link no longer works. Ask HR for the new one.'; n.link = n.look = false; }
     if (t) keepNote(n); return t;
   }
-  async function changed() { try { var t = await stale(); if (t && !ended) again(t); } catch (e) { /* the lines to the database tell us soon */ } }
+  async function changed() { if (ended) return; try { var t = await stale(); if (t && !ended) again(t); } catch (e) { /* the lines to the database tell us soon */ } }
   async function lost(e) {
     if (ended) return; ended = true; if (root.console && !(e && /denied|exhausted/.test(e.code))) console.error(e);
     if (e && e.code === 'resource-exhausted') { hush(); up = false; show('full'); return; }
@@ -134,14 +153,15 @@
   /* ---------- typing a key ---------- */
   /* someone typed a key: what does it open? Put that on this device. want: it has to be the key of this department */
   async function use(text, want) {
-    var l = K.readLink(text), k = l ? l.k : K.tidy(text), d, n, f, v, r = {}; if (!k) throw { say: String(text || '').trim() ? 'That is not a whole key. It has at least 12 letters and numbers.' : 'Type your access key.' };
-    if (nav.onLine === false) throw { code: 'offline' }; await quick(connect()); d = await quick(net.once('doors/' + k)); if (!d) throw { say: l ? NOLINK : BAD };
+    var l = K.readLink(text), k = l ? l.k : K.tidy(text), d, n, f, r; if (!k) throw { say: String(text || '').trim() ? 'That is not a whole key. It has at least 12 letters and numbers.' : 'Type your access key.' };
+    if (nav.onLine === false) throw { code: 'offline' }; await quick(connect()); d = await door(k); if (!d) throw { say: l ? NOLINK : BAD };
     if (want && (d.kind !== 'team' || d.team !== want)) throw { say: d.kind === 'team' ? 'That key is for ' + (dn(d.team) || 'another department') + '. This needs the key of ' + dn(want) + '.' : 'That is not the key of ' + dn(want) + '.' };
-    f = { team: 'team', hr: 'desk', link: 'link', start: 'start' }[d.kind]; v = { k: k }; if (f === 'team' || f === 'desk') { v.n = K.once(); v.p = await K.proof(k, v.n); v.at = now(); } // proof that it was typed just now
-    await quick(net.put('passes/' + me.uid, [[[f], v]])); n = note(); r = { kind: d.kind, team: d.team, k: k };
+    f = { team: 'team', hr: 'desk', link: 'link', start: 'start' }[d.kind]; await pass(f, k); n = note(); r = { kind: d.kind, team: d.team }; if (f === 'start') code = { k: k, start: true };
     if (f === 'team') { if (n.team !== d.team) r.waiting = await adopt(d.team); n.team = d.team; } if (f === 'desk') { n.desk = Date.now(); me.until = n.desk + HALF; } if (f === 'link') n.link = n.look = true;
-    if (f !== 'start') keepNote(n); return r;
+    if (f !== 'start') { keepNote(n); await count(n); } return r;
   }
+  /* HR sees how many devices use a key, and when it was last typed. Never which key a device has */
+  function count(n) { return quick(net.set('seen/' + me.uid, { team: n.team, hr: !!n.desk, at: now() })).catch(function () { /* only a count */ }); }
   /* what this device sent as Temp counts once it has the key. A trip the department sent itself stays as it is */
   async function adopt(team) {
     var d = await quick(net.once('guests/' + me.uid)), it = (d && d.items) || {}, gone = [], out = { n: 0, had: 0 }, k, r, old;
@@ -188,7 +208,7 @@
   async function busy(label, fn) { if (g.busy) return; g.busy = label; g.err = g.note = ''; draw(); try { await fn(); } catch (e) { g.busy = ''; if (e && e.code === 'resource-exhausted') { show('full'); return; } g.err = say(e); draw(); } }
   function typedIn(id) { var i = doc.getElementById(id); return i ? i.value : ''; }
   var FORM = {
-    key: function () { var v = typedIn('g-key'); busy('Opening', async function () { var r = await use(v); if (r.kind === 'start') { code = { k: r.k, start: true }; show('start'); return; } later = r.waiting && r.waiting.n ? 'What you sent as Temp is a real request now' : ''; asked ? again(later) : start(); }); },
+    key: function () { var v = typedIn('g-key'); busy('Opening', async function () { var r = await use(v); if (r.kind === 'start') { show('start'); return; } later = r.waiting && r.waiting.n ? 'What you sent as Temp is a real request now' : ''; asked ? again(later) : start(); }); },
     ckey: async function () {
       var m = st.modal, v = typedIn('c-key'), r, w; if (!m || m.busy) return; m.busy = true; m.err = ''; A.paint();
       try { r = await use(v); } catch (e) { m.busy = false; m.err = say(e); A.paint(); return; } m.busy = false;
@@ -202,11 +222,14 @@
   X.gsee = function (b) { g.see = !g.see; if (up) A.draw(); else draw(); var i = b.parentNode.querySelector('input'); if (i) i.focus(); };
   X.glook = function () { busy('Opening', async function () { await quick(connect()); var n = note(); n.look = true; keepNote(n); start(); }); };
   X.gkey = function () { var n = note(); n.look = false; keepNote(n); hush(); asked = false; show('key'); }; X.gretry = function () { loc.reload(); }; X.gforget = function () { keepNote({ link: note().link }); loc.reload(); };
-  /* the first HR key. The start link is used up in the same step, so it makes one key and never a second */
-  X.gmake = function () { busy('One moment', async function () { var k = K.make('hr'), b = FS.writeBatch(db); b.set(at('doors/' + k), { kind: 'hr', team: '', at: now() }); b.delete(at('doors/' + code.k)); await quick(b.commit()); made = k; show('made'); }); };
-  /* HR had a key before, and lost it: the one from the start link takes its place */
-  X.gsaved = function () { busy('Opening', async function () { await use(made); var s = await quick(FS.getDocsFromServer(FS.collection(db, 'doors'))), old = []; s.forEach(function (d) { if (d.data().kind === 'hr' && d.id !== made) old.push(d.id); }); if (old.length) await quick(retire(old)); made = ''; start(); }); };
-  function retire(old) { var b = FS.writeBatch(db), f = only([[['at', '*hr'], Date.now()]]); old.slice(0, 6).forEach(function (k) { b.delete(at('doors/' + k)); }); b.set(at('app/keys'), f.data, { mergeFields: f.only }); return b.commit(); }
+  /* the first HR key. It is shown first, and only counts once someone has saved it. The start link is used up in that same step, so it makes one key and never a second */
+  X.gmake = function () { made = K.make('hr'); show('made'); };
+  X.gsaved = function () {
+    busy('Opening', async function () {
+      try { await newHr(made, code.k); } catch (e) { if (!e || e.code !== 'permission-denied') throw e; if (!await door(made)) { made = ''; code = null; show('key', '', USED); return; } } // pressed again after a lost answer: then this key is there already
+      await use(made); made = ''; code = null; start();
+    });
+  };
   X.gcopy = function () { copy(K.show(made), 'Copied. Save it somewhere safe'); };
   async function copy(t, said) { U.toast(await U.copy(t) ? said : 'This browser blocked copying.'); }
 
@@ -233,7 +256,7 @@
   /* forget every key typed here, and what was planned here without one */
   X.cleave = async function () {
     st.modal = null; A.draw(); try { await Promise.race([DB.flush(), new Promise(function (ok) { setTimeout(ok, 2500); })]); } catch (e) { /* lock it anyway */ }
-    ended = true; try { await quick(net.del('passes/' + me.uid)); } catch (e) { /* without the note below, this browser cannot use it either */ } hush(); up = false; mem = null;
+    ended = true; try { await quick(Promise.all([net.del('seen/' + me.uid).catch(function () { /* it had nothing open */ }), net.del('passes/' + me.uid)])); } catch (e) { /* without the note below, this browser cannot use it either */ } hush(); up = false; mem = null;
     try { root.localStorage.removeItem(NOTE); root.localStorage.removeItem('travel-scan.' + (TS.data.ORG.id || 'sample')); } catch (e) { /* nothing kept */ } try { await FA.signOut(auth); await FS.terminate(db); } catch (e) { /* the reload clears the rest */ } loc.replace(HOME);
   };
 
@@ -251,30 +274,32 @@
   function moved(t, hash) { if (!me.next) return false; again(t, hash); return true; }
 
   /* ---------- HR's page for the keys ---------- */
-  var kk = { on: false, doors: null, passes: {}, see: {}, busy: false, err: '' };
-  function doors(kind, team) { return Object.keys(kk.doors || {}).filter(function (k) { var d = kk.doors[k]; return d.kind === kind && (!team || d.team === team); }).sort(function (a, b) { return (ms(kk.doors[b].at) || 9e15) - (ms(kk.doors[a].at) || 9e15); }); }
-  function used(f, L) { var o = { n: 0, last: 0 }; for (var u in kk.passes) { var p = kk.passes[u] && kk.passes[u][f]; if (p && L.indexOf(p.k) >= 0) { o.n++; o.last = Math.max(o.last, ms(p.at)); } } return o; }
+  var kk = { on: false, team: null, link: null, seen: {}, see: {}, busy: false }; // the HR key is not in here: nobody can read it back
+  function doors(kind, team) { var D = kk[kind] || {}; return Object.keys(D).filter(function (k) { return !team || D[k].team === team; }).sort(function (a, b) { return (ms(D[b].at) || 9e15) - (ms(D[a].at) || 9e15); }); }
+  /* devices that fit, and typed a key after the given moment */
+  function used(fit, since) { var o = { n: 0, last: 0 }, u, s, t; for (u in kk.seen) { s = kk.seen[u]; t = ms(s.at) || Date.now(); if (fit(s) && t >= since) { o.n++; o.last = Math.max(o.last, t); } } return o; }
+  function usedBy(team) { var k = doors('team', team)[0]; return used(function (s) { return s.team === team; }, k ? ms(kk.team[k].at) - 5e3 : 9e15); }
   function rnd(act, id, ic, label, on) { return '<button type="button" class="rnd" data-act="' + act + '" data-id="' + esc(id) + '" aria-label="' + esc(label) + '" title="' + esc(label.split(' for ')[0]) + '"' + (on == null ? '' : ' aria-pressed="' + on + '"') + '>' + icon(ic) + '</button>'; }
   function keyRow(d) {
-    var L = doors('team', d.id), k = L[0], u = k && used('team', L), see = k && kk.see[k], nm = esc(d.name);
+    var k = doors('team', d.id)[0], u = k && usedBy(d.id), see = k && kk.see[k], nm = esc(d.name);
     return '<li data-k="ky-' + esc(d.id) + '">' + icon(d.icon || 'people') + '<span class="kyw"><b>' + nm + '</b><small>' + (k ? '<span class="kyc" translate="no">' + esc(see ? K.show(k) : K.hide(k)) + '</span> <span>' + (u.n ? plural(u.n, 'device') + ', typed ' + C.fmtDate(C.ds(new Date(u.last || Date.now())), true) : 'Not used yet') + '</span>' : 'No key yet') + '</small></span><span class="kyb">'
       + (k ? rnd('kshow', k, 'eye', (see ? 'Hide' : 'Show') + ' the key for ' + d.name, !!see) + rnd('knew', d.id, 'refresh', 'New key for ' + d.name) + '<button type="button" class="btn" data-act="kcopy" data-id="' + esc(d.id) + '">' + icon('copy') + 'Copy message</button>' : '<button type="button" class="btn" data-act="kone" data-id="' + esc(d.id) + '">' + icon('key') + 'Make a key</button>') + '</span></li>';
   }
   function keys() {
-    if (!kk.on) { kk.on = true; net.list('doors', function (o) { kk.doors = o; A.paint(); }, lost); net.list('passes', function (o) { kk.passes = o; A.paint(); }, lost); }
-    var D = A.cfg().depts, none = D.filter(function (d) { return !doors('team', d.id).length; }), old = doors('team').filter(function (k) { return !A.dept(kk.doors[k].team); }), lk = doors('link'), u = used('link', lk), h = used('desk', doors('hr'));
+    if (!kk.on) { kk.on = true; ['team', 'link'].forEach(function (t) { net.list('doors?' + t, function (o) { kk[t] = o; A.paint(); }, lost); }); net.list('seen', function (o) { kk.seen = o; A.paint(); }, lost); }
+    var D = A.cfg().depts, none = D.filter(function (d) { return !doors('team', d.id).length; }), old = doors('team').filter(function (k) { return !A.dept(kk.team[k].team); }), lk = doors('link')[0], u = lk ? used(function (s) { return !s.team && !s.hr; }, ms(kk.link[lk].at) - 5e3) : { n: 0 }, h = used(function (s) { return s.hr; }, Date.now() - HALF);
     return '<section class="blk" data-k="keys"><h2>Access keys</h2><p class="sub">Give each department its key. It opens the list they share, and they type it again to send a trip for real. Nobody signs in.</p>'
-      + (kk.err ? line2(kk.err, true) : '') + (!kk.doors ? '<p class="scan"><span class="spin"></span>Loading the keys</p>' : (none.length > 1 ? '<div class="pane kall"><span><b>' + (none.length === D.length ? 'No department has a key yet' : none.length + ' departments have no key yet') + '</b><small>You can make a new one for any department later.</small></span><button type="button" class="btn solid" data-act="kall"' + (kk.busy ? ' disabled' : '') + '>' + (kk.busy ? '<span class="spin"></span>Making them' : icon('key') + 'Make ' + none.length + ' keys') + '</button></div>' : '')
-        + '<ul class="pane kys">' + D.map(keyRow).join('') + old.map(function (k) { return '<li data-k="ko-' + k + '">' + icon('alert') + '<span class="kyw"><b>' + esc(kk.doors[k].team) + '</b><small>This department is no longer in the setup, but its key still works.</small></span><span class="kyb"><button type="button" class="btn" data-act="kdrop" data-id="' + k + '">' + icon('trash') + 'Remove the key</button></span></li>'; }).join('') + '</ul>'
-        + '<ul class="pane kys"><li data-k="ky-link">' + icon('link') + '<span class="kyw"><b>App link</b><small>For everyone else. They can look around, and what they send is marked Temp.' + (u.n ? ' Opened on ' + plural(u.n, 'device') + '.' : '') + '</small></span><span class="kyb">' + (lk.length ? rnd('klinknew', '', 'refresh', 'New app link') : '') + '<button type="button" class="btn" data-act="klink">' + icon('copy') + 'Copy link</button></span></li>'
-        + '<li data-k="ky-hr">' + icon('lock') + '<span class="kyw"><b>HR key</b><small>Opens the HR desk and this page for 12 hours at a time.' + (h.n > 1 ? ' Typed on ' + plural(h.n, 'device') + '.' : '') + '</small></span><span class="kyb"><button type="button" class="btn" data-act="khr">' + icon('refresh') + 'New HR key</button></span></li></ul>') + '</section>';
+      + (!kk.team || !kk.link ? '<p class="scan"><span class="spin"></span>Loading the keys</p>' : (none.length > 1 ? '<div class="pane kall"><span><b>' + (none.length === D.length ? 'No department has a key yet' : none.length + ' departments have no key yet') + '</b><small>You can make a new one for any department later.</small></span><button type="button" class="btn solid" data-act="kall"' + (kk.busy ? ' disabled' : '') + '>' + (kk.busy ? '<span class="spin"></span>Making them' : icon('key') + 'Make ' + none.length + ' keys') + '</button></div>' : '')
+        + '<ul class="pane kys">' + D.map(keyRow).join('') + old.map(function (k) { return '<li data-k="ko-' + k + '">' + icon('alert') + '<span class="kyw"><b>' + esc(kk.team[k].team) + '</b><small>This department is no longer in the setup, but its key still works.</small></span><span class="kyb"><button type="button" class="btn" data-act="kdrop" data-id="' + k + '">' + icon('trash') + 'Remove the key</button></span></li>'; }).join('') + '</ul>'
+        + '<ul class="pane kys"><li data-k="ky-link">' + icon('link') + '<span class="kyw"><b>App link</b><small>For everyone else. They can look around, and what they send is marked Temp.' + (u.n ? ' Opened on ' + plural(u.n, 'device') + '.' : '') + '</small></span><span class="kyb">' + (lk ? rnd('klinknew', '', 'refresh', 'New app link') : '') + '<button type="button" class="btn" data-act="klink">' + icon('copy') + 'Copy link</button></span></li>'
+        + '<li data-k="ky-hr">' + icon('lock') + '<span class="kyw"><b>HR key</b><small>Opens the HR desk and this page for 12 hours at a time.' + (h.n > 1 ? ' Open on ' + plural(h.n, 'device') + ' now.' : '') + '</small></span><span class="kyb"><button type="button" class="btn" data-act="khr">' + icon('refresh') + 'New HR key</button></span></li></ul>') + '</section>';
   }
   function letter(d, k) { return 'Hi, you can now plan ' + d.name + '\u2019s work trips for next year in Travel Scanner.\n\n1. Open ' + HOME + '\n2. Type your access key: ' + K.show(k) + '\n\nThe key opens one list that everyone in ' + d.name + ' shares. You type it again each time you send a trip to HR. Please keep it inside ' + d.name + '.'; }
-  async function save(fn, said) { kk.err = ''; try { await quick(fn()); if (said) U.toast(said); return true; } catch (e) { U.toast(e && e.code === 'permission-denied' ? 'That did not save. Type the HR key again.' : 'That did not save. Try again.'); return false; } }
+  async function save(fn, said) { try { await quick(fn()); if (said) U.toast(said); return true; } catch (e) { U.toast(e && e.code === 'permission-denied' ? 'That did not save. Type the HR key again.' : 'That did not save. Try again.'); return false; } }
   function newDoor(kind, team) { var k = K.make(kind); return net.set('doors/' + k, { kind: kind, team: team || '', at: now() }).then(function () { return k; }); }
   /* a new key in the place of the old one. Open apps notice, because app/keys says which key changed */
   async function rotate(kind, team) {
-    var k = K.make(kind), b = FS.writeBatch(db), f = only([[['at', kind === 'team' ? team : '*' + kind], Date.now()]]); b.set(at('doors/' + k), { kind: kind, team: team || '', at: now() });
+    var k = K.make(kind), b = FS.writeBatch(db), f = only([[['at', kind === 'team' ? team : '*link'], Date.now()]]); b.set(at('doors/' + k), { kind: kind, team: team || '', at: now() });
     doors(kind, team).slice(0, 4).forEach(function (x) { b.delete(at('doors/' + x)); }); b.set(at('app/keys'), f.data, { mergeFields: f.only }); await b.commit(); return k;
   }
   X.kshow = function (b) { kk.see[b.dataset.id] = !kk.see[b.dataset.id]; A.paint(); };
@@ -284,18 +309,21 @@
     await save(function () { return Promise.all(L.map(function (d) { return newDoor('team', d.id); }).concat(doors('link').length ? [] : [newDoor('link')])); }, plural(L.length, 'key') + ' made. Send each department its message'); kk.busy = false; A.paint();
   };
   X.kcopy = function (b) { var d = A.dept(b.dataset.id), k = doors('team', d.id)[0]; if (k) copy(letter(d, k), 'Copied. Send it to ' + d.name + ' only'); };
-  X.knew = function (b) { var d = A.dept(b.dataset.id), n = used('team', doors('team', d.id)).n; st.modal = { t: 'confirm', title: 'Make a new key for ' + d.name + '?', text: 'The old key stops working at once' + (n ? ', and ' + plural(n, 'device has', 'devices have') + ' to type the new one' : '') + '. The list and the trips stay.', act: 'knewyes', yes: 'Make a new key', id: d.id }; A.paint(); };
+  X.knew = function (b) { var d = A.dept(b.dataset.id), n = usedBy(d.id).n; st.modal = { t: 'confirm', title: 'Make a new key for ' + d.name + '?', text: 'The old key stops working at once' + (n ? ', and ' + plural(n, 'device has', 'devices have') + ' to type the new one' : '') + '. The list and the trips stay.', act: 'knewyes', yes: 'Make a new key', id: d.id }; A.paint(); };
   X.knewyes = async function (b) { var id = b.dataset.id, k; st.modal = null; A.paint(); if (await save(async function () { k = await rotate('team', id); }, 'New key made. Send it to ' + A.dept(id).name)) { kk.see[k] = true; A.paint(); } };
-  X.kdrop = function (b) { var k = b.dataset.id, t = kk.doors[k].team, f = only([[['at', t], Date.now()]]); save(function () { var w = FS.writeBatch(db); w.delete(at('doors/' + k)); w.set(at('app/keys'), f.data, { mergeFields: f.only }); return w.commit(); }, 'Key removed'); };
+  X.kdrop = function (b) { var k = b.dataset.id, t = kk.team[k].team, f = only([[['at', t], Date.now()]]); save(function () { var w = FS.writeBatch(db); w.delete(at('doors/' + k)); w.set(at('app/keys'), f.data, { mergeFields: f.only }); return w.commit(); }, 'Key removed'); };
   X.klink = async function () { var k = doors('link')[0]; if (!k && !await save(async function () { k = await newDoor('link'); })) return; copy(K.link(HOME, k), 'App link copied'); };
   X.klinknew = function () { st.modal = { t: 'confirm', title: 'Make a new app link?', text: 'The old link stops working at once. People with an access key notice nothing.', act: 'klinkyes', yes: 'Make a new link' }; A.paint(); };
   X.klinkyes = async function () { var k; st.modal = null; A.paint(); if (await save(async function () { k = await rotate('link'); })) copy(K.link(HOME, k), 'New app link copied'); };
-  /* the HR key: the new one is saved and shown first. Only then does the old one stop */
-  X.khr = async function () { var k; if (!await save(async function () { k = await newDoor('hr'); })) return; var m = st.modal = { t: 'cloud-hr', k: k, leave: function () { if (!m.done) net.del('doors/' + k).catch(function () { /* it opens nothing nobody knows */ }); } }; A.paint(); };
+  /* the HR key: the new one is shown first. It only starts to work, and the old one only stops, once someone has saved it */
+  X.khr = function () { st.modal = { t: 'cloud-hr', k: K.make('hr') }; A.paint(); };
   X.khrcopy = function () { copy(K.show(st.modal.k), 'Copied. Save it somewhere safe'); };
   X.khryes = async function () {
-    var m = st.modal, old = doors('hr').filter(function (k) { return k !== m.k; }); if (m.busy) return; m.busy = true; m.err = ''; A.paint();
-    try { await use(m.k); m.done = true; await quick(retire(old)); st.modal = null; watch(); U.toast('The old HR key no longer works'); } catch (e) { m.busy = false; m.err = say(e); } A.paint();
+    var m = st.modal; if (m.busy) return; m.busy = true; m.err = ''; ended = true; A.paint(); // the lines to the database close for a moment, with the old key
+    try { await newHr(m.k); await use(m.k); again('The old HR key no longer works', '#setup'); } catch (e) {
+      if (e && e.code === 'offline') { m.busy = ended = false; m.err = OFF; A.paint(); return; } // nothing was sent
+      again('The HR key is still the same. Try again in a moment.', '#setup'); // a lost answer, or someone in HR was faster. If there is a new key, starting again finds out and asks for it
+    }
   };
 
   /* ---------- the company's setup, as a file ---------- */

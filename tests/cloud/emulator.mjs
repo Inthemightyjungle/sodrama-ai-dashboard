@@ -13,8 +13,8 @@ function put(db, p, d) {
   for (const k in d) if (k === 'items' && d[k]) for (const i in d.items) one(['items', i], d.items[i]); else one(k.split('.'), d[k]);
   return F.setDoc(F.doc(db, p), data, { mergeFields: only });
 }
-const DO = { get: (db, p) => F.getDocFromServer(F.doc(db, p)), list: (db, p) => F.getDocsFromServer(p.startsWith('*/') ? F.collectionGroup(db, p.slice(2)) : F.collection(db, p)), set: (db, p, d) => F.setDoc(F.doc(db, p), plain(d)), put, del: (db, p) => F.deleteDoc(F.doc(db, p)),
-  batch: (db, p, L) => { const b = F.writeBatch(db); for (const [op, at, d] of L) if (op === 'del') b.delete(F.doc(db, at)); else b.set(F.doc(db, at), plain(d)); return b.commit(); } };
+const DO = { get: (db, p) => F.getDocFromServer(F.doc(db, p)), list: (db, p) => { const [at, kind] = p.split('?'), c = at.startsWith('*/') ? F.collectionGroup(db, at.slice(2)) : F.collection(db, at); return F.getDocsFromServer(kind ? F.query(c, F.where('kind', '==', kind)) : c); }, set: (db, p, d) => F.setDoc(F.doc(db, p), plain(d)), put, del: (db, p) => F.deleteDoc(F.doc(db, p)),
+  batch: (db, p, L) => { const b = F.writeBatch(db); for (const [op, at, d] of L) if (op === 'del') b.delete(F.doc(db, at)); else if (op === 'put') b.set(F.doc(db, at), plain(d), { mergeFields: Object.keys(d) }); else b.set(F.doc(db, at), plain(d)); return b.commit(); } };
 const db = {}; let ok = 0, bad = 0, dirty = true;
 for (const [name, w, op, p, d, want] of CASES) {
   if (dirty) { await seed(); dirty = false; } const id = w ? w.uid : ''; db[id] = db[id] || (w ? env.authenticatedContext(w.uid) : env.unauthenticatedContext()).firestore();

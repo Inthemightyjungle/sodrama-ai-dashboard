@@ -24,14 +24,21 @@ function write(auth, L) { // all of them or none
   const no = after.find(x => !x.ok) || (L.length > 1 && looks > 20 && { w: { op: 'too much at once,', path: looks + ' lookups' } }); if (no) { log.push('denied ' + no.w.op + ' ' + no.w.path + ' ' + (auth ? auth.uid : 'nobody')); return false; } // Google allows a rule 10 lookups, and a batch 20
   for (const x of after) { if (x.next === null) delete docs[x.w.path]; else docs[x.w.path] = store(x.next); } tell(after.map(x => x.w.path)); return true;
 }
-function list(auth, p) { if (!ask({ op: 'list', path: p, auth }, read).yes) { log.push('denied list ' + p + ' ' + (auth ? auth.uid : 'nobody')); return null; } const last = p.split('/').pop(), group = p.startsWith('*/'), out = {}; for (const k in docs) { const s = k.split('/'); if (group ? s[s.length - 2] === last : s.slice(0, -1).join('/') === p) out[k] = docs[k]; } return out; }
+function list(auth, q) { const [p, kind] = q.split('?'); if (!ask({ op: 'list', path: q, auth }, read).yes) { log.push('denied list ' + p + ' ' + (auth ? auth.uid : 'nobody')); return null; } const last = p.split('/').pop(), group = p.startsWith('*/'), out = {}; for (const k in docs) { const s = k.split('/'); if ((group ? s[s.length - 2] === last : s.slice(0, -1).join('/') === p) && (!kind || docs[k].kind === kind)) out[k] = docs[k]; } return out; }
+/* the plain requests that carry keys: Google's own format on the way in and out */
+const un = v => { const [k, x] = Object.entries(v)[0]; return k === 'mapValue' ? Object.fromEntries(Object.entries(x.fields || {}).map(([a, b]) => [a, un(b)])) : k === 'integerValue' ? +x : x; };
+const en = v => v && typeof v === 'object' ? '__ts' in v ? { timestampValue: new Date(v.__ts).toISOString() } : { mapValue: { fields: Object.fromEntries(Object.entries(v).map(([k, x]) => [k, en(x)])) } } : typeof v === 'number' ? { integerValue: String(v) } : typeof v === 'boolean' ? { booleanValue: v } : { stringValue: v };
+const rel = n => n.split('/documents/')[1], REST = {
+  batchGet(a, q) { const out = q.documents.map(n => { const p = rel(n); if (!ask({ op: 'get', path: p, auth: a }, read).yes) { log.push('denied get ' + p.split('/')[0] + ' ' + (a ? a.uid : 'nobody')); return null; } return docs[p] ? { found: { name: n, fields: en(docs[p]).mapValue.fields } } : { missing: n }; }); return out.includes(null) ? null : out; },
+  commit(a, q) { return write(a, q.writes.map(w => { if (w.delete) return { op: 'del', path: rel(w.delete) }; const data = un({ mapValue: { fields: w.update.fields } }); for (const t of w.updateTransforms || []) { const f = t.fieldPath.split('.'); let o = data; for (const k of f.slice(0, -1)) o = o[k]; o[f[f.length - 1]] = { __op: 'time' }; } return { op: 'set', path: rel(w.update.name), data, fields: w.updateMask && w.updateMask.fieldPaths.map(f => f.split('.')) }; })) ? {} : null; }
+};
 function tell(paths) { const m = 'data: ' + JSON.stringify(paths) + '\n\n'; for (const r of live) r.write(m); }
 const fail = m => ({ error: m }), AUTH = { anon() { const uid = id(); people[uid] = 1; return { uid, token: pack({ uid, n: id() }) }; } }; // a new device
 const ADMIN = {
   reset() { reset(); tell(['*']); return {}; }, put(q) { for (const k in q.docs) { if (q.docs[k] === null) delete docs[k]; else docs[k] = store(q.docs[k]); } tell(Object.keys(q.docs)); return {}; }, docs() { return docs; }, devices() { return Object.keys(people); }, log() { return log; }, slow(q) { slow = q.ms || 0; return {}; }, full(q) { full = !!q.on; return {}; }, forget() { people = {}; return {}; }
 };
 http.createServer((req, res) => {
-  const u = new URL(req.url, 'http://x'), send = (code, body, type) => { res.writeHead(code, { ...HEAD, 'Content-Type': type || 'application/json', 'Cache-Control': 'no-store' }); res.end(body); };
+  const u = new URL(req.url, 'http://' + req.headers.host), send = (code, body, type) => { res.writeHead(code, { ...HEAD, 'Content-Type': type || 'application/json', 'Cache-Control': 'no-store' }); res.end(body); };
   if (u.pathname === '/__fake/events') { res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store' }); res.write(': hi\n\n'); live.add(res); req.on('close', () => live.delete(res)); return; }
   if (u.pathname.startsWith('/__fake/')) {
     let t = ''; req.on('data', d => { t += d; }); req.on('end', () => {
@@ -41,8 +48,9 @@ http.createServer((req, res) => {
       setTimeout(() => send(200, JSON.stringify(r)), k === 'db' ? slow : 0);
     }); return;
   }
+  const verb = /\/documents:(batchGet|commit)$/.exec(u.pathname); if (verb) { let t = ''; req.on('data', d => { t += d; }); req.on('end', () => { const r = full ? null : REST[verb[1]](who((req.headers.authorization || '').slice(7)), JSON.parse(t)); setTimeout(() => send(r ? 200 : full ? 429 : 403, JSON.stringify(r || {})), slow); }); return; }
   let f = decodeURIComponent(u.pathname); if (f.endsWith('/')) f += 'index.html';
-  if (f === '/js/where.js') { send(200, 'window.TRAVEL_SCAN_CLOUD = ' + JSON.stringify({ projectId: 'demo-travel', apiKey: 'fake', authDomain: 'demo-travel.firebaseapp.com', appId: '1:1:web:1' }) + ';\n', TYPE.js); return; }
+  if (f === '/js/where.js') { send(200, 'window.TRAVEL_SCAN_CLOUD = ' + JSON.stringify({ projectId: 'demo-travel', apiKey: 'fake', authDomain: 'demo-travel.firebaseapp.com', appId: '1:1:web:1', emulator: { auth: '', db: [u.hostname, PORT] } }) + ';\n', TYPE.js); return; }
   const m = /^\/vendor\/firebase-[\d.]+\/(firebase-[a-z]+\.js)$/.exec(f), file = m ? path.join(SDK, m[1]) : path.join(APP, f); if (!file.startsWith(APP) && !m) { send(404, 'no'); return; }
   fs.readFile(file, (e, b) => e ? send(404, 'not found', 'text/plain') : send(200, b, TYPE[file.split('.').pop()] || 'application/octet-stream'));
 }).listen(PORT, () => console.log('fake Firebase on http://localhost:' + PORT));

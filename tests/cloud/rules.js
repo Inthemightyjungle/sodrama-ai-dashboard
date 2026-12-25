@@ -108,13 +108,13 @@ function fit(pat, seg) { // every way a pattern can fit the start of a path
 const KIND = { get: ['get', 'read'], list: ['list', 'read'], create: ['create', 'write'], update: ['update', 'write'], delete: ['delete', 'write'] };
 
 /* ask({ op, path, auth, next, now }): may this device do it? read(path) gives a stored document or null, after(path) what is there once the whole batch is through.
-   For op "list", path is a collection, and "*" + "/name" means every collection of that name */
+   For op "list", path is a collection, "*" + "/name" means every collection of that name, and "name?x" asks only for documents with kind x */
 function load(src, tweak) { // tweak(tree) can break a rule on purpose, to see whether the tests notice
   const top = parse(src); if (tweak) tweak(top);
   return function ask(q, read, after) {
     after = after || (p => p === q.path && q.op !== 'get' ? (q.op === 'delete' ? null : q.next) : read(p));
-    const seg = ['databases', '(default)', 'documents'].concat(q.path.split('/')), now = q.now || new Time(Date.now()), old = q.op === 'list' ? null : read(q.path), reads = new Set(); if (q.op === 'list') seg.push('\u0000any');
-    const base = { request: { auth: q.auth || null, time: now, resource: q.next === undefined ? null : { data: q.next } }, resource: q.op === 'list' ? { data: {} } : old ? { data: old } : null }; let yes = false;
+    const cut = q.op === 'list' ? q.path.split('?') : [q.path], seg = ['databases', '(default)', 'documents'].concat(cut[0].split('/')), now = q.now || new Time(Date.now()), old = q.op === 'list' ? null : read(q.path), reads = new Set(); if (q.op === 'list') seg.push('\u0000any');
+    const base = { request: { auth: q.auth || null, time: now, resource: q.next === undefined ? null : { data: q.next } }, resource: q.op === 'list' ? { data: cut[1] ? { kind: cut[1] } : {} } : old ? { data: old } : null }; let yes = false;
     (function walk(b, rest, vars) {
       if (!rest.length) for (const a of b.allow) if (a.ops.some(o => KIND[q.op].includes(o))) { const v = Object.assign(Object.create(null), base, vars); if (run(a.e, { v, base: v, fns: b.fns, read, after, reads }) === true) yes = true; }
       for (const s of b.subs) { const f = fit(s.path, rest); if (f && (f.rest.length === 0 || s.subs.length)) walk(s, f.rest, { ...vars, ...f.v }); }

@@ -57,7 +57,9 @@ curl -fsS "https://$ID.web.app/js/where.js" | grep -q "\"$ID\"" && echo "online"
 step "6 of 6. The link that makes the HR key"
 DOCS="https://firestore.googleapis.com/v1/projects/$ID/databases/(default)/documents"; CODE=""
 doors() { api POST "$DOCS:runQuery" '{"structuredQuery":{"from":[{"collectionId":"doors"}],"where":{"fieldFilter":{"field":{"fieldPath":"kind"},"op":"EQUAL","value":{"stringValue":"'"$1"'"}}},"limit":1}}' | jq -er 'if type == "array" then [.[] | .document.name // empty | split("/") | last] | first // "none" else empty end'; }
-HAVE=$(doors hr); if [ -z "$HAVE" ]; then later "The start link: the database did not answer. Run this again."
+# app/keys holds the number of the HR key that counts. It is only made when it is not there yet
+if ! make "$DOCS/app/keys" .fields.hr.integerValue "$DOCS/app?documentId=keys" '{"fields":{"at":{"mapValue":{}},"hr":{"integerValue":"0"}}}'; then HAVE=""; else HAVE=$(doors hr); fi
+if [ -z "$HAVE" ]; then later "The start link: the database did not answer. Run this again."
 elif [ "$HAVE" != none ] && [ -z "${NEWKEY:-}" ]; then echo "HR has its key already. If it is lost, run: NEWKEY=1 bash ts/tools/go-live.sh"
 else
   CODE=$(doors start) # a start link that nobody has used yet

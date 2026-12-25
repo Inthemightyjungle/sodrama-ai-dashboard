@@ -5,11 +5,14 @@ rules_version = '2';
 // and what that device may open depends on the keys that were typed on it.
 //
 //   doors/{key}       what a key opens: { kind, team, at }. kind "team": one department. "hr": the HR desk and Setup.
-//                     "link": what the app link carries, for people without a key. "start": makes the first HR key, once
+//                     "link": what the app link carries, for people without a key. "start": makes one HR key, once.
+//                     An HR key has a number as well: { gen }. Nobody can read an HR key back, not even HR
 //   passes/{device}   the keys typed on a device: { link: { k }, start: { k }, team: { k, n, p, at }, desk: { k, n, p, at } }.
-//                     p proves that the key was typed just then: sha256("key:n"), with a new n every time
+//                     p proves that the key was typed just then: sha256("key:n"), with a new n every time. Nobody can read these
+//   seen/{device}     for HR's count of devices: { team, hr, at }. No key in it
 //   app/setup         the company's teams, goals and rates, as text: { j, at }.  app/config: HR's later changes to them
-//   app/keys          when each key was last replaced: { at: { team: ms } }, so an open app knows it has to look again
+//   app/keys          { at: { team: ms }, hr }. at: when each key was last replaced, so an open app knows it has to look again.
+//                     hr: the number of the HR key that counts. Every new HR key raises it, and that ends the one before
 //   past/{id}         trips already taken.  feedback/{device}: that device's star ratings: { items }
 //   teams/{team}/lists/{year}, drafts/{trip}, notes/focus    what a department is planning. Only its own key opens these
 //   teams/{team}/trips/{id}      what it sent to HR. temp: true when the key was not typed again
@@ -26,6 +29,7 @@ service cloud.firestore {
     function device() { return request.auth != null; }
     function pass() { return get(/databases/$(database)/documents/passes/$(request.auth.uid)).data; }
     function door(k) { return get(/databases/$(database)/documents/doors/$(k)).data; }
+    function keys() { return get(/databases/$(database)/documents/app/keys).data; }
 
     // Someone without a pass, or whose key was replaced, falls over the first get() below, and that means no.
     // a department's key, whenever it was typed on this device
@@ -33,22 +37,28 @@ service cloud.firestore {
     function withKey(t) { return staff() && door(pass().team.k).team == t; }
     // the same key, typed in the last ten minutes. Sending a trip needs this
     function fresh() { return pass().team.at > request.time - duration.value(10, 'm'); }
-    // HR's key. It has to be typed again after twelve hours
-    function hr() { return door(pass().desk.k).kind == 'hr' && pass().desk.at > request.time - duration.value(12, 'h'); }
+    // the HR key with the newest number. It has to be typed again after twelve hours
+    function hr() { return door(pass().desk.k).gen == keys().hr && pass().desk.at > request.time - duration.value(12, 'h'); }
     // the app link, for looking around and for sending something as Temp
     function linked() { return door(pass().link.k).kind == 'link'; }
     function starter() { return door(pass().start.k).kind == 'start'; }
+    function usedUp() { return !existsAfter(/databases/$(database)/documents/doors/$(pass().start.k)); }
     function inside() { return linked() || staff() || hr(); }
 
     match /doors/{key} {
-      function plain() { return next().keys().hasOnly(['kind', 'team', 'at']) && next().at == request.time && key.matches('^[A-Z0-9]{12,20}$'); }
-      function forTeam() { return next().kind == 'team' && text(next().team, 60) && next().team.size() > 0; }
-      function forAll() { return next().kind in ['hr', 'link'] && next().team == ''; }
-      function first() { return next().kind == 'hr' && next().team == '' && starter() && !existsAfter(/databases/$(database)/documents/doors/$(pass().start.k)); }
+      function plain() { return next().at == request.time && key.matches('^[A-Z0-9]{12,20}$'); }
+      function forTeam() { return next().keys().hasOnly(['kind', 'team', 'at']) && next().kind == 'team' && text(next().team, 60) && next().team.size() > 0; }
+      function forAll() { return next().keys().hasOnly(['kind', 'team', 'at']) && next().kind == 'link' && next().team == ''; }
+      // An HR key is only made together with the next number in app/keys, so the one before it ends in the same step.
+      // Who may raise that number is decided there: HR, or the start link as it is used up
+      function forHr() {
+        let raised = getAfter(/databases/$(database)/documents/app/keys).data.hr;
+        return next().keys().hasOnly(['kind', 'team', 'gen', 'at']) && next().kind == 'hr' && next().team == '' && next().gen == raised && raised == keys().hr + 1;
+      }
       allow get: if device(); // to ask about a key, someone has to know it
-      allow list: if hr();
-      allow create: if plain() && ((hr() && (forTeam() || forAll())) || first());
-      allow delete: if (hr() && resource.data.kind != 'start' && key != pass().desk.k) || (starter() && key == pass().start.k);
+      allow list: if hr() && resource.data.kind in ['team', 'link'];
+      allow create: if plain() && ((hr() && (forTeam() || forAll())) || forHr());
+      allow delete: if (hr() && resource.data.kind in ['team', 'link']) || (starter() && key == pass().start.k);
     }
 
     match /passes/{uid} {
@@ -61,16 +71,29 @@ service cloud.firestore {
           && (!had(f) || now(f).n != resource.data[f].n) && now(f).p == hashing.sha256(now(f).k + ':' + now(f).n).toHexString().lower());
       }
       allow create, update: if uid == request.auth.uid && next().keys().hasOnly(['link', 'start', 'team', 'desk'])
-        && code('link', 'link') && code('start', 'start') && typed('team', 'team') && typed('desk', 'hr');
+        && code('link', 'link') && code('start', 'start') && typed('team', 'team') && typed('desk', 'hr')
+        && (same('desk') || door(now('desk').k).gen == keys().hr); // an HR key that was replaced is not taken any more
       allow delete: if uid == request.auth.uid;
-      allow list: if hr(); // to count how many devices use a key. A device never reads its own pass back
+    }
+
+    match /seen/{uid} {
+      allow list: if hr();
+      allow create, update: if uid == request.auth.uid && inside() && next().keys().hasOnly(['team', 'hr', 'at']) && next().at == request.time
+        && (next().team == '' || withKey(next().team)) && (next().hr == false || hr());
+      allow delete: if uid == request.auth.uid;
     }
 
     match /app/{part} {
-      allow get: if part in ['setup', 'config', 'keys'] && inside();
-      allow create, update: if hr() && ((part in ['setup', 'config'] && next().keys().hasOnly(['j', 'at']) && text(next().j, 500000) && next().at is number)
-        || (part == 'keys' && next().keys().hasOnly(['at']) && next().at is map && next().at.size() <= 300));
+      allow get: if part in ['setup', 'config'] && inside();
+      allow create, update: if hr() && part in ['setup', 'config'] && next().keys().hasOnly(['j', 'at']) && text(next().j, 500000) && next().at is number;
       allow delete: if part == 'config' && hr();
+    }
+
+    match /app/keys {
+      function raised() { return next().hr == resource.data.hr + 1; }
+      allow get: if inside() || starter();
+      allow update: if next().keys().hasOnly(['at', 'hr'])
+        && ((hr() && (next().hr == resource.data.hr || raised()) && next().at is map && next().at.size() <= 300) || (starter() && usedUp() && raised() && next().at == resource.data.at));
     }
 
     match /past/{id} {

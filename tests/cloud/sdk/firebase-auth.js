@@ -1,7 +1,7 @@
 /* test stand-in: see ../fake.js. Each device gets a random number, and keeps it */
 import { call } from './firebase-app.js';
 const KEY = 'fake-auth', subs = []; let now = null, ready;
-const user = s => ({ uid: s.uid, isAnonymous: true, token: s.token }), kept = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+const user = s => ({ uid: s.uid, isAnonymous: true, token: s.token, getIdToken: async () => s.token }), kept = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
 function set(auth, s) { now = s ? user(s) : null; auth.currentUser = now; auth.app.user = now; if (s) localStorage.setItem(KEY, JSON.stringify(s)); else localStorage.removeItem(KEY); subs.forEach(f => f(now)); }
 export const indexedDBLocalPersistence = {}, browserLocalPersistence = {};
 export function initializeAuth(app) {
