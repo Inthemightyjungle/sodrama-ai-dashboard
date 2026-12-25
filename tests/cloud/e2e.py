@@ -121,9 +121,10 @@ def until(g, js, t=9, why=''):
         except Exception: pass
         time.sleep(.07)
     return False
+# (cleardot: offline, Google's library tries to reach google.com, and the page's own policy blocks that)
 def page(b, w=1360, h=860, **k):
     c = b.new_context(viewport={'width': w, 'height': h}, service_workers='block', accept_downloads=True, reduced_motion='reduce', **k); g = c.new_page()
-    g.on('console', lambda m: errs.append(m.text[:300]) if m.type == 'error' and not re.search(r'ERR_|status of 40|WebChannel|Could not reach|400 \(Bad', m.text) else None); g.on('pageerror', lambda e: errs.append('PAGE ' + str(e)[:400])); g.goto(BASE); g.wait_for_selector('.gc h1, .bar', timeout=15000); return g
+    g.on('console', lambda m: errs.append(m.text[:300]) if m.type == 'error' and not re.search(r'ERR_|status of 40|WebChannel|Could not reach|400 \(Bad|cleardot', m.text) else None); g.on('pageerror', lambda e: errs.append('PAGE ' + str(e)[:400])); g.goto(BASE); g.wait_for_selector('.gc h1, .bar', timeout=15000); return g
 def enter(g, mail, pw=PW): g.wait_for_selector('[data-form=signin]'); g.fill('#g-email', mail); g.fill('#g-pass', pw); g.click('.gate [type=submit]')
 def inside(b, mail, **k): g = page(b, **k); enter(g, mail); g.wait_for_selector('.bar', timeout=15000); until(g, 'TS.store.S.known && TS.store.S.ready'); g.wait_for_timeout(120); return g
 def h1(g): return g.locator('h1').first.inner_text()
