@@ -96,7 +96,7 @@
   /* ---------- where it happens: the event's own venue, or the usual one for that city ---------- */
   var SPOT = [[/new international expo|sniec/i, 'sniec'], [/national exhibition and convention|necc|hongqiao/i, 'necc'], [/makuhari/i, 'mak'], [/excel\b/i, 'excel'], [/olympia/i, 'oly'], [/business design/i, 'bdc'], [/shoreditch/i, 'shoreditch'], [/bitec/i, 'bitec'], [/impact/i, 'impact'], [/mandalay/i, 'mandalay'], [/venetian/i, 'venetian'], [/mgm grand/i, 'mgm']];
   var CITYV = { 'Shanghai': 'expo', 'Hangzhou': 'hz', 'Beijing': 'bj', 'Guangzhou': 'gz', 'Hong Kong': 'hk', 'Taipei': 'tpe', 'Tokyo': 'tif', 'Chiba': 'mak', 'Yokohama': 'yok', 'Seoul': 'sel', 'Busan': 'pus', 'Bangkok': 'bkk', 'Kuala Lumpur': 'kl', 'Sydney': 'syd', 'London': 'oly', 'Amsterdam': 'ams',
-    'Rotterdam': 'rtm', 'Brussels': 'bru', 'Cologne': 'cgn', 'Paris': 'par', 'Cannes': 'can', 'Barcelona': 'bcn', 'Lisbon': 'lis', 'Las Vegas': 'lvcc', 'Long Beach': 'lbc', 'San Jose': 'sj', 'San Francisco': 'sf', 'Chicago': 'chi', 'Austin': 'aus', 'Orlando': 'orl', 'New Orleans': 'nola', 'Anaheim': 'ana' };
+    'Rotterdam': 'rtm', 'Brussels': 'bru', 'Cologne': 'cgn', 'Paris': 'par', 'Cannes': 'can', 'Barcelona': 'bcn', 'Lisbon': 'lis', 'Las Vegas': 'lvcc', 'Long Beach': 'lbc', 'San Jose': 'sj', 'San Francisco': 'sf', 'Chicago': 'chi', 'Seattle': 'sea', 'Austin': 'aus', 'Orlando': 'orl', 'New Orleans': 'nola', 'Anaheim': 'ana' };
   function venueOf(ev) {
     if (!D.VENUE) return null; var k = ev.v, sure = !!(ev.venue && ev.venue !== ev.city && !/announced|area$/i.test(ev.venue));
     if (!k) { for (var i = 0; i < SPOT.length && !k; i++) if (SPOT[i][0].test(ev.venue || '')) k = SPOT[i][1]; if (k && D.CITY[ev.city] && CITYV[ev.city] == null) k = null; if (!k) { k = CITYV[ev.city]; sure = false; } }
@@ -104,7 +104,7 @@
     return { key: k, area: V[0], name: sure ? V[1] : ev.city, lat: V[2], lon: V[3], sure: sure };
   }
   /* airport to hotel, in minutes */
-  var XFER = { lv: 20, gz: 55, lbc: 45, chi: 50, sj: 55, rtm: 60, sniec: 45, expo: 55, necc: 75, tpe: 55, ams: 20, mak: 50, hz: 40, bkk: 45, bru: 30, tif: 70, oly: 45, hk: 45, aus: 20, cgn: 85, pus: 45, sf: 30, bj: 40, orl: 20, kl: 55, nola: 25, bcn: 20, excel: 75, sel: 70, syd: 25, can: 45, ana: 55, lis: 15, par: 60, bitec: 35, impact: 45, ldn: 65, yok: 45 };
+  var XFER = { lv: 20, gz: 55, lbc: 45, chi: 50, sj: 55, rtm: 60, sniec: 45, expo: 55, necc: 75, tpe: 55, ams: 20, mak: 50, hz: 40, bkk: 45, bru: 30, tif: 70, oly: 45, hk: 45, aus: 20, cgn: 85, pus: 45, sf: 30, bj: 40, orl: 20, sea: 30, kl: 55, nola: 25, bcn: 20, excel: 75, sel: 70, syd: 25, can: 45, ana: 55, lis: 15, par: 60, bitec: 35, impact: 45, ldn: 65, yok: 45 };
   /* local taxi rates: currency, flag fall, km included, per km, per minute, least you pay */
   var TAXI = { 'China': ['CNY', 16, 3, 2.9, .4, 16], 'Hong Kong': ['HKD', 29, 2, 10.5, 1, 29], 'Taiwan': ['TWD', 85, 1.25, 25, 3, 85], 'Japan': ['JPY', 500, 1.1, 400, 20, 500], 'South Korea': ['KRW', 4800, 1.6, 800, 150, 4800], 'Thailand': ['THB', 35, 1, 7.5, 3, 60], 'Malaysia': ['MYR', 6, 1, 1.9, .3, 8], 'Australia': ['AUD', 5, 0, 2.8, .6, 10],
     'United Kingdom': ['GBP', 4.4, .2, 3, .3, 7], 'Netherlands': ['EUR', 4.3, 0, 3.2, .52, 10], 'Belgium': ['EUR', 2.6, 0, 2.4, .6, 8], 'Germany': ['EUR', 5, 0, 2.7, .4, 9], 'France': ['EUR', 3.2, 0, 2.2, .5, 8], 'Spain': ['EUR', 2.75, 0, 1.5, .4, 7], 'Portugal': ['EUR', 3.5, 0, .9, .25, 5], 'United States': ['USD', 5, 0, 2.3, .55, 9] };

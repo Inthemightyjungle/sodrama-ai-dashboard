@@ -9,6 +9,7 @@
   /* ---------- cities added ---------- */
   var C = D.CITY;
   C['Orlando'] = { country: 'United States', iata: 'ORL', img: 'orlando', fl: 2050, b: 'est', hotel: 260, hb: 'est', air: 110, ab: 'est' };
+  C['Seattle'] = { country: 'United States', iata: 'SEA', fl: 1650, b: 'est', hotel: 270, hb: 'est', air: 130, ab: 'est' };
   C['New Orleans'] = { country: 'United States', iata: 'MSY', img: 'neworleans', fl: 2100, b: 'est', hotel: 230, hb: 'est', air: 110, ab: 'est' };
   C['Anaheim'] = { country: 'United States', iata: 'LAX', img: 'anaheim', fl: 1500, b: 'est', hotel: 260, hb: 'est', air: 190, ab: 'est' };
   C['Lisbon'] = { country: 'Portugal', iata: 'LIS', img: 'lisbon', hotel: 230, hb: 'est', air: 50, ab: 'est' };
@@ -266,6 +267,10 @@
   ];
   var have = {}; D.EVENTS.forEach(function (e) { have[e.id] = 1; });
   NEW.forEach(function (e) { if (!have[e.id]) D.EVENTS.push(e); });
+
+  /* the words a web search understands best, for each topic */
+  D.SEEK = { genai: 'generative AI media', agents: 'AI agents automation', vp: 'virtual production LED', mocap: 'motion capture animation', rt3d: 'real-time 3D Unreal', xr: 'XR VR AR', games: 'games industry', film: 'film post-production VFX', broadcast: 'broadcast streaming technology', audio: 'pro audio radio podcast',
+    live: 'live entertainment stage technology', music: 'music industry', content: 'TV film content market', social: 'social media creator', marketing: 'brand marketing advertising', events: 'experiential event industry', defence: 'defence security', cloud: 'cloud data centre', cyber: 'cybersecurity', data: 'data analytics', finance: 'finance accounting CFO', hr: 'HR talent', learning: 'corporate learning training', business: 'business development sales', strategy: 'media trends strategy' };
 
   /* live finds that are now built in, so they do not show twice */
   D.ALIAS = [[/computex/i, 'computex'], [/gamescom(?! asia| latam)/i, 'gamescom'], [/g-?star/i, 'gstar'], [/web summit(?! vancouver| rio| qatar)/i, 'websummit'], [/cannes lions/i, 'lions']];

@@ -1,7 +1,7 @@
 /* Travel Scanner: storage.
    In Claude, everything is saved in this page's own database:
      config/app       departments, rates, goals, weights (HR writes, everyone reads)
-     events, quotes, scans   what live searches found (shared)
+     events, quotes, scans   what searches found, what changed since, and when each was last looked at (shared)
      requests/<id>    one document per person. Only that person and HR can read it
      decisions/<id>   HR's answer to each request
      past/<id>        trips already taken: event, dates, departments and headcount. No names (HR writes)
@@ -31,7 +31,7 @@
   var TS = root.TS, D = TS.data, H = TS.share, K = TS.keys;
   function LS() { return TS.lsKey || 'travel-scan.' + (D.ORG.id || 'sample'); } // the sample and a real company never share a drawer
   var S = { ready: false, mode: 'local', uid: 'me', admin: false, canWrite: true, late: false, cfg: clone(D.CONFIG), hasCfg: false,
-    found: {}, quotes: {}, scans: {}, mine: {}, all: {}, decisions: {}, drafts: {}, prefs: {}, past: {}, fb: {}, known: false, hosted: false, solo: false, cloud: false, guest: false, temp: [], offline: false, unsaved: false, full: false, gotFound: false, me: {}, focus: {}, lists: {}, pid: '', sent: {}, gone: {}, own: {}, desk: {}, off: {}, cfgAt: 0, pastAt: 0, demo: 0, rev: '' };
+    found: {}, quotes: {}, scans: {}, mine: {}, all: {}, decisions: {}, drafts: {}, prefs: {}, past: {}, fb: {}, known: false, hosted: false, solo: false, cloud: false, guest: false, temp: [], offline: false, unsaved: false, full: false, gotFound: false, gotScans: false, me: {}, focus: {}, lists: {}, pid: '', sent: {}, gone: {}, own: {}, desk: {}, off: {}, cfgAt: 0, pastAt: 0, demo: 0, rev: '' };
   var db = null, subs = [], queue = {}, flying = {}, draftT, seen = 0, met, known = new Promise(function (ok) { met = ok; });
 
   function clone(x) { return JSON.parse(JSON.stringify(x)); }
@@ -47,7 +47,7 @@
       if (S.hosted) { if (!S.known || (!S.uid && readLS().who)) return; o.who = S.uid || ''; }
       else if (S.guest) o.rev = S.rev = Math.random().toString(36).slice(2);
       else if (!S.cloud) {
-        ['pid', 'mine', 'sent', 'gone', 'own', 'desk', 'off', 'decisions', 'found', 'cfgAt', 'pastAt'].forEach(function (k) { o[k] = S[k]; });
+        ['pid', 'mine', 'sent', 'gone', 'own', 'desk', 'off', 'decisions', 'found', 'scans', 'cfgAt', 'pastAt'].forEach(function (k) { o[k] = S[k]; });
         o.cfg = S.hasCfg ? S.cfg : null; o.past = S.pastAt ? S.past : null; o.demo = S.demo; o.rev = S.rev = Math.random().toString(36).slice(2);
       }
       root.localStorage.setItem(LS(), JSON.stringify(o)); S.full = false;
@@ -89,7 +89,7 @@
     var got = await Promise.all([useSoon('db'), useSoon('user')]); db = got[0]; var user = got[1];
     var id = null, can = null;
     try { id = user && await user.id(); } catch (e) { id = null; }
-    S.uid = id; if (!db) { clearTimeout(slow); S.canWrite = false; S.ready = true; openMine(mineOf(id || '')); changed(); return; }
+    S.uid = id; if (!db) { clearTimeout(slow); S.canWrite = false; S.ready = S.gotScans = true; openMine(mineOf(id || '')); changed(); return; }
     S.mode = 'db';
     try { S.admin = !!(user && await user.canEdit()); } catch (e) { S.admin = false; }
     try { can = user && user.can ? await user.can('data.write') : null; } catch (e) { can = null; }
@@ -100,7 +100,7 @@
 
     db.doc('config/app').onSnapshot(function (s) { seen++; S.hasCfg = s.exists; S.cfg = mergeCfg(s.exists ? s.data() : null); settle(s); changed(); }, fail);
     [['events', 'found'], ['quotes', 'quotes'], ['scans', 'scans'], ['decisions', 'decisions'], ['past', 'past'], ['feedback', 'fb']].forEach(function (p) {
-      db.collection(p[0]).onSnapshot(function (q) { var o = {}; q.docs.forEach(function (d) { o[d.id] = d.data(); }); S[p[1]] = o; if (p[1] === 'found') S.gotFound = true; changed(); }, fail);
+      db.collection(p[0]).onSnapshot(function (q) { var o = {}; q.docs.forEach(function (d) { o[d.id] = d.data(); }); S[p[1]] = o; if (p[1] === 'found') S.gotFound = true; if (p[1] === 'scans') S.gotScans = true; changed(); }, fail);
     });
     if (S.admin) {
       db.collection('requests').onSnapshot(function (q) {
@@ -210,7 +210,7 @@
     S.solo = true; S.mode = 'local'; S.admin = !TS.link || !!TS.link.hr; S.gotFound = true;
     ['mine', 'sent', 'gone', 'own', 'desk', 'off', 'decisions'].forEach(function (k) { S[k] = l[k] && typeof l[k] === 'object' ? l[k] : {}; });
     S.pid = typeof l.pid === 'string' && l.pid ? l.pid : 'p' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); S.demo = l.demo || 0;
-    if (l.found) S.found = l.found; else { S.found = {}; (D.FOUND || []).forEach(function (e) { S.found[e.id] = clone(e); }); }
+    if (l.scans && typeof l.scans === 'object') S.scans = l.scans; if (l.found) S.found = l.found; else { S.found = {}; (D.FOUND || []).forEach(function (e) { S.found[e.id] = clone(e); }); }
     fresh(l); S.ready = true; S.rev = l.rev; openMine(l); changed();
     root.addEventListener('storage', function (e) { if (e.key === LS()) follow(); }); root.addEventListener('focus', follow); root.document.addEventListener('visibilitychange', follow);
   }
@@ -349,13 +349,23 @@
     var n = seen; await write('config/app', function () { return db.doc('config/app').delete(); });
     if (n === seen) { S.cfg = mergeCfg(null); S.hasCfg = false; changed(); }
   }
+  /* what searches found, and what changed about an event since. A change sits beside the event, under x-<event>-<year>, so it can be taken back */
   async function saveFound(list) {
-    for (var i = 0; i < list.length; i++) { S.found[list[i].id] = list[i]; if (db && S.canWrite) await put('events/' + list[i].id, list[i]).catch(function () {}); }
-    if (S.mode === 'local') writeLS(); changed();
+    for (var i = 0; i < list.length; i++) { putNow('found', list[i].id, list[i]); if (db && S.canWrite) await put('events/' + list[i].id, list[i]).catch(function () {}); }
+    if (S.mode === 'local') writeLS();
   }
-  async function removeFound(id) { delete S.found[id]; if (db) await write('events/' + id, function () { return db.doc('events/' + id).delete(); }); else writeLS(); changed(); }
+  async function removeFound(id) { putNow('found', id, null); if (db) await write('events/' + id, function () { return db.doc('events/' + id).delete(); }); else writeLS(); }
+  function fixId(id, fy) { return 'x-' + id + '-' + fy; }
+  async function saveFix(f) { var id = fixId(f.id, f.fy), v = S.found[id] ? TS.scan.stack(S.found[id], f) : f; putNow('found', id, v); if (db && S.canWrite) await put('events/' + id, v).catch(function () {}); else if (S.mode === 'local') writeLS(); }
+  function removeFix(id, fy) { return removeFound(fixId(id, fy)); }
+  /* the web version: one list for everyone (found.json), with new events, changes, and when each was last looked at */
+  function takeNews(j) {
+    var o = {}, all = function (L, key) { (Array.isArray(L) ? L : []).forEach(function (x) { if (x && typeof x.id === 'string') o[key(x)] = x; }); }; all(clone(D.FOUND || []), function (x) { return x.id; });
+    all(j.found, function (x) { return x.id; }); all(j.fix, function (x) { return fixId(x.id, x.fy); }); S.found = o; S.scans = j.scans && typeof j.scans === 'object' ? j.scans : {}; if (S.solo) writeLS(); changed();
+  }
   async function saveQuotes(id, q) { S.quotes[id] = q; if (db && S.canWrite) await put('quotes/' + id, q).catch(function () {}); changed(); }
-  async function saveScan(key, info) { S.scans[key] = info; if (db && S.canWrite) await put('scans/' + key, info).catch(function () {}); }
+  /* when something was last looked at. Shared, so it never says who or for which team */
+  async function saveScan(key, info) { putNow('scans', key, info); if (db && S.canWrite) await put('scans/' + key, info).catch(function () {}); }
 
   /* our own change shows at once; the shared copy follows */
   function putNow(kind, id, v) { var o = {}; for (var k in S[kind]) o[k] = S[kind][k]; if (v) o[id] = v; else delete o[id]; S[kind] = o; changed(); }
@@ -412,5 +422,5 @@
   }
 
   TS.store = { flush: flush, reload: reload, inFile: inFile, unsent: unsent, outbox: outbox, markSent: markSent, take: take, dropReq: dropReq, deskPart: deskPart, reply: reply, renew: renew, keepSolo: keepSolo, S: S, on: on, start: start, use: useSoon, savePrefs: savePrefs, saveMe: saveMe, draft: draft, saveDraft: saveDraft, list: list, saveList: saveList, saveRequest: saveRequest, removeRequest: removeRequest, makeReal: makeReal, accept: accept, refuse: refuse, decide: decide, saveConfig: saveConfig, resetConfig: resetConfig,
-    saveFound: saveFound, removeFound: removeFound, saveQuotes: saveQuotes, saveScan: saveScan, savePast: savePast, removePast: removePast, saveFocus: saveFocus, feedback: feedback, saveFeedback: saveFeedback, removeFeedback: removeFeedback, requests: requests, myRequests: myRequests, status: status, samples: samples, clearSamples: clearSamples, clone: clone };
+    saveFound: saveFound, removeFound: removeFound, saveFix: saveFix, removeFix: removeFix, takeNews: takeNews, saveQuotes: saveQuotes, saveScan: saveScan, savePast: savePast, removePast: removePast, saveFocus: saveFocus, feedback: feedback, saveFeedback: saveFeedback, removeFeedback: removeFeedback, requests: requests, myRequests: myRequests, status: status, samples: samples, clearSamples: clearSamples, clone: clone };
 })(window);

@@ -113,7 +113,7 @@
   function toast(msg, act, label) {
     var el = doc.getElementById('toast'); if (!el) return;
     el.textContent = msg; if (act) { var b = doc.createElement('button'); b.type = 'button'; b.setAttribute('data-act', act); b.textContent = label; el.appendChild(b); }
-    el.classList.toggle('do', !!act); el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(hush, act ? 8000 : 3600);
+    el.classList.toggle('do', !!act); el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(hush, act ? 8000 : Math.max(3600, msg.length * 65)); // long enough to read
   }
   function hush() { var el = doc.getElementById('toast'); if (el) el.classList.remove('on'); }
   /* put a text on the clipboard. Some browsers only allow the older way */
@@ -132,8 +132,9 @@
   }
   function hideTip() { if (tip) tip.classList.remove('on'); }
   doc.addEventListener('pointermove', function (e) { var t = e.target.closest && e.target.closest('[data-tip]'); if (t) placeTip(t, e.clientX, e.clientY); else hideTip(); }, { passive: true });
-  doc.addEventListener('focusin', function (e) { var t = e.target.closest && e.target.closest('[data-tip]'); if (t) { var r = t.getBoundingClientRect(); placeTip(t, r.left + r.width / 2, r.top); } else hideTip(); });
-  doc.addEventListener('focusout', hideTip); root.addEventListener('scroll', hideTip, { passive: true });
+  doc.addEventListener('focusin', function (e) { var t = e.target.closest && e.target.closest('[data-tip]'); if (t && !(t.tagName === 'BUTTON' && !t.matches(':focus-visible'))) { // a button does its work on a tap, so its hint is only for the keyboard and the mouse
+      var r = t.getBoundingClientRect(); placeTip(t, r.left + r.width / 2, r.top); } else hideTip(); });
+  doc.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('button[data-tip]')) hideTip(); }); doc.addEventListener('focusout', hideTip); root.addEventListener('scroll', hideTip, { passive: true });
 
   TS.ui = { esc: esc, safeUrl: safeUrl, money: money, short: short, foreign: foreign, plural: plural, listing: listing, icon: icon, stars: stars, render: render, toast: toast, hush: hush, copy: copy };
 })(window);

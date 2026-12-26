@@ -347,12 +347,12 @@
       deal: { text: 'Super early bird S$499', until: '2027-01-15' },
       tk: [ { id: 't1', label: 'Delegate pass, super early bird', p: 499, cur: 'SGD', lo: 385, hi: 499, b: 'web', until: '2027-01-15', src: 'Singapore FinTech Festival', url: 'https://www.fintechfestival.sg/' } ] },
 
-    { id: 'unitedxr', name: 'UnitedXR Europe', city: 'Brussels', venue: 'Brussels', from: '2027-11-30', to: '2027-12-02', d: 3, st: 'ok', cat: 'xr',
+    { id: 'unitedxr', name: 'UnitedXR Europe', city: 'Brussels', venue: 'Brussels', from: '2027-11-30', to: '2027-12-02', d: 3, st: 'exp', cat: 'xr',
       topics: ['xr', 'rt3d', 'games', 'content'], img: 'brussels',
       line: 'European XR conference and expo.',
       covers: ['XR for business and training', 'Art and storytelling in XR', 'New headsets', 'Developer sessions'],
       gains: ['See public-sector XR projects', 'Meet European studios and funders', 'Bring back training formats'],
-      url: 'https://unitedxr.eu/about-us', note: 'One banner on the organiser’s site shows 7 to 9 December. The event text says 30 November to 2 December.' },
+      url: 'https://unitedxr.eu/about-us', note: 'The organiser shows two dates. Its ticket page says 30 November to 2 December, its home page says 7 to 9 December. Check before you book.' },
 
     { id: 'siga', name: 'SIGGRAPH Asia', city: 'Tokyo', venue: 'Tokyo International Forum', from: '2027-11-30', to: '2027-12-03', d: 4, st: 'ok', cat: 'film',
       topics: ['rt3d', 'film', 'genai', 'mocap', 'vp'], img: 'tokyo-forum',
@@ -368,7 +368,7 @@
       gains: ['See which AI tools other companies really use', 'Compare security and cloud vendors', 'Bring back workflows to test'],
       url: 'https://techexevent.com/event-information' },
 
-    { id: 'airshow', name: 'Singapore Airshow', city: 'Singapore', venue: 'Changi Exhibition Centre', from: '2028-02-15', to: '2028-02-18', d: 2, st: 'ok', every: 2, cat: 'defence',
+    { id: 'airshow', name: 'Singapore Airshow', city: 'Singapore', venue: 'Changi Exhibition Centre', from: '2028-02-15', to: '2028-02-18', all: ['2028-02-15', '2028-02-20'], d: 2, st: 'ok', every: 2, cat: 'defence',
       topics: ['defence', 'content', 'events', 'business'], img: 'airshow',
       line: 'Aerospace and defence show held every two years.',
       covers: ['Aircraft and flying displays', 'Defence industry halls', 'Trade delegations', 'Media days'],

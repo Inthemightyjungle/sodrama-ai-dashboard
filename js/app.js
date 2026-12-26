@@ -1,7 +1,7 @@
 /* Travel Scanner: the staff side. Search, results, trip page, my requests. */
 (function (root) {
   'use strict';
-  var TS = root.TS, D = TS.data, C = TS.cost, S = TS.score, U = TS.ui, DB = TS.store, AI = TS.ai, F = TS.fb, L0 = TS.tl, doc = document;
+  var TS = root.TS, D = TS.data, C = TS.cost, S = TS.score, N = TS.scan, U = TS.ui, DB = TS.store, AI = TS.ai, F = TS.fb, L0 = TS.tl, doc = document;
   var esc = U.esc, icon = U.icon, money = U.money, plural = U.plural;
   var NOW = C.ds(new Date()), TODAY = NOW < D.CHECKED ? D.CHECKED : NOW, FY0 = C.fyOf(TODAY);
   var $app = doc.getElementById('app'), $dlg = doc.getElementById('dlg');
@@ -13,7 +13,7 @@
   var DATES = { ok: 'Dates confirmed', exp: 'Dates expected', chk: 'Check the dates' };
 
   var st = TS.st = { route: 'search', trip: null, dept: null, fy: FY0 + 1, topics: null, area: 'all', month: null, sort: 'imp', csort: {}, more: {}, rest: false, sel: [], pick: false, open: {}, local: false, fx: {}, tier: {},
-    scan: { s: 'idle' }, live: {}, drafting: false, miss: null, modal: null, scroll: {}, hr: { tab: 'events', f: { fy: String(FY0 + 1), dest: '', ev: '', dept: '', month: '', status: '' }, open: {}, tables: {} }, setup: null, sOpen: {} };
+    news: { s: 'idle' }, live: {}, drafting: false, miss: null, modal: null, scroll: {}, hr: { tab: 'events', f: { fy: String(FY0 + 1), dest: '', ev: '', dept: '', month: '', status: '' }, open: {}, tables: {} }, setup: null, sOpen: {} };
 
   /* with a department's key a department works together, so "my list" is "our list" */
   function ours() { return DB.S.cloud && !DB.S.guest; }
@@ -32,24 +32,30 @@
 
   /* ---------- events ---------- */
   function okEv(e) { return e && typeof e.name === 'string' && typeof e.city === 'string' && /^\d{4}-\d\d-\d\d$/.test(e.from) && /^\d{4}-\d\d-\d\d$/.test(e.to) && Array.isArray(e.topics) && D.CATS[e.cat] && /^[\w-]+$/.test(e.id); }
-  function builtIn(e) { var a = (D.ALIAS || []).filter(function (x) { return x[0].test(e.name); })[0]; return a ? a[1] : null; }
-  /* tidy what earlier searches saved: top-price tickets, and games shows filed under marketing */
+  /* tidy what earlier searches saved: top-price tickets, offers that are none, and games shows filed under marketing */
   function tidyLive(e) {
     if (!e.live) return e; var o = DB.clone(e), c = D.CITY[o.city], t = o.tk && o.tk[0], f = (t && cfg().fx[t.cur]) || 1;
     if (c && (!D.COUNTRY[o.country] || o.country === 'Other')) o.country = c.country;
     if (o.cat === 'market' && has(o.topics, 'games')) o.cat = 'xr';
     if (t && t.p === t.hi && t.lo < t.hi * 0.55) t.p = AI.usual(t.lo, t.hi);
     if (t && t.p * f > 5000) delete o.tk;
+    if (o.deal) { var q = N.offer(o.deal.text); o.deal = q ? { text: q.text, until: o.deal.until || q.until } : null; }
     return o;
   }
-  function found() { return Object.keys(DB.S.found).map(function (k) { return DB.S.found[k]; }).filter(okEv).filter(function (e) { return !(e.live && builtIn(e)); }).map(tidyLive); }
-  function evs(fy) { return C.eventsFor(fy, D.EVENTS.concat(found()), TODAY); }
+  /* every event we know, each show once: ours, what searches found, and what changed since. Put together again only when something changes */
+  var lot = {};
+  function lots() {
+    if (lot.f === DB.S.found && lot.c === DB.S.cfg) return lot; var all = Object.keys(DB.S.found).map(function (k) { return DB.S.found[k]; });
+    lot = { f: DB.S.found, c: DB.S.cfg, y: {}, m: {}, P: N.pool(D.EVENTS, all.filter(okEv).map(tidyLive), all.filter(function (x) { return x && x.fix === 1; })) }; return lot;
+  }
+  /* one year's events. all: with the cancelled ones, for people who planned to go */
+  function evs(fy, all) { var m = lots(), k = fy + (all ? '+' : ''); return (m.y[k] || (m.y[k] = N.year(m.P, +fy, TODAY, all))).slice(); }
+  /* a show that a search found under its own name may be one we have already */
+  function canon(id) { return N.canon(lots().P, id); }
   /* one event in one year. The list and the ticks remember the year too, because most events come back every year */
-  var byYear = {};
   function evAt(fy, id) {
     if (/^sp-/.test(id)) return evGet(id);
-    if (byYear.f !== DB.S.found || byYear.c !== DB.S.cfg) byYear = { f: DB.S.found, c: DB.S.cfg };
-    var m = byYear[fy]; if (!m) { m = byYear[fy] = {}; evs(+fy).forEach(function (e) { m[e.id] = e; }); } return m[id] || null;
+    var o = lots(), m = o.m[fy]; if (!m) { m = o.m[fy] = {}; evs(fy, true).forEach(function (e) { m[e.id] = e; }); } return m[canon(id)] || null;
   }
   function evGet(id) {
     if (/^sp-/.test(id)) { // a special request: it lives in its draft, on the list, or in what was sent
@@ -57,10 +63,7 @@
       var m = DB.myRequests().filter(function (r) { return r.ev && r.ev.id === id; })[0]; if (m) return m.ev;
       for (var key in DB.S.lists) { var v = DB.S.lists[key][id]; if (v && okEv(v.e)) return v.e; } return null;
     }
-    var old = DB.S.found[id], same = old && okEv(old) && old.live && builtIn(old); if (same) id = same;
-    var years = [st.fy, FY0 + 1, FY0, FY0 + 2, FY0 + 3];
-    for (var i = 0; i < years.length; i++) { var e = evs(years[i]).filter(function (x) { return x.id === id; })[0]; if (e) return e; }
-    return null;
+    return [st.fy, FY0 + 1, FY0, FY0 + 2, FY0 + 3].reduce(function (e, y) { return e || evAt(y, id); }, null);
   }
   function imgOf(e) { var c = D.CITY[e.city], k = [e.img, c && c.img, CAT_IMG[e.cat]].filter(function (x) { return x && D.PHOTOS[x]; })[0]; return k || 'jewel'; }
   function pos(e) { var p = D.PHOTOS[imgOf(e)].pos; return p ? ' style="object-position:' + p + '"' : ''; }
@@ -116,7 +119,8 @@
   function dkey(e, team) { return (team || st.dept || 'none') + '~' + (/^sp-/.test(e.id) ? e.id : C.fyOf(e.from) + '.' + e.id); }
   function startRoles(dep) { var r = {}; if (dep && dep.roles[0]) r[dep.roles[0]] = 1; return r; }
   function draftOf(e) {
-    var dep = dept(); return DB.draft(dkey(e)) || { d: e.d || 2, picks: {}, own: {}, book: null, roles: startRoles(dep), gains: [], stays: [], goals: null, why: '', dept: dep && dep.id };
+    var dep = dept(), P = lots().P, was = DB.draft(dkey(e)) || Object.keys(P.ids).filter(function (k) { return P.ids[k] === e.id; }).map(function (k) { return DB.draft(dkey({ id: k, from: e.from })); }).filter(Boolean)[0]; // started while the show was on the list twice
+    return was || { d: e.d || 2, picks: {}, own: {}, book: null, roles: startRoles(dep), gains: [], stays: [], goals: null, why: '', dept: dep && dep.id };
   }
   /* the trip being worked on: the open page, or the one in the reason form on the list */
   function cur() { var m = st.modal; return m && m.t === 'why' ? evAt(m.fy, m.id) : evGet(st.trip); }
@@ -130,9 +134,9 @@
     return C.plan(e, { d: d.d, picks: d.picks, own: d.own, live: liveOf(e), book: b, pax: paxOf(d), arr: d.arr, post: d.post, room: d.room }, cfg(), TODAY);
   }
   /* the starting plan for a card, worked out once until prices or settings change */
-  var memo = {}, memoCfg = null, memoQ = null;
+  var memo = {}, memoCfg = null, memoQ = null, memoF = null;
   function basePlan(e) {
-    if (memoCfg !== DB.S.cfg || memoQ !== DB.S.quotes) { memo = {}; memoCfg = DB.S.cfg; memoQ = DB.S.quotes; }
+    if (memoCfg !== DB.S.cfg || memoQ !== DB.S.quotes || memoF !== DB.S.found) { memo = {}; memoCfg = DB.S.cfg; memoQ = DB.S.quotes; memoF = DB.S.found; }
     var k = e.id + e.from; return memo[k] || (memo[k] = C.plan(e, { live: liveOf(e) }, cfg(), TODAY));
   }
   function goalsOf(e, d) { return d.goals || S.goalsFor(e.topics, cfg().goals).slice(0, 2); }
@@ -141,9 +145,9 @@
   function bar() {
     var num = { list: st.dept ? entries(st.fy).length : 0, requests: myReqs().length }, late = TS.past ? TS.past.due().length : 0, r = st.route, L = DB.S.guest && DB.S.admin && !st.dept ? [] : [['list', 'list', my(1) + ' list'], ['requests', 'ticket', my(1) + ' requests']]; if (!DB.S.guest || DB.S.admin) L.push(['past', 'hist', 'Past trips']);
     if (DB.S.admin) L.push(['hr', 'chart', 'HR desk'], ['setup', 'sliders', 'Setup']);
-    return '<div class="bar-w" data-k="bar"><header class="bar glass' + (DB.S.admin ? ' full' : '') + '"><a class="brand" href="#search" aria-label="' + esc(TS.setup.named('Travel Scanner')) + ', search">' + (D.ORG.logo ? '<img src="' + esc(D.ORG.logo) + '" alt="' + esc(D.ORG.full || D.ORG.name) + '">' : icon('brand', 'mark')) + '<span>Travel Scanner</span></a><nav class="nav" aria-label="Main">'
+    return '<div class="bar-w" data-k="bar"><header class="bar glass' + (DB.S.admin ? ' full' : '') + (DB.S.cloud ? ' kb' : '') + '"><a class="brand" href="#search" aria-label="' + esc(TS.setup.named('Travel Scanner')) + ', search">' + (D.ORG.logo ? '<img src="' + esc(D.ORG.logo) + '" alt="' + esc(D.ORG.full || D.ORG.name) + '">' : icon('brand', 'mark')) + '<span>Travel Scanner</span></a><nav class="nav" aria-label="Main">'
       + L.map(function (x) { return '<a href="#' + x[0] + '"' + (r === x[0] ? ' aria-current="page"' : '') + ' aria-label="' + x[2] + (x[0] === 'requests' && late ? ', ' + plural(late, 'trip') + ' to rate' : '') + '">' + icon(x[1]) + '<span class="tx">' + x[2] + '</span>' + (num[x[0]] ? '<span class="n">' + num[x[0]] + '</span>' : '') + (x[0] === 'requests' && late ? '<span class="due">' + icon('star') + '</span>' : '') + '</a>'; }).join('')
-      + '</nav>' + (DB.S.cloud ? TS.cloud.bar() : DB.S.solo ? '' : '<claude-comment data-k="cmt"></claude-comment><claude-share data-k="share"></claude-share>') + '</header></div>';
+      + '</nav>' + TS.news.button() + (DB.S.cloud ? TS.cloud.bar() : DB.S.solo ? '' : '<claude-comment data-k="cmt"></claude-comment><claude-share data-k="share"></claude-share>') + '</header></div>';
   }
   function year(id) {
     var max = 3, v = st.fy - FY0;
@@ -152,7 +156,7 @@
       + '<div class="ticks">' + [0, 1, 2, 3].map(function (i) { return '<button type="button" tabindex="-1" class="' + (i === v ? 'on' : '') + '" data-act="fy" data-v="' + (FY0 + i) + '">' + C.fyLabel(FY0 + i) + '</button>'; }).join('') + '</div></div>';
   }
   function foot() {
-    return '<footer class="foot" data-k="foot"><span>Prices and dates checked ' + C.fmtDate(D.CHECKED) + '. Always confirm before you book.</span><span>' + (TS.solo ? TS.solo.foot() : '') + '<button type="button" data-act="credits">Photo credits</button></span></footer>';
+    return '<footer class="foot" data-k="foot"><span>Prices ' + (TS.news.last(st.fy) ? 'checked ' + C.fmtDate(D.CHECKED) + ', dates ' + TS.news.when(st.fy) : 'and dates checked ' + C.fmtDate(D.CHECKED)) + '. Always confirm before you book.</span><span>' + (TS.solo ? TS.solo.foot() : '') + '<button type="button" data-act="credits">Photo credits</button></span></footer>';
   }
   /* ---------- ticks, and what is on the list ---------- */
   function skey(e) { return C.fyOf(e.from) + '.' + e.id; }
@@ -165,12 +169,12 @@
   /* a team's trips for one year: what was put on the list, plus anything already sent to HR */
   var seenE = {};
   function entries(fy) {
-    var key = st.dept + '-' + fy, items = DB.S.lists[key], m = seenE[key]; if (m && m.i === items && m.r === DB.S.mine) return m.o;
-    var by = {}, out = L0.sorted(items).map(function (x) { return (by[x.id] = { id: x.id, e: x.e, r: [] }); });
-    myReqs().reverse().forEach(function (r) { if (r.fy !== fy || !r.ev || !okEv(r.ev)) return; var x = by[r.ev.id]; if (!x) { x = by[r.ev.id] = { id: r.ev.id, e: r.ev, r: [] }; out.push(x); } x.r.push(r); });
-    seenE[key] = { i: items, r: DB.S.mine, o: out }; return out;
+    var key = st.dept + '-' + fy, items = DB.S.lists[key], m = seenE[key], P = lots().P; if (m && m.i === items && m.r === DB.S.mine && m.p === P) return m.o;
+    var by = {}, out = L0.sorted(items).map(function (x) { return (by[canon(x.id)] = { id: x.id, e: x.e, r: [] }); });
+    myReqs().reverse().forEach(function (r) { if (r.fy !== fy || !r.ev || !okEv(r.ev)) return; var k = canon(r.ev.id), x = by[k]; if (!x) { x = by[k] = { id: r.ev.id, e: r.ev, r: [] }; out.push(x); } x.r.push(r); });
+    seenE[key] = { i: items, r: DB.S.mine, p: P, o: out }; return out;
   }
-  function onList(e) { return !!st.dept && entries(C.fyOf(e.from)).some(function (x) { return x.id === e.id; }); }
+  function onList(e) { return !!st.dept && entries(C.fyOf(e.from)).some(function (x) { return canon(x.id) === e.id; }); }
   function listPill(e) { return onList(e) ? '<span class="pill onlist">' + icon('check') + 'On ' + my() + ' list</span>' : ''; }
   /* the little that is kept with a list, in case the event is later taken off the site */
   function brief(e) { var o = {}; ['id', 'name', 'city', 'country', 'from', 'to', 'a', 'd', 'cat', 'topics', 'img', 'st', 'url', 'line', 'venue', 'sp'].forEach(function (k) { if (e[k] != null) o[k] = e[k]; }); return o; }
@@ -257,12 +261,12 @@
   function shot(x) {
     var e = x.e, k = imgOf(e);
     return '<article class="shot onphoto' + (has(st.sel, skey(e)) ? ' sel' : '') + '" data-k="s-' + esc(e.id) + '"><img src="img/' + k + '.jpg" alt=""' + pos(e) + '><div class="topl">' + lens(e.cat, 1) + '</div><div class="topr">' + tickBtn(e) + '</div>'
-      + (x.past.length || onList(e) ? '<div class="bang">' + listPill(e) + repPill(x.past) + ratePill(x.s) + '</div>' : '')
+      + (x.past.length || onList(e) || TS.news.pill(e) ? '<div class="bang">' + listPill(e) + TS.news.pill(e) + repPill(x.past) + ratePill(x.s) + '</div>' : '')
       + '<div class="cap"><div class="capt"><div><h3><a class="hit" href="#trip-' + esc(e.id) + '" data-act="open" data-id="' + esc(e.id) + '">' + esc(e.name) + '</a></h3><p class="where">' + esc(e.city) + ', ' + C.fmtRange(e.from, e.to) + (e.st !== 'ok' ? ' (' + (e.st === 'exp' ? 'expected' : 'check') + ')' : '') + '</p></div>' + ring(x.i, impTip(x)) + '</div>'
       + '<p class="nums"><span><b class="num">' + money(x.p.perPax) + '</b> each</span><span>' + (x.nw ? '<span class="pill new">' + icon('spark') + 'New event</span>' : yearsOf(e) != null ? histText(e) : '') + '</span></p></div></article>';
   }
   function row(x) {
-    var e = x.e, k = imgOf(e), deal = dealOf(e), marks = listPill(e) + repPill(x.past || pastOf(e)) + ratePill(x.s || onEvent(e).s) + histPill(e);
+    var e = x.e, k = imgOf(e), deal = dealOf(e), marks = listPill(e) + TS.news.pill(e) + repPill(x.past || pastOf(e)) + ratePill(x.s || onEvent(e).s) + histPill(e);
     if (x.fx) marks += '<span class="pill">' + icon('compass') + 'Fits your focus</span>';
     if (e.st !== 'ok') marks += '<span class="pill">' + icon(e.st === 'chk' ? 'alert' : 'clock') + DATES[e.st] + '</span>';
     if (deal) marks += '<span class="pill">' + icon('tag') + esc(deal) + '</span>';
@@ -297,35 +301,14 @@
       + secs.map(function (g) {
         var c = D.CATS[g.c], big = st.more[g.c] || st.cat === g.c || g.l.length <= FEW + 1, L = big ? g.l : g.l.slice(0, FEW);
         return '<section class="sec" data-k="g-' + g.c + '"><div class="sec-h"><h2>' + catDot(g.c) + '<span>' + esc(c.label) + ' <small>' + g.l.length + '</small></span></h2>' + '<div class="sec-t"><button type="button" class="btn sm" data-act="selall" data-v="' + g.c + '" data-ids="' + esc(g.l.map(function (x) { return skey(x.e); }).join(' ')) + '">' + (g.l.every(function (x) { return has(st.sel, skey(x.e)); }) ? 'Untick all' : 'Select all') + '</button>' + (g.l.length > 1 ? sortMenu(g.c, g.how, opts) : '') + '</div></div><div class="list">' + L.map(row).join('') + '</div>' + (big ? '' : '<button type="button" class="btn moreb" data-act="more" data-v="' + g.c + '">' + icon('down') + 'Show ' + (g.l.length - FEW) + ' more</button>') + '</section>';
-      }).join('') + scanLine()
+      }).join('') + TS.news.line()
       + (rest.length ? '<section class="sec" data-k="rest">' + (st.rest ? '<h2>Other events <small>outside your topics</small></h2><div class="list">' + order(rest, srt).map(row).join('') + '</div>' : '<button type="button" class="btn" data-act="rest">' + icon('down') + 'Show ' + plural(rest.length, 'event') + ' outside your topics</button>') + '</section>' : '')
       + '<section class="pane special" data-k="special"><img src="img/t/jewel.jpg" alt="" loading="lazy"><div><h2>Special request</h2><p>Need an event that is not listed, or not an obvious fit? Add it and tell HR why it matters.</p></div><button type="button" class="btn solid" data-act="special">' + icon('plus') + 'Add an event</button></section>' + foot() + '</main>' + tray();
-  }
-  function scanLine() {
-    var s = st.scan, q = google(topicsNow().slice(0, 3).map(function (t) { return D.TOPICS[t]; }).join(' OR ') + ' conference OR expo ' + st.fy), g = '<a class="lnk" href="' + esc(q) + '" target="_blank" rel="noopener">Search Google' + icon('out') + '</a>';
-    if (s.s === 'run') return '<div class="scan" role="status" data-k="scan"><span class="spin"></span><span>Searching the web for more events. This can take a minute.</span><button type="button" class="btn sm" data-act="stopscan">Stop</button></div>';
-    if (s.s === 'done') return '<div class="scan" role="status" data-k="scan">' + icon('check') + '<span>' + (s.n ? plural(s.n, 'more event') + ' found on the web.' : 'The web search found nothing new.') + '</span><button type="button" class="btn sm" data-act="rescan">' + icon('refresh') + 'Search again</button>' + g + '</div>';
-    if (s.s === 'err') return '<div class="scan" role="status" data-k="scan">' + icon('info') + '<span>' + esc(s.m) + '</span><button type="button" class="btn sm" data-act="rescan">Try again</button>' + g + '</div>';
-    if (!DB.S.hosted) return '<div class="scan" data-k="scan">' + icon('globe') + '<span>Looking for something else?</span>' + g + '<button type="button" class="btn sm" data-act="special">' + icon('plus') + 'Special request</button></div>';
-    if (s.s === 'off') return '<div class="scan" data-k="scan">' + icon('globe') + '<span>' + (AI.state().on ? 'Live web search is not switched on for your Claude account.' : 'Live web search works when this page is open in Claude.') + '</span>' + g + '</div>';
-    return '<div class="scan" data-k="scan"><button type="button" class="btn sm" data-act="rescan">' + icon('globe') + 'Search the web for more</button>' + g + '</div>';
   }
   /* what is ticked, and what to do with it */
   function tray() {
     var L = picked(); if (!L.length) return '';
     return '<div class="tray glass" role="region" aria-label="Selected events" data-k="tray"><span class="mini" aria-hidden="true">' + L.slice(-4).map(function (e) { return '<img src="img/t/' + imgOf(e) + '.jpg" alt="">'; }).join('') + '</span><b class="trn" aria-live="polite">' + L.length + ' selected</b><button type="button" class="btn" data-act="compare" aria-label="Compare the ticked events">' + icon('compare') + '<span class="tx">Compare</span></button><button type="button" class="btn solid" data-act="addsel">' + icon('plus') + 'Add to ' + my() + ' list</button><button type="button" class="rnd" data-act="selclear" aria-label="Untick all">' + icon('x') + '</button></div>';
-  }
-  async function scan(force) {
-    var tp = topicsNow(), dep = dept(); if (!tp.length) return;
-    var key = st.fy + '-' + tp.slice().sort().join('.'), last = DB.S.scans[key]; // by topic, never by team: this note is shared
-    if (!force && last && Date.now() - last.at < 14 * 864e5) { st.scan = { s: 'done', n: +last.n || 0 }; paint(); return; }
-    var a = await AI.init(); if (!a.web) { st.scan = { s: 'off' }; paint(); return; }
-    if (st.ctl) st.ctl.abort(); var ctl = st.ctl = new AbortController(); st.scan = { s: 'run' }; paint();
-    try {
-      var got = await AI.scan({ topics: tp, fy: st.fy, words: dep && focusOf(dep.id) ? focusOf(dep.id).words : [], known: evs(st.fy).map(function (e) { return e.name; }), signal: ctl.signal });
-      await DB.saveFound(got); await DB.saveScan(key, { at: Date.now(), n: got.length }); st.scan = { s: 'done', n: got.length };
-    } catch (e) { var m = AI.msg(e); st.scan = m ? { s: 'err', m: m } : { s: 'idle' }; }
-    paint();
   }
 
   /* ================= trip ================= */
@@ -424,7 +407,7 @@
     var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     return '<div class="amb" data-k="amb" style="background-image:url(' + (TS.blur[k] || TS.blur.night) + ')"></div><main id="main" class="wrap" data-k="trip">'
       + '<header class="hero onphoto" data-k="hero"><img src="img/' + k + '.jpg" alt=""' + ' style="object-position:' + (D.PHOTOS[k].pos || '50% 50%') + ';view-transition-name:pic"' + '><div class="t"><div><a class="btn" href="#results" aria-label="All events">' + icon('back') + '<span class="tx">All events</span></a></div><div><button type="button" class="btn" data-act="tolist" data-id="' + esc(e.id) + '" aria-label="' + (onList(e) ? 'On ' + my() + ' list. Open the list' : 'Add to ' + my() + ' list') + '">' + icon(onList(e) ? 'check' : 'plus') + '<span class="tx">' + (onList(e) ? 'On ' + my() + ' list' : 'Add to ' + my() + ' list') + '</span></button>' + (url ? '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="Event website">' + icon('out') + '<span class="tx">Event website</span></a>' : '') + '</div></div>'
-      + '<div class="b"><div class="hb1">' + lens(e.cat) + (isNew(e) ? '<span class="pill new">' + icon('spark') + 'New event</span>' : '') + '</div><h1 tabindex="-1">' + esc(e.name) + '</h1><div class="facts"><span>' + icon('pin') + esc(e.city + (p.country !== e.city && p.country !== 'Other' ? ', ' + p.country : '')) + '</span><span>' + icon('calendar') + C.fmtRange(e.from, e.to) + '</span><span>' + icon(e.st === 'ok' ? 'check' : e.st === 'chk' ? 'alert' : 'clock') + DATES[e.st || 'ok'] + '</span>' + (!isNew(e) && yearsOf(e) != null ? '<span>' + icon('hist') + histText(e) + '</span>' : '') + '</div>' + (p.home ? '' : '<div class="cta">' + planBtn(e, 'white') + '</div>') + '</div><span class="credit">' + esc(D.PHOTOS[k].cap) + '</span></header>' + sentBox(e, d) + repeatBox(past, d, ev.s)
+      + '<div class="b"><div class="hb1">' + lens(e.cat) + (isNew(e) ? '<span class="pill new">' + icon('spark') + 'New event</span>' : '') + (TS.news.kind(e) ? TS.news.pill(e) : '') + '</div><h1 tabindex="-1">' + esc(e.name) + '</h1><div class="facts"><span>' + icon('pin') + esc(e.city + (p.country !== e.city && p.country !== 'Other' ? ', ' + p.country : '')) + '</span><span>' + icon('calendar') + C.fmtRange(e.from, e.to) + '</span><span>' + icon(e.st === 'ok' ? 'check' : e.st === 'chk' ? 'alert' : 'clock') + DATES[e.st || 'ok'] + '</span>' + (!isNew(e) && yearsOf(e) != null ? '<span>' + icon('hist') + histText(e) + '</span>' : '') + '</div>' + (p.home ? '' : '<div class="cta">' + planBtn(e, 'white') + '</div>') + '</div><span class="credit">' + esc(D.PHOTOS[k].cap) + '</span></header>' + sentBox(e, d) + TS.news.box(e) + repeatBox(past, d, ev.s)
       + '<div class="trip"><div class="main">'
 
       /* what it covers */
@@ -432,7 +415,7 @@
       + ((e.covers || []).length ? '<ul class="covers">' + e.covers.map(function (x, n) { return '<li class="pane">' + icon(hints(e.covers, c.icon)[n]) + '<span>' + esc(x) + '</span></li>'; }).join('') + '</ul>' : '')
       + (e.note ? '<p class="note">' + icon('info') + '<span>' + esc(e.note) + '</span></p>' : '') + (deal ? '<p class="note">' + icon('tag') + '<span>' + esc(deal) + '. <a class="lnk" href="' + esc(google(e.name + ' ' + e.from.slice(0, 4) + ' early bird discount')) + '" target="_blank" rel="noopener">Look for discounts' + icon('out') + '</a></span></p>' : '')
       + (e.also || []).map(function (a) { return '<p><a class="lnk" href="' + esc(a.u) + '" target="_blank" rel="noopener">' + esc(a.t) + icon('out') + '</a></p>'; }).join('')
-      + (e.live && DB.S.canWrite && !DB.S.cloud ? '<p class="note">' + icon('globe') + '<span>Found by live search on ' + C.fmtDate(e.at || TODAY) + '. Check the event website first. <button type="button" class="lnk" data-act="dropfound" data-id="' + esc(e.id) + '">Remove this event</button></span></p>' : '') + '</section>'
+      + (e.live && DB.S.canWrite && DB.S.hosted ? '<p class="note">' + icon('globe') + '<span>Found on the web on ' + C.fmtDate(e.at || TODAY) + '. Check the event website first. <button type="button" class="lnk" data-act="dropfound" data-id="' + esc(e.id) + '">Remove this event</button></span></p>' : '') + '</section>'
       + (e.sp ? '' : trackRecord(e, past)) + (ev.s ? TS.past.block(e, ev) : '')
 
       /* why it fits */
@@ -507,7 +490,7 @@
       + (!DB.S.ready ? '<p class="scan"><span class="spin"></span>Loading your requests</p>' : '') + (DB.S.late ? '<p class="note">' + icon('info') + '<span>Saved requests are taking a while to load. They may be out of date.</span></p>' : '')
       + (tmp.length ? '<p class="note tmpn">' + icon('key') + '<span><b>' + (tmp.length === 1 ? 'One trip is' : tmp.length + ' trips are') + ' marked Temp.</b> HR sees ' + (tmp.length === 1 ? 'it' : 'them') + ', but does not count ' + (tmp.length === 1 ? 'it' : 'them') + ' until someone types the access key. After 14 days a Temp trip is removed.</span><button type="button" class="btn solid" data-act="creal">Confirm with the key</button></p>' : '')
       + (TS.past ? TS.past.ask() : '') + (L.length ? '<div class="reqs">' + L.map(function (r) {
-        var dp = dept(r.dept); return '<article class="pane ev" data-k="q-' + esc(r.id) + '"><div class="ph"><img src="img/t/' + imgOf(r.ev) + '.jpg" alt=""' + pos(r.ev) + '></div><div class="bd2"><h3>' + esc(r.ev.name) + '</h3><p class="where">' + esc(r.ev.city) + ', ' + C.fmtRange(r.ev.from, r.ev.to) + '</p><p class="ln">' + esc(dp ? dp.name : r.dept) + ', ' + plural(r.pax, 'person', 'people') + '</p><div class="marks">' + reqTag(r) + '</div></div><div class="end"><b class="num">' + money(r.total) + '</b><span>' + money(r.per) + ' each</span><div class="acts"><button type="button" class="btn sm" data-act="sheet" data-id="' + esc(r.id) + '">' + icon('table') + 'Trip sheet</button>' + (TS.past ? TS.past.again(r) : '') + '<button type="button" class="rnd" data-act="editreq" data-id="' + esc(r.id) + '" aria-label="Edit ' + esc(r.ev.name) + '">' + icon('pen') + '</button><button type="button" class="rnd" data-act="askremove" data-id="' + esc(r.id) + '" aria-label="Withdraw ' + esc(r.ev.name) + '">' + icon('trash') + '</button></div></div></article>';
+        var dp = dept(r.dept); return '<article class="pane ev" data-k="q-' + esc(r.id) + '"><div class="ph"><img src="img/t/' + imgOf(r.ev) + '.jpg" alt=""' + pos(r.ev) + '></div><div class="bd2"><h3>' + esc(r.ev.name) + '</h3><p class="where">' + esc(r.ev.city) + ', ' + C.fmtRange(r.ev.from, r.ev.to) + '</p><p class="ln">' + esc(dp ? dp.name : r.dept) + ', ' + plural(r.pax, 'person', 'people') + '</p><div class="marks">' + reqTag(r) + '</div>' + TS.news.movedNote(r) + '</div><div class="end"><b class="num">' + money(r.total) + '</b><span>' + money(r.per) + ' each</span><div class="acts"><button type="button" class="btn sm" data-act="sheet" data-id="' + esc(r.id) + '">' + icon('table') + 'Trip sheet</button>' + (TS.past ? TS.past.again(r) : '') + '<button type="button" class="rnd" data-act="editreq" data-id="' + esc(r.id) + '" aria-label="Edit ' + esc(r.ev.name) + '">' + icon('pen') + '</button><button type="button" class="rnd" data-act="askremove" data-id="' + esc(r.id) + '" aria-label="Withdraw ' + esc(r.ev.name) + '">' + icon('trash') + '</button></div></div></article>';
       }).join('') + '</div>' : '')
       + other.map(function (id) { var x = dept(id); return x ? '<p class="note" data-k="ot-' + esc(id) + '">' + icon('info') + '<span>You also sent requests for ' + esc(x.name) + '. <button type="button" class="lnk" data-act="team" data-v="' + esc(id) + '">Open ' + esc(x.name) + '</button></span></p>' : ''; }).join('') + (DB.S.solo && TS.send ? TS.send.back() : '') + foot() + '</main>';
   }
@@ -541,6 +524,7 @@
       }).join('') + '</div>';
     }
     if (m.t === 'sheet') { var r = (m.from != null ? DB.S.temp.filter(function (x) { return x.from === m.from; }).map(function (x) { return x.r; }) : DB.myRequests().concat(DB.requests())).filter(function (x) { return x.id === m.id; })[0]; if (r) { var dp = dept(r.dept); h = dlgHead(esc(r.ev.name), esc(r.ev.city) + ', ' + C.fmtRange(r.ev.from, r.ev.to) + '. ' + esc(dp ? dp.name : '') + '.') + sheetTable(r) + (r.why ? '<p class="note">' + icon('pen') + '<span>' + esc(r.why) + '</span></p>' : ''); } }
+    if (m.t === 'news' || m.t === 'scanask') h = TS.news.dlg(m);
     if (m.t === 'focus' && dept()) h = dlgHead('Our focus this year', 'What ' + esc(dept().name) + ' wants to learn, find or fix. The scan and the ranking use it.') + focusPanel(dept(), true);
     if (m.t === 'past' && TS.past) h = TS.past.form(m);
     if (m.t === 'rate' && TS.past) h = TS.past.rateForm(m);
@@ -561,7 +545,7 @@
         + '<label class="fld">Type of event<select class="in" id="sp-cat" data-in="sp" data-key="cat">' + opt(Object.keys(D.CATS).map(function (c) { return [c, D.CATS[c].label]; }), f.cat) + '</select></label><label class="fld">Event website<input class="in" type="url" id="sp-url" data-in="sp" data-key="url" placeholder="https://" value="' + esc(f.url) + '"></label></div>'
         + (m.err ? '<p class="err" role="alert" style="margin-top:14px">' + icon('info') + esc(m.err) + '</p>' : '') + '<div class="dlg-f"><button type="button" class="btn" data-act="close">Cancel</button><button type="button" class="btn solid" data-act="makespecial">Estimate the cost</button></div>';
     }
-    return h ? '<div class="dlg' + (has(['rate', 'said', 'confirm', 'why', 'sendall', 'file'], m.t) || /^(solo|cloud)-/.test(m.t) ? ' slim' : '') + '">' + h + '</div>' : '';
+    return h ? '<div class="dlg' + (has(['rate', 'said', 'confirm', 'why', 'sendall', 'file', 'news', 'scanask'], m.t) || /^(solo|cloud)-/.test(m.t) ? ' slim' : '') + '">' + h + '</div>' : '';
   }
 
   /* ================= drawing and routes ================= */
@@ -616,10 +600,10 @@
 
   /* ================= actions ================= */
   /* what someone wants the scan to look for stays in their own space */
-  function keepFocus(f) { var id = st.dept; DB.saveFocus(id, { pts: f.pts, brief: f.brief || '', topics: f.topics || [], words: f.words || [], ai: !!f.ai, at: Date.now() }).catch(function () { U.toast('That did not save. Try again.'); }); st.scan = { s: 'idle' }; paint(); }
+  function keepFocus(f) { var id = st.dept; DB.saveFocus(id, { pts: f.pts, brief: f.brief || '', topics: f.topics || [], words: f.words || [], ai: !!f.ai, at: Date.now() }).catch(function () { U.toast('That did not save. Try again.'); }); paint(); }
   function setPref(k, v) { var o = {}; o[k] = v; DB.savePrefs(o); }
   /* each team is its own space: nothing ticked or typed in one carries over to another */
-  function setDept(v) { st.dept = v || null; st.topics = null; st.open.topics = false; st.miss = null; st.sel = []; st.lq = ''; st.pick = false; st.scan = { s: 'idle' }; }
+  function setDept(v) { st.dept = v || null; st.topics = null; st.open.topics = false; st.miss = null; st.sel = []; st.lq = ''; st.pick = false; }
   function pickDept(v) {
     var was = st.dept, sel = st.sel; setDept(v); if (!was) st.sel = sel; DB.saveMe(st.dept); if (was || !v) return;
     Object.keys(DB.S.drafts).forEach(function (k) { var d = /^none~/.test(k) && DB.draft(k); if (!d) return; d = DB.clone(d); d.dept = v; if (!paxOf(d)) d.roles = startRoles(dept()); DB.saveDraft(v + k.slice(4), d); DB.saveDraft(k, null); }); // work started before a team was picked
@@ -640,16 +624,16 @@
     if (!st.fyOk) { st.fyOk = true; if (y >= FY0 && y <= FY0 + 3) { st.fy = y; var e = st.trip && evGet(st.trip); if (e) st.fy = C.fyOf(e.from); } }
     oldSaved();
   }
-  function setFy(y) { st.fy = y; st.month = null; st.scan = { s: 'idle' }; setPref('fy', y); }
+  function setFy(y) { st.fy = y; st.month = null; setPref('fy', y); }
   var acts = {
     team: function (t) { pickDept(t.dataset.v); paint(); }, chteam: function () { st.pick = true; paint(); }, keepteam: function () { st.pick = false; paint(); },
-    topic: function (t) { st.topics = flip(topicsNow(), t.dataset.v); st.scan = { s: 'idle' }; paint(); },
+    topic: function (t) { st.topics = flip(topicsNow(), t.dataset.v); paint(); },
     moretopics: function () { st.open.topics = true; paint(); },
     fy: function (t) { setFy(+t.dataset.v); paint(); },
     search: function () {
       if (!st.dept) { st.miss = 'team'; paint(); return; }
       st.area = 'all'; st.month = null; st.cat = null; st.sort = 'imp'; st.csort = {}; st.more = {}; st.rest = false; st.scroll.results = 0;
-      var next = function () { go('#results'); scan(false); };
+      var next = function () { go('#results'); TS.news.first(); };
       if (calm) next(); else { doc.body.classList.add('leaving'); setTimeout(next, 430); }
     },
     focus: function () { st.open.focus = !st.open.focus; paint(); if (st.open.focus) setTimeout(function () { var i = doc.getElementById('fadd-s'); if (i) i.focus({ preventScroll: true }); }, 60); },
@@ -670,7 +654,6 @@
     area: function (t) { st.area = t.dataset.v; paint(); }, sort: function (t) { st.sort = t.dataset.v; st.csort = {}; paint(); }, cat: function (t) { st.cat = st.cat === t.dataset.v ? null : t.dataset.v; paint(); }, more: function (t) { st.more[t.dataset.v] = true; paint(); },
     month: function (t) { var m = +t.dataset.v; st.month = st.month === m ? null : m; paint(); },
     widen: function () { st.area = 'all'; st.month = null; st.cat = null; paint(); }, rest: function () { st.rest = true; paint(); },
-    rescan: function () { scan(true); }, stopscan: function () { if (st.ctl) st.ctl.abort(); },
     sel: function (t) { st.sel = flip(st.sel, t.dataset.v); paint(); }, selclear: function () { untick(ticked()); paint(); },
     selall: function (t) { var ids = t.dataset.ids.split(' '), all = ids.every(function (k) { return has(st.sel, k); }); st.sel = st.sel.filter(function (k) { return !has(ids, k); }).concat(all ? [] : ids); if (!all) st.more[t.dataset.v] = true; paint(); },
     addsel: function () { if (!st.dept) { askTeam(); return; } var a = toList(picked()); untick(ticked()); U.toast(a.n ? plural(a.n, 'event') + ' added to ' + your() + ' list' + (a.had ? '. ' + plural(a.had, 'was', 'were') + ' already there' : '') : 'Already on ' + your() + ' list', 'golist', 'Open ' + my() + ' list'); paint(); },
@@ -740,7 +723,7 @@
     pick: function (t) { edit(function (d) { d.picks[t.dataset.key] = t.value; }); }, why: function (t) { st.miss = null; edit(function (d) { d.why = t.value; }); },
     csort: function (t) { st.csort[t.dataset.key] = t.value; }, dept: function (t) { pickDept(t.value); }, sp: function (t) { st.modal.f[t.dataset.key] = t.value; if (t.dataset.key === 'city') { var c = D.CITY[t.value.trim()]; if (c) st.modal.f.country = c.country; } }
   };
-  TS.app = { my: my, your: your, ours: ours, waits: waits, reqTag: reqTag, dlgHead: dlgHead, evGet: evGet, evAt: evAt, evs: evs, draftOf: draftOf, edit: edit, planOf: planOf, draw: draw, year: year, teamGrid: teamGrid, entries: entries, onList: onList, toList: toList, brief: brief, lacks: lacks, request: request, rolesOf: rolesOf, importance: importance, roleList: roleList, reasons: reasons, repPill: repPill, setFy: setFy, calm: calm, cash: cash, stepper: stepper, dkey: dkey, pastOf: pastOf, pastList: pastList, onEvent: onEvent, ratePill: ratePill, rating: rating, wentWho: wentWho, wentWhen: wentWhen, histText: histText, isNew: isNew, ring: ring, plainName: plainName, planBtn: planBtn, acts: acts, ins: ins, paint: paint, go: go, dept: dept, imgOf: imgOf, okEv: okEv, statTag: statTag, STAT: STAT, sheetTable: sheetTable, catDot: catDot, cfg: cfg, has: has, flip: flip, TODAY: TODAY, FY0: FY0, pos: pos, roleText: roleText, foot: foot, fyText: fyText };
+  TS.app = { topicsNow: topicsNow, focusOf: focusOf, canon: canon, my: my, your: your, ours: ours, waits: waits, reqTag: reqTag, dlgHead: dlgHead, evGet: evGet, evAt: evAt, evs: evs, draftOf: draftOf, edit: edit, planOf: planOf, draw: draw, year: year, teamGrid: teamGrid, entries: entries, onList: onList, toList: toList, brief: brief, lacks: lacks, request: request, rolesOf: rolesOf, importance: importance, roleList: roleList, reasons: reasons, repPill: repPill, setFy: setFy, calm: calm, cash: cash, stepper: stepper, dkey: dkey, pastOf: pastOf, pastList: pastList, onEvent: onEvent, ratePill: ratePill, rating: rating, wentWho: wentWho, wentWhen: wentWhen, histText: histText, isNew: isNew, ring: ring, plainName: plainName, planBtn: planBtn, acts: acts, ins: ins, paint: paint, go: go, dept: dept, imgOf: imgOf, okEv: okEv, statTag: statTag, STAT: STAT, sheetTable: sheetTable, catDot: catDot, cfg: cfg, has: has, flip: flip, TODAY: TODAY, FY0: FY0, pos: pos, roleText: roleText, foot: foot, fyText: fyText };
 
   doc.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-act]'); if (!t || t.disabled) return; if (e.metaKey || e.ctrlKey) { if (t.tagName === 'A') return; } var f = acts[t.dataset.act]; if (f) f(t, e); });
   ['input', 'change'].forEach(function (n) { doc.addEventListener(n, function (e) { var t = e.target.closest && e.target.closest('[data-in]'); if (!t) return; var f = ins[t.dataset.in]; if (f) { f(t, e); paint(); } }); });
@@ -768,6 +751,6 @@
     DB.start(); // reads what this browser remembers straight away, then connects
     syncMe();
     AI.init().then(paint);
-    route(true);
+    route(true); if (DB.S.solo || DB.S.cloud) TS.news.fetchList(); // the web version: the newest list of events, the same for everyone
   };
 })(window);

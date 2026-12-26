@@ -1,7 +1,7 @@
 // Puts together the folder that goes online: node tools/site.js <where.js of the live project, or its settings as JSON> [folder]
 // Only the files named here are published. Tests, tools and notes stay behind.
 const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process'), R = path.join(__dirname, '..'), OUT = path.resolve(process.argv[3] || path.join(R, 'site'));
-const FILES = ['index.html', 'app.webmanifest', 'sw.js', 'CREDITS.md'], FOLDERS = ['css', 'js', 'fonts', 'icons', 'img', 'map', 'vendor'], fail = t => { console.error(t); process.exit(1); };
+const FILES = ['index.html', 'app.webmanifest', 'sw.js', 'CREDITS.md', 'found.json'], FOLDERS = ['css', 'js', 'fonts', 'icons', 'img', 'map', 'vendor'], fail = t => { console.error(t); process.exit(1); };
 /* the project's public settings. They are in every copy of the page, so they are not secret */
 let t = ''; try { t = fs.readFileSync(process.argv[2], 'utf8'); } catch (e) { fail('Name the file with the project\u2019s settings.'); }
 let c = null; try { c = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); if (c.result) c = c.result.sdkConfig || c.result; } catch (e) { fail('Those are not Firebase settings.'); }
