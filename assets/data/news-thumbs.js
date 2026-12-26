@@ -1,5 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "e0b2fdae8f3d0a2b",
+  "_for": "e3189684e8282fdf",
   "chatgpt-codex-sound-effects-music-generation": {
     "src": "assets/img/news/chatgpt-codex-sound-effects-music-generation.jpg",
     "w": 960,
@@ -28,10 +28,13 @@ window.SD_NEWS_THUMBS = {
     "image": "https://cdn.trendhunterstatic.com/phpthumbnails/663/663240/663240_1_1200.jpeg"
   },
   "citroen-ami-ai-animated-tiktok-micro-drama": {
-    "src": null,
-    "error": "URLError: <urlopen error timed out>",
+    "src": "assets/img/news/citroen-ami-ai-animated-tiktok-micro-drama.jpg",
+    "w": 960,
+    "h": 640,
+    "v": "2ebb6f20",
     "page": "https://adtechtoday.com/citroen-ami-ai-micro-drama-tiktok",
-    "wanted": ""
+    "wanted": "https://www.bandt.com.au/information/uploads/2026/12/citroen.png",
+    "image": "https://www.bandt.com.au/information/uploads/2026/12/citroen.png"
   },
   "keepmirai-office-ai-attached-files-stolen": {
     "src": "assets/img/news/keepmirai-office-ai-attached-files-stolen.jpg",
