@@ -1,55 +1,55 @@
 window.SD_NEWS = {
-  "updated": "2026-12-26T06:43:42+08:00",
+  "updated": "2026-12-27T06:49:05+08:00",
   "stories": [
     {
-      "id": "luma-build-creative-app-store-timeline-editor",
+      "id": "chatgpt-codex-sound-effects-music-generation",
       "kind": "update",
-      "category": "Video",
-      "title": "Luma opens Build, a store of creative apps that includes a video timeline editor",
-      "summary": "Luma Build puts community-made tools on your Luma board: a timeline editor, a 3D scene blocker, an image editor. No tool for the job? Describe it and Luma builds a first version. Early access is rolling out in waves.",
-      "source": "Luma",
-      "url": "https://lumalabs.ai/news/introducing-luma-build",
-      "date": "2026-12-21"
+      "category": "Audio",
+      "title": "ChatGPT can now make sound effects, background music and narration from a description",
+      "summary": "Describe a sound and when it should start, and ChatGPT layers effects, ambience, instrumental music and speech in stereo. Paid plans, web and desktop only. No songs with lyrics, no voice cloning, no editing of your own audio.",
+      "source": "Digital Trends",
+      "url": "https://www.digitaltrends.com/computing/chatgpt-can-now-give-your-homemade-games-and-videos-proper-sound-effects/",
+      "date": "2026-12-24"
     },
     {
-      "id": "dutch-court-meta-camera-glasses-sales-ban",
+      "id": "tiktok-terms-ai-training-january-2027",
       "kind": "caution",
       "category": "Privacy",
-      "title": "Dutch court bans sales of Meta's camera glasses and bars AI training on the footage",
-      "summary": "The Amsterdam court said the glasses make it too easy to film people without them noticing. Fines start on 18 January if Meta does not comply. Lesson for shoots and events: tell people before you record with a wearable camera.",
-      "source": "The Verge",
-      "url": "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands",
+      "title": "TikTok's new terms let it train AI on what you post, starting 14 January",
+      "summary": "The terms for Singapore and most places outside the US now name AI training as a use of your content, private uploads included. Lesson: before posting client or talent footage, check you have the right to agree to that.",
+      "source": "Snopes",
+      "url": "https://www.snopes.com/fact-check/tiktok-ai-training-user-content/",
       "date": "2026-12-24"
     },
     {
-      "id": "claude-opus-5-6-sonnet-5-6-released",
+      "id": "higgsfield-kling-4-5-preview-45-second-video",
       "kind": "update",
-      "category": "Assistants",
-      "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, with Sonnet the new free default",
-      "summary": "Anthropic says Opus 5.6 reads dense documents and charts more closely and checks its work more, and Sonnet 5.6 gives clearer answers. Prices are unchanged. Eligible paid plans get up to double the usual limits until 3 January.",
-      "source": "Anthropic",
-      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-      "date": "2026-12-21"
+      "category": "Video",
+      "title": "Higgsfield adds Kling 4.5 Preview: one prompt, a 45-second scene with cuts and sound",
+      "summary": "The new Kling model puts several shots, dialogue, music and effects into one clip of up to 45 seconds, 15 more than before. Draft Mode gives a 480p preview before the full 1080p render. It is on Higgsfield's paid plans.",
+      "source": "Trend Hunter",
+      "url": "https://www.trendhunter.com/trends/single-prompt-video-generators",
+      "date": "2026-12-26"
     },
     {
-      "id": "gs-shop-ai-agent-ar-live-broadcasts",
+      "id": "citroen-ami-ai-animated-tiktok-micro-drama",
       "kind": "update",
-      "category": "Broadcast",
-      "title": "Korean shopping channel GS Shop halves AR set-building time with its own AI agent",
-      "summary": "GS Shop aired 52 live shows with augmented-reality sets this year, up from 10, after an in-house AI agent cut the build from 20 days to 10. Next year it plans a shared library of 3D sets so more designers can make them.",
-      "source": "Seoul Economic Daily",
-      "url": "https://en.sedaily.com/business/2026/12/22/gs-shop-expands-ar-broadcasts-with-in-house-ai-halves",
-      "date": "2026-12-22"
+      "category": "Advertising",
+      "title": "Citroën's agency makes a six-episode animated TikTok drama with AI in about a month",
+      "summary": "BETC Fullsix used Vermeer, its in-house AI tool, to animate a manga-style Christmas romance starring the Citroën Ami. People still did the creative direction, scripts and editing. A pilot set the look for the other five.",
+      "source": "Adtech Today",
+      "url": "https://adtechtoday.com/citroen-ami-ai-micro-drama-tiktok",
+      "date": "2026-12-24"
     },
     {
-      "id": "fake-meta-muse-app-steals-facebook-logins",
+      "id": "keepmirai-office-ai-attached-files-stolen",
       "kind": "caution",
-      "category": "Scam",
-      "title": "Apple removes five fake Meta AI apps built to hijack Facebook accounts past two-step codes",
-      "summary": "Some posed as Meta's Muse AI agent and paid to rank above the real apps. Logging in through one handed over your Facebook session, pages and ad accounts. Before you sign in, check the developer is Meta Platforms, Inc.",
-      "source": "Bitdefender",
-      "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/fake-muse-apps-app-store-facebook-hijacking",
-      "date": "2026-12-24"
+      "category": "Data security",
+      "title": "Intruder downloads 401 files that staff had attached to a Japanese office AI chatbot",
+      "summary": "Future-In shut its KeepMIRAI service after the break-in on 17 December. It did not train its AI on customer data, but the attached files were still stored. Lesson: attach only what the AI needs, and nothing confidential.",
+      "source": "Cyberttak",
+      "url": "https://cyberttak.com/news/keepmirai-and-officebot-breaches-files-given-to-ai-stolen-e4d3c0eb",
+      "date": "2026-12-23"
     }
   ]
 };
