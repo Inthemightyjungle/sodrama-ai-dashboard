@@ -39,7 +39,9 @@ window.SD_NEWS = {
       "summary": "BETC Fullsix used Vermeer, its in-house AI tool, to animate a manga-style Christmas romance starring the Citroën Ami. People still did the creative direction, scripts and editing. A pilot set the look for the other five.",
       "source": "Adtech Today",
       "url": "https://adtechtoday.com/citroen-ami-ai-micro-drama-tiktok",
-      "date": "2026-12-24"
+      "date": "2026-12-24",
+      "image": "https://www.bandt.com.au/information/uploads/2026/12/citroen.png",
+      "credit": "Image: Citroën, via B&T"
     },
     {
       "id": "keepmirai-office-ai-attached-files-stolen",
