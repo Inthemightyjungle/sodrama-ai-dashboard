@@ -1,28 +1,6 @@
 window.SD_NEWS = {
-  "updated": "2026-12-28T06:50:57+08:00",
+  "updated": "2026-12-28T06:52:19+08:00",
   "stories": [
-    {
-      "id": "netflix-german-dubbing-ai-voice-clone-consent",
-      "kind": "update",
-      "category": "Dubbing",
-      "title": "From January, Netflix must ask German voice actors before cloning a voice with AI",
-      "summary": "A deal with the actors' union BFFS requires separate, explicit consent and extra pay for any AI voice clone. It gives no right to refuse AI training on past recordings, so some actors still will not sign. Note it for dubbing work.",
-      "source": "The Asia Business Daily",
-      "url": "https://view.asiae.co.kr/en/article/2026122712472458391",
-      "date": "2026-12-27",
-      "image": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/012f/live/300b4d20-feec-11f1-9d10-b1d652b84ce0.jpg",
-      "credit": "Image: BBC"
-    },
-    {
-      "id": "singapore-police-csa-ai-tools-data-breaches",
-      "kind": "caution",
-      "category": "Data security",
-      "title": "Singapore police and CSA say AI tools were used in the recent run of data breaches",
-      "summary": "NHG Health, MoneyMax, Koufu and Aspial Lifestyle all reported breaches in the past month, and stolen details feed follow-up scams. Lesson: a caller who knows your details is not proof they are genuine. Turn on two-step login.",
-      "source": "AsiaOne",
-      "url": "https://www.asiaone.com/singapore/csa-police-ai-data-breaches",
-      "date": "2026-12-27"
-    },
     {
       "id": "tencent-hy-world-3-editable-3d-worlds",
       "kind": "update",
@@ -32,6 +10,30 @@ window.SD_NEWS = {
       "source": "Pandaily",
       "url": "https://pandaily.com/tencent-hunyuan-hy-world-3-navigable-editable-3d-worlds",
       "date": "2026-12-23"
+    },
+    {
+      "id": "netflix-german-dubbing-ai-voice-clone-consent",
+      "kind": "update",
+      "category": "Dubbing",
+      "title": "From January, Netflix must ask German voice actors before cloning a voice with AI",
+      "summary": "A deal with the actors' union BFFS requires separate, explicit consent and extra pay for any AI voice clone. It gives no right to refuse AI training on past recordings, so some actors still will not sign. Note it for dubbing work.",
+      "source": "The Asia Business Daily",
+      "url": "https://view.asiae.co.kr/en/article/2026122712472458391",
+      "date": "2026-12-27",
+      "image": "https://cphoto.asiae.co.kr/listimglink/1/2026122712422259121_1798342942.jpg",
+      "credit": "Image: Yonhap News, via The Asia Business Daily"
+    },
+    {
+      "id": "singapore-police-csa-ai-tools-data-breaches",
+      "kind": "caution",
+      "category": "Data security",
+      "title": "Singapore police and CSA say AI tools were used in the recent run of data breaches",
+      "summary": "NHG Health, MoneyMax, Koufu and Aspial Lifestyle all reported breaches in the past month, and stolen details feed follow-up scams. Lesson: a caller who knows your details is not proof they are genuine. Turn on two-step login.",
+      "source": "AsiaOne",
+      "url": "https://www.asiaone.com/singapore/csa-police-ai-data-breaches",
+      "date": "2026-12-27",
+      "image": "https://media.thetechrevolutionist.com/uploads/iris_e0f77997471ccbd706d457034d1f_49aa64b0ca.jpeg",
+      "credit": "Image: Wikimedia Commons, via The Tech Revolutionist"
     },
     {
       "id": "christmas-markets-shoppers-push-back-ai-ads",
