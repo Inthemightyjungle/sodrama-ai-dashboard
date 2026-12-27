@@ -284,6 +284,22 @@ def hr(b):
     h.click('[data-act=cme]'); h.fill('#c-key', DESIGN); h.click('#dlg [type=submit]'); chk('HR can add a department\u2019s key', until(h, "TS.net && TS.net.me.hr && TS.net.me.team==='design'", 15), text(h)[:200]); ready(h); chk('and has every page then', nav(h) == ['Our list', 'Our requests', 'Past trips', 'HR desk', 'Setup'], nav(h)); shut(a, h)
 
 
+# ---------- HR says yes: the trip goes into a calendar. And what others thought of a trip, where people choose ----------
+def answers(b):
+    fill(); a = inside(b, STUDIO); n = inside(b, STUDIO); d = inside(b, DESIGN); h = inside(b, HR); add(a, 'NAB'); reason(a, 0); a.click('[data-act=lsend]'); send(a, STUDIO); chk('a trip is sent', stored(lambda x: any('/trips/' in k for k in x))); go(a, 'requests')
+    chk('nothing for the calendar before HR answers', sees(a, 'With HR') and a.locator('.calb, .calask').count() == 0, text(a)[:300]); go(h, 'hr'); until(h, 'TS.hr.rowsAll().length===1'); h.click('.hev-h'); h.click('[data-act=decide][data-v=ok]'); chk('HR reads what happens next', sees(h, 'can add it to their calendar now', '#toast'), toast(h))
+    chk('the person sees the yes at once', sees(a, 'HR approved NAB Show'), text(a)[:300]); chk('so does a colleague, on another device', until(n, "document.querySelectorAll('.nav .due.yes').length===1"), nav(n)); chk('another department does not', d.locator('.nav .due.yes').count() == 0 and d.evaluate('TS.remind.fresh().length') == 0)
+    team_docs = lambda: json.dumps({k: v for k, v in back.docs().items() if k.startswith('teams/')}, sort_keys=True); was = team_docs(); a.click('.calask [data-act=cal]'); a.wait_for_selector('.crs')
+    with a.expect_download() as dl: a.click('[data-act=calsave]')
+    f = os.path.join(TMP, 'trip.ics'); dl.value.save_as(f); t = open(f, encoding='utf8', newline='').read(); flat = t.replace('\r\n ', ''); chk('a calendar file with a plain name', dl.value.suggested_filename == 'NAB Show.ics', dl.value.suggested_filename); chk('with the days away and the reminders', t.count('BEGIN:VEVENT') >= 4 and 'SUMMARY:NAB Show\\, Las Vegas' in flat and 'BEGIN:VALARM' in t, t[:500])
+    chk('without a price, a reason, a key or a device', not re.search('S\\$|side by side saves|K7MP|' + uid(a), flat), re.findall('S\\$|side by side saves|K7MP', flat)); chk('it says what to do with the file', sees(a, 'press Import', '#dlg'), dlg(a)); a.click('#dlg .dlg-f [data-act=close]'); chk('the note is gone, the button says so', a.locator('.calask').count() == 0 and 'Reminders saved' in text(a), text(a)[:300]); go(n, 'requests'); chk('the colleague can still add it', sees(n, 'HR approved NAB Show') and n.locator('.reqs .calb').count() == 1); chk('who added what stays on the device', team_docs() == was)
+    h.click('[data-act=decide][data-v=hold]'); chk('HR takes the yes back: nothing to add any more', until(n, "!document.querySelector('.calb') && !document.querySelector('.calask')"), text(n)[:300])
+    # what a trip was like
+    go(a, 'results'); a.wait_for_selector('.shot'); chk('no ratings yet, no empty strip', a.locator('.rated').count() == 0); go(d, 'past'); d.click('[data-act=rate]'); d.wait_for_selector('#dlg .stars'); [d.locator('#dlg .stars').nth(i).locator('label').nth(k).click() for i, k in ((0, 4), (1, 3))]; d.fill('#fb-note', 'Go for the two big halls.'); d.click('#dlg [data-act=fbsave]')
+    chk('one department rates, the other sees it in its scan', until(a, "document.querySelectorAll('.rcd').length===1"), text(a)[:300]); x = a.locator('.rcd').inner_text().replace('\n', ' ') if a.locator('.rcd').count() else ''; chk('with stars, the department, a word and the next date', all(k in x for k in ('IBC', '4.5', T['design'] + ' went, Sep 2026', 'two big halls', 'Next: ')), x); chk('never who it was', uid(d) not in a.evaluate('document.body.innerHTML'))
+    row = a.locator('[data-k="r-ibc"], [data-k="s-ibc"]'); chk('and on the event itself', row.count() == 1 and 'Rated by ' + T['design'] in row.inner_text(), row.inner_text() if row.count() else 'not on the page'); g = around(b); go(g, 'results'); g.wait_for_selector('.shot'); chk('with only the link, nobody reads what a department thought', g.locator('.rated, .rl').count() == 0 and 'two big halls' not in g.evaluate('document.body.innerHTML')); shut(a, n, d, h, g)
+
+
 # ---------- Rescan: the newest shared list, for everyone, without any AI ----------
 def rescan(b):
     fill(); now = json.load(open(os.path.join(ROOT, 'found.json'), encoding='utf8')); net = {'j': now, 'n': 0, 'off': False}; new = json.loads(json.dumps(now)); fx = [f for f in now['fix'] if f['fy'] == 2027 and f['set'].get('from') and not f['id'].startswith('f-')][0]
@@ -361,7 +377,7 @@ def phone(b):
     add(v, 'NAB'); reason(v, 0); v.click('[data-act=lsend]'); v.wait_for_selector('#s-key'); chk('the Send window fits the smallest phone', wide(v) == 0 and v.evaluate(zoom) == 0 and v.evaluate("document.querySelector('#dlg .dlg').scrollWidth-document.querySelector('#dlg .dlg').clientWidth") <= 0, [wide(v), v.evaluate(zoom)]); shut(g, s, v)
 
 
-PARTS = {f.__name__: f for f in (gate, first, guest, joins, later, team, race, hr, rescan, keys, offline, tricks, phone)}
+PARTS = {f.__name__: f for f in (gate, first, guest, joins, later, team, race, hr, answers, rescan, keys, offline, tricks, phone)}
 with sync_playwright() as p:
     br = p.chromium.launch()
     for n, f in PARTS.items():

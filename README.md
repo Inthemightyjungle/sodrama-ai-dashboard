@@ -26,7 +26,7 @@ These rules are in `firestore.rules`. Google's database checks them on every rea
 - **A key got out, or someone left:** press the round arrow next to the department. The old key stops working at once, and everyone there types the new one. The list and the trips stay.
 - **Keep an eye on it:** each key shows how many devices use it and when it was last typed.
 - **The HR key:** keep it in a password manager, inside HR. It is shown once, when it is made. After that nobody can look it up, not even HR. **New HR key** makes another one, and the one before stops working in that same moment.
-- **Requests:** trips land on the **HR desk** by themselves. Approve, hold or decline, and the department sees it at once. **Download Excel** gives the workbook with the budget charts.
+- **Requests:** trips land on the **HR desk** by themselves. Approve, hold or decline, and the department sees it at once. After a yes, it can put the trip in its calendar, and so can HR. **Download Excel** gives the workbook with the budget charts.
 - **Shared computer:** press the key at the top right, then **Lock this device**.
 - **A new year, or new teams:** change them on the **Setup** page, or load a new setup file there.
 
@@ -37,6 +37,20 @@ There is a **Rescan** button on every page. It brings the newest list of events,
 - A new event is added to the list. An event with a new date, place or price is updated, and its page still shows what it was before.
 - A trip that was already sent keeps the dates it was sent with. It then says **Dates changed since you sent it**, for the sender and for HR.
 - The list is the file `found.json`. How it is kept up to date is described below, under **Keep the events up to date**.
+
+## Once HR says yes
+
+An approved trip gets an **Add to calendar** button. It puts the days away and the reminders into Outlook, Google Calendar or Apple Calendar: book, buy the ticket before its price goes up, check passports and visas, fly tomorrow, rate the trip, share what you learned. Each one can be left out.
+
+- **Outlook:** open the saved file, pick your calendar and press **Import**. If nothing happens, open Calendar in Outlook, then **Add calendar**, then **Upload from file**.
+- **Google Calendar:** open its import page on a computer, choose the file and press **Import**.
+- **On a phone:** press the plus next to a reminder. It opens in Outlook or Google Calendar, ready to save.
+- Colleagues can often see a calendar. So it holds no price, no reason, and nothing about who goes or how many. What was added is remembered on that device only.
+- When a trip changes, HR answers again, and the button then says **Update my calendar**.
+
+## What others thought of a trip
+
+Star ratings show up where people choose. **Rated by our teams** is at the top of every scan, also for trips that are on no list of events. Gold stars stand next to the name of an event, on its page, on the travel list and on the HR desk. They say which department gave them, never who. Someone with only the app link does not see them.
 
 ## What a key does not do
 
@@ -83,6 +97,8 @@ There is nothing to build. The folder is the website.
 | `js/cost.js`, `js/score.js` | Dates, costs and scoring |
 | `js/send.js`, `js/box.js`, `js/export.js` | The Excel files, and the checks on everything that arrives at HR |
 | `js/ai.js` | Web search and writing help. `engine` is the one place that calls a model |
+| `js/cal.js`, `js/remind.js` | The reminders for an approved trip, the calendar file and links, and the window for them |
+| `js/feedback.js`, `js/past.js` | Star ratings, which past trip belongs to which event, and the past trips page |
 | `js/scan.js`, `js/news.js` | How a change is spotted without AI, and the Rescan button |
 | `found.json` | The newest events and changes. Everybody's Rescan loads this file |
 | `tools/rescan.js`, `tools/seen.json` | The check that writes `found.json`, and the pages it has seen before |

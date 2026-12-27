@@ -80,20 +80,27 @@
     return y === 0 ? 'First ever show' : y === 1 ? 'Second year running' : (e.sq ? '' : 'About ') + y + ' years running';
   }
   function histPill(e) { return isNew(e) ? '<span class="pill new">' + icon('spark') + 'New event</span>' : yearsOf(e) != null ? '<span class="pill">' + icon('hist') + histText(e) + '</span>' : e.sp ? '' : '<span class="pill">' + icon('hist') + 'First year not confirmed</span>'; }
-  function plainName(s) { return String(s || '').toLowerCase().replace(/20\d\d/g, '').replace(/[^a-z0-9]+/g, ''); }
+  var plainName = F.plain, SAME = { canon: canon, known: function (c) { return !!D.CITY[c]; } };
+  function went(t, e) { return F.went(t, e, SAME); }
   /* past trips and what people said about them, worked out once and again only when something changes */
   var said = {};
-  function seen() { var f = DB.feedback(); if (said.p !== DB.S.past || said.f !== f) said = { p: DB.S.past, f: f, trips: F.trips(DB.S.past, f), ev: {} }; return said; }
+  function seen() { var f = DB.feedback(), P = lots().P; if (said.p !== DB.S.past || said.f !== f || said.l !== P) said = { p: DB.S.past, f: f, l: P, trips: F.trips(DB.S.past, f), ev: {}, y: {} }; return said; }
   function pastList() { return seen().trips; }
   function onEvent(e) {
-    var m = seen(), k = e.id + '|' + e.name; if (m.ev[k]) return m.ev[k];
-    var n = plainName(e.name), T = m.trips.filter(function (t) { var q = plainName(t.name); return t.ev ? t.ev === e.id : q.length > 3 && (q === n || (Math.min(q.length, n.length) > 6 && (q.indexOf(n) >= 0 || n.indexOf(q) >= 0))); }), ids = T.map(function (t) { return t.id; }), L = ids.length ? m.f.filter(function (f) { return has(ids, f.id); }) : [];
+    var m = seen(), k = e.id + '|' + e.name + '|' + e.city; if (m.ev[k]) return m.ev[k];
+    var T = m.trips.filter(function (t) { return went(t, e); }), ids = T.map(function (t) { return t.id; }), L = ids.length ? m.f.filter(function (f) { return has(ids, f.id); }) : [];
     return (m.ev[k] = { trips: T, said: L, s: F.stats(L) });
   }
   function pastOf(e) { return onEvent(e).trips; }
   function rating(v) { return v.toFixed(1); }
-  /* "4.2 by our teams", with both sets of stars on hover */
-  function ratePill(s) { return s ? '<span class="pill rate" data-tip="' + rating(s.all) + ' of 5 from ' + plural(s.n, 'person', 'people') + '|Overall experience ' + rating(s.x) + '\nRelevant to our work ' + rating(s.r) + '">' + icon('star') + '<span class="vh">Rated </span>' + rating(s.all) + ' by our teams</span>' : ''; }
+  /* every show our teams have rated, once each: with its event this year, or the next one we know of */
+  function rated(fy) {
+    var m = seen(); return m.y[fy] || (m.y[fy] = F.shows(m.trips, m.f, evs(fy), went).map(function (x) { x.nx = x.e || (x.trips[0].ev && evGet(x.trips[0].ev)) || null; return x; }));
+  }
+  function teamName(id) { var d = dept(id); return d ? d.name : ''; }
+  function rateTip(at) { var s = at.s; return ' data-tip="' + rating(s.all) + ' of 5 from ' + plural(s.n, 'person', 'people') + '|Overall experience ' + rating(s.x) + '\nRelevant to our work ' + rating(s.r) + '"'; }
+  /* gold stars, the number, and which team gave them: the line people must not miss when they choose */
+  function rateLine(at, big, tag, words) { tag = tag || 'p'; if (words == null) words = at && at.s ? 'Rated by ' + F.teams(at.said, teamName) : ''; return at && at.s ? '<' + tag + ' class="rl' + (big ? ' big' : '') + '"' + rateTip(at) + '>' + U.stars(at.s.all) + '<b class="num">' + rating(at.s.all) + '</b>' + (words ? '<span>' + esc(words) + '</span>' : '') + '</' + tag + '>' : ''; }
   function wentWho(t) { var L = (Array.isArray(t.d) ? t.d : []).map(function (x) { var d = dept(x.id); return d ? d.name : ''; }).filter(Boolean); return L.length ? U.listing(L) : 'One of our teams'; }
   function wentWhen(t) { var x = C.pd(t.from); return C.MON[x.getMonth()] + ' ' + x.getFullYear(); }
   function repPill(p) { return p.length ? '<span class="pill rep">' + icon('alert') + 'Repeat: ' + esc(wentWho(p[0])) + ' went, ' + wentWhen(p[0]) + '</span>' : ''; }
@@ -143,10 +150,10 @@
 
   /* ================= shared parts ================= */
   function bar() {
-    var num = { list: st.dept ? entries(st.fy).length : 0, requests: myReqs().length }, late = TS.past ? TS.past.due().length : 0, r = st.route, L = DB.S.guest && DB.S.admin && !st.dept ? [] : [['list', 'list', my(1) + ' list'], ['requests', 'ticket', my(1) + ' requests']]; if (!DB.S.guest || DB.S.admin) L.push(['past', 'hist', 'Past trips']);
+    var num = { list: st.dept ? entries(st.fy).length : 0, requests: myReqs().length }, late = TS.past ? TS.past.due().length : 0, yes = TS.remind ? TS.remind.fresh().length : 0, r = st.route, L = DB.S.guest && DB.S.admin && !st.dept ? [] : [['list', 'list', my(1) + ' list'], ['requests', 'ticket', my(1) + ' requests']]; if (!DB.S.guest || DB.S.admin) L.push(['past', 'hist', 'Past trips']);
     if (DB.S.admin) L.push(['hr', 'chart', 'HR desk'], ['setup', 'sliders', 'Setup']);
     return '<div class="bar-w" data-k="bar"><header class="bar glass' + (DB.S.admin ? ' full' : '') + (DB.S.cloud ? ' kb' : '') + '"><a class="brand" href="#search" aria-label="' + esc(TS.setup.named('Travel Scanner')) + ', search">' + (D.ORG.logo ? '<img src="' + esc(D.ORG.logo) + '" alt="' + esc(D.ORG.full || D.ORG.name) + '">' : icon('brand', 'mark')) + '<span>Travel Scanner</span></a><nav class="nav" aria-label="Main">'
-      + L.map(function (x) { return '<a href="#' + x[0] + '"' + (r === x[0] ? ' aria-current="page"' : '') + ' aria-label="' + x[2] + (x[0] === 'requests' && late ? ', ' + plural(late, 'trip') + ' to rate' : '') + '">' + icon(x[1]) + '<span class="tx">' + x[2] + '</span>' + (num[x[0]] ? '<span class="n">' + num[x[0]] + '</span>' : '') + (x[0] === 'requests' && late ? '<span class="due">' + icon('star') + '</span>' : '') + '</a>'; }).join('')
+      + L.map(function (x) { return '<a href="#' + x[0] + '"' + (r === x[0] ? ' aria-current="page"' : '') + ' aria-label="' + x[2] + (x[0] === 'requests' ? (yes ? ', ' + plural(yes, 'trip') + ' approved' : late ? ', ' + plural(late, 'trip') + ' to rate' : '') : '') + '">' + icon(x[1]) + '<span class="tx">' + x[2] + '</span>' + (num[x[0]] ? '<span class="n">' + num[x[0]] + '</span>' : '') + (x[0] === 'requests' && (yes || late) ? '<span class="due' + (yes ? ' yes' : '') + '">' + icon(yes ? 'check' : 'star') + '</span>' : '') + '</a>'; }).join('')
       + '</nav>' + TS.news.button() + (DB.S.cloud ? TS.cloud.bar() : DB.S.solo ? '' : '<claude-comment data-k="cmt"></claude-comment><claude-share data-k="share"></claude-share>') + '</header></div>';
   }
   function year(id) {
@@ -246,7 +253,7 @@
     var tp = topicsNow(), d = dept(), f = d && focusOf(d.id);
     return evs(st.fy).map(function (e) {
       var r = S.relevance(tp, e.topics), p = basePlan(e), fx = !!f && !!wordHit(e, f.words), at = onEvent(e), ip = F.blend(S.importance(e, Math.min(100, r.pct + (fx ? 10 : 0)), p.perPax, cfg()), at.s);
-      return { e: e, m: r.pct, hit: r.hit, p: p, rg: region(e), i: ip.total, ip: ip.parts, fx: fx, past: at.trips, s: at.s, y: yearsOf(e), nw: isNew(e) };
+      return { e: e, m: r.pct, hit: r.hit, p: p, rg: region(e), i: ip.total, ip: ip.parts, fx: fx, past: at.trips, at: at, s: at.s, y: yearsOf(e), nw: isNew(e) };
     });
   }
   /* how important one event is for this team, the same number the results show */
@@ -260,20 +267,32 @@
   }
   function shot(x) {
     var e = x.e, k = imgOf(e);
-    return '<article class="shot onphoto' + (has(st.sel, skey(e)) ? ' sel' : '') + '" data-k="s-' + esc(e.id) + '"><img src="img/' + k + '.jpg" alt=""' + pos(e) + '><div class="topl">' + lens(e.cat, 1) + '</div><div class="topr">' + tickBtn(e) + '</div>'
-      + (x.past.length || onList(e) || TS.news.pill(e) ? '<div class="bang">' + listPill(e) + TS.news.pill(e) + repPill(x.past) + ratePill(x.s) + '</div>' : '')
-      + '<div class="cap"><div class="capt"><div><h3><a class="hit" href="#trip-' + esc(e.id) + '" data-act="open" data-id="' + esc(e.id) + '">' + esc(e.name) + '</a></h3><p class="where">' + esc(e.city) + ', ' + C.fmtRange(e.from, e.to) + (e.st !== 'ok' ? ' (' + (e.st === 'exp' ? 'expected' : 'check') + ')' : '') + '</p></div>' + ring(x.i, impTip(x)) + '</div>'
+    return '<article class="shot onphoto' + (has(st.sel, skey(e)) ? ' sel' : '') + '" data-k="s-' + esc(e.id) + '"><img src="img/' + k + '.jpg" alt=""' + pos(e) + '><span class="tap" data-act="open" data-id="' + esc(e.id) + '"></span><div class="topl">' + lens(e.cat, 1) + '</div><div class="topr">' + tickBtn(e) + '</div>'
+      + (x.past.length || onList(e) || TS.news.pill(e) ? '<div class="bang">' + listPill(e) + TS.news.pill(e) + repPill(x.past) + '</div>' : '')
+      + '<div class="cap"><div class="capt"><div><h3><a class="hit" href="#trip-' + esc(e.id) + '" data-act="open" data-id="' + esc(e.id) + '">' + esc(e.name) + '</a></h3><p class="where">' + esc(e.city) + ', ' + C.fmtRange(e.from, e.to) + (e.st !== 'ok' ? ' (' + (e.st === 'exp' ? 'expected' : 'check') + ')' : '') + '</p>' + rateLine(x.at) + '</div>' + ring(x.i, impTip(x)) + '</div>'
       + '<p class="nums"><span><b class="num">' + money(x.p.perPax) + '</b> each</span><span>' + (x.nw ? '<span class="pill new">' + icon('spark') + 'New event</span>' : yearsOf(e) != null ? histText(e) : '') + '</span></p></div></article>';
   }
   function row(x) {
-    var e = x.e, k = imgOf(e), deal = dealOf(e), marks = listPill(e) + TS.news.pill(e) + repPill(x.past || pastOf(e)) + ratePill(x.s || onEvent(e).s) + histPill(e);
+    var e = x.e, k = imgOf(e), deal = dealOf(e), at = x.at || onEvent(e), marks = listPill(e) + TS.news.pill(e) + repPill(at.trips) + histPill(e);
     if (x.fx) marks += '<span class="pill">' + icon('compass') + 'Fits your focus</span>';
     if (e.st !== 'ok') marks += '<span class="pill">' + icon(e.st === 'chk' ? 'alert' : 'clock') + DATES[e.st] + '</span>';
     if (deal) marks += '<span class="pill">' + icon('tag') + esc(deal) + '</span>';
     if (e.live) marks += '<span class="pill">' + icon('globe') + 'Found live, please check</span>';
     if (x.p.home) marks += '<span class="pill">' + icon('home') + 'No flight needed</span>';
-    return '<article class="pane ev' + (has(st.sel, skey(e)) ? ' sel' : '') + '" data-k="r-' + esc(e.id) + '"><div class="ph onphoto"><img src="img/t/' + k + '.jpg" alt="" loading="lazy"' + pos(e) + '>' + (x.i ? ring(x.i, impTip(x)) : '') + '</div><div class="bd2"><h3><a class="hit" href="#trip-' + esc(e.id) + '" data-act="open" data-id="' + esc(e.id) + '">' + esc(e.name) + '</a></h3><p class="where">' + esc(e.city) + ', ' + C.fmtRange(e.from, e.to) + '</p><p class="ln">' + esc(e.line) + '</p>'
+    return '<article class="pane ev' + (has(st.sel, skey(e)) ? ' sel' : '') + '" data-k="r-' + esc(e.id) + '"><div class="ph onphoto"><img src="img/t/' + k + '.jpg" alt="" loading="lazy"' + pos(e) + '>' + (x.i ? ring(x.i, impTip(x)) : '') + '</div><div class="bd2"><h3><a class="hit" href="#trip-' + esc(e.id) + '" data-act="open" data-id="' + esc(e.id) + '">' + esc(e.name) + '</a></h3><p class="where">' + esc(e.city) + ', ' + C.fmtRange(e.from, e.to) + '</p>' + rateLine(at) + '<p class="ln">' + esc(e.line) + '</p>'
       + (marks ? '<div class="marks">' + marks + '</div>' : '') + '</div><div class="end"><b class="num">' + money(x.p.perPax) + '</b><span>each</span><div class="acts">' + tickBtn(e) + '</div></div></article>';
+  }
+  /* on top of every scan: what our teams have been to and how they rated it. Also trips that are not on the list of events, which nobody would see otherwise */
+  function ratedCard(x) {
+    var e = x.nx, t = x.trips[0], id = e ? e.id : t.id, w = F.word(x.said, 96), pic = imgOf(e || { city: t.city, cat: t.cat, img: '' });
+    return '<article class="pane rcd" data-k="rcd-' + esc(id) + '"><img src="img/t/' + pic + '.jpg" alt="" loading="lazy"' + (e ? pos(e) : '') + '><div class="rcd-b"><h3>' + (e ? '<a class="hit" href="#trip-' + esc(e.id) + '" data-act="open" data-id="' + esc(e.id) + '">' + esc(e.name) + '</a>' : esc(t.name)) + '</h3>' + rateLine(x, true, 'p', x.s.n > 1 ? plural(x.s.n, 'rating') : '')
+      + (w ? '<blockquote>' + esc(w) + '</blockquote>' : '') + '<div class="rcd-n"><span>' + esc(wentWho(t)) + ' went, ' + wentWhen(t) + '</span>' + (e ? '<b>' + (e.off ? 'Cancelled this year' : 'Next: ' + C.fmtRange(e.from, e.to)) + '</b>' : '<button type="button" class="btn sm" data-act="replan" data-id="' + esc(t.id) + '">' + icon('refresh') + 'Plan it again</button>') + '</div></div></article>';
+  }
+  function ratedStrip() {
+    var tp = topicsNow(), L = F.order(rated(st.fy).filter(function (x) {
+      var e = x.e, t = x.trips[0]; return (st.area === 'all' || region(e || { city: t.city, country: t.country }) === st.area) && (!st.cat || (e ? e.cat : t.cat) === st.cat) && (st.month == null || !!e && monthOf(e.from) === st.month);
+    }), function (x) { return S.relevance(tp, x.e ? x.e.topics : CAT_TOPICS[x.trips[0].cat] || []).pct > 0; }), cut = st.open.rated ? L : L.slice(0, 6);
+    return L.length ? '<section class="sec rated" data-k="rated"><div class="sec-h"><h2><span class="dot gold">' + icon('star') + '</span><span>Rated by our teams <small>' + L.length + '</small></span></h2><div class="sec-t">' + (cut.length < L.length ? '<button type="button" class="btn sm" data-act="allrated">Show all</button>' : '') + '<a class="btn sm" href="#past">' + icon('hist') + 'Past trips</a></div></div><div class="rcds">' + cut.map(ratedCard).join('') + '</div></section>' : '';
   }
   function vResults() {
     var d = dept(), all = ranked(), anyR = all.some(function (x) { return x.s; }), srt = st.sort === 'rated' && !anyR ? 'imp' : st.sort, opts = anyR ? SORTS.concat([RATED]) : SORTS, inArea = all.filter(function (x) { return st.area === 'all' || x.rg === st.area; });
@@ -295,12 +314,12 @@
         return '<button type="button" class="' + (L.length ? '' : 'none') + '" aria-pressed="' + (st.month === m) + '" data-act="month" data-v="' + m + '" aria-label="' + C.MON[m] + ', ' + plural(L.length, 'event') + '"><span>' + C.MON[m].charAt(0) + '<span class="mfull">' + C.MON[m].slice(1) + '</span></span><span class="ds">' + L.map(function (x) { return '<i class="k' + D.CATS[x.e.cat].n + '"></i>'; }).join('') + '</span></button>';
       }).join('') + '</div>'
       + '<div class="keys" role="group" aria-label="Type of event">' + cats.filter(function (g) { return g.n || st.cat === g.c; }).map(function (g) { return '<button type="button" class="key" data-k="ky-' + g.c + '" aria-pressed="' + (st.cat === g.c) + '" data-act="cat" data-v="' + g.c + '"><i class="k' + D.CATS[g.c].n + '"></i>' + esc(D.CATS[g.c].tag) + ' <b>' + g.n + '</b></button>'; }).join('') + '</div></section>'
-      + '<div class="sortbar" data-k="sortbar">' + (top.length ? '<div><h2>' + head + '</h2>' + (srt === 'imp' ? '<p>Ranked by team match, company priorities, ' + (anyR ? 'size, value and past ratings' : 'size and history, and value') + '.</p>' : '') + '</div>' : '<span></span>') + '<div class="seg" role="group" aria-label="Sort by">' + opts.map(function (a) { return '<button type="button" aria-pressed="' + (srt === a[0]) + '" data-act="sort" data-v="' + a[0] + '">' + a[1] + '</button>'; }).join('') + '</div></div>'
+      + ratedStrip() + '<div class="sortbar" data-k="sortbar">' + (top.length ? '<div><h2>' + head + '</h2>' + (srt === 'imp' ? '<p>Ranked by team match, company priorities, ' + (anyR ? 'size, value and past ratings' : 'size and history, and value') + '.</p>' : '') + '</div>' : '<span></span>') + '<div class="seg" role="group" aria-label="Sort by">' + opts.map(function (a) { return '<button type="button" aria-pressed="' + (srt === a[0]) + '" data-act="sort" data-v="' + a[0] + '">' + a[1] + '</button>'; }).join('') + '</div></div>'
       + (shown.length ? '' : '<section class="pane empty"><h2>No events in this view</h2><p>Try a wider area, more topics or the next year.</p><div class="chips"><button type="button" class="btn" data-act="widen">Show every area and month</button><button type="button" class="btn" data-act="fy" data-v="' + Math.min(FY0 + 3, st.fy + 1) + '">See ' + C.fyLabel(Math.min(FY0 + 3, st.fy + 1)) + '</button></div></section>')
       + (top.length ? '<section class="sec first" data-k="top" aria-label="' + esc(head) + '"><div class="tops">' + top.map(shot).join('') + '</div></section>' : '')
       + secs.map(function (g) {
-        var c = D.CATS[g.c], big = st.more[g.c] || st.cat === g.c || g.l.length <= FEW + 1, L = big ? g.l : g.l.slice(0, FEW);
-        return '<section class="sec" data-k="g-' + g.c + '"><div class="sec-h"><h2>' + catDot(g.c) + '<span>' + esc(c.label) + ' <small>' + g.l.length + '</small></span></h2>' + '<div class="sec-t"><button type="button" class="btn sm" data-act="selall" data-v="' + g.c + '" data-ids="' + esc(g.l.map(function (x) { return skey(x.e); }).join(' ')) + '">' + (g.l.every(function (x) { return has(st.sel, skey(x.e)); }) ? 'Untick all' : 'Select all') + '</button>' + (g.l.length > 1 ? sortMenu(g.c, g.how, opts) : '') + '</div></div><div class="list">' + L.map(row).join('') + '</div>' + (big ? '' : '<button type="button" class="btn moreb" data-act="more" data-v="' + g.c + '">' + icon('down') + 'Show ' + (g.l.length - FEW) + ' more</button>') + '</section>';
+        var c = D.CATS[g.c], L = st.more[g.c] || st.cat === g.c ? g.l : F.few(g.l, FEW, function (x) { return !!x.s; }), left2 = g.l.length - L.length; // a rated event never hides behind the button
+        return '<section class="sec" data-k="g-' + g.c + '"><div class="sec-h"><h2>' + catDot(g.c) + '<span>' + esc(c.label) + ' <small>' + g.l.length + '</small></span></h2>' + '<div class="sec-t"><button type="button" class="btn sm" data-act="selall" data-v="' + g.c + '" data-ids="' + esc(g.l.map(function (x) { return skey(x.e); }).join(' ')) + '">' + (g.l.every(function (x) { return has(st.sel, skey(x.e)); }) ? 'Untick all' : 'Select all') + '</button>' + (g.l.length > 1 ? sortMenu(g.c, g.how, opts) : '') + '</div></div><div class="list">' + L.map(row).join('') + '</div>' + (left2 ? '<button type="button" class="btn moreb" data-act="more" data-v="' + g.c + '">' + icon('down') + 'Show ' + left2 + ' more</button>' : '') + '</section>';
       }).join('') + TS.news.line()
       + (rest.length ? '<section class="sec" data-k="rest">' + (st.rest ? '<h2>Other events <small>outside your topics</small></h2><div class="list">' + order(rest, srt).map(row).join('') + '</div>' : '<button type="button" class="btn" data-act="rest">' + icon('down') + 'Show ' + plural(rest.length, 'event') + ' outside your topics</button>') + '</section>' : '')
       + '<section class="pane special" data-k="special"><img src="img/t/jewel.jpg" alt="" loading="lazy"><div><h2>Special request</h2><p>Need an event that is not listed, or not an obvious fit? Add it and tell HR why it matters.</p></div><button type="button" class="btn solid" data-act="special">' + icon('plus') + 'Add an event</button></section>' + foot() + '</main>' + tray();
@@ -368,12 +387,12 @@
   /* this trip already went to HR: offer that request, so nobody sends it twice by accident */
   function sentBox(e, d) {
     var r = st.dept && !d.req && myReqs().filter(function (x) { return x.ev && x.ev.id === e.id && x.fy === C.fyOf(e.from); })[0];
-    return r ? '<p class="note" data-k="sentbox">' + icon('ticket') + '<span>' + (DB.S.solo && !DB.inFile(r) ? 'This trip is under My requests already.' : ours() ? 'Your department already sent this trip to HR.' : 'You already sent this trip to HR.') + (r.temp && !r.s ? ' It is marked Temp.' : '') + ' <button type="button" class="lnk" data-act="editreq" data-id="' + esc(r.id) + '">Open that request</button></span></p>' : '';
+    return r ? '<p class="note" data-k="sentbox">' + icon('ticket') + '<span>' + (DB.status(r) === 'ok' ? 'HR approved this trip.' : DB.S.solo && !DB.inFile(r) ? 'This trip is under My requests already.' : ours() ? 'Your department already sent this trip to HR.' : 'You already sent this trip to HR.') + (r.temp && !r.s ? ' It is marked Temp.' : '') + ' <button type="button" class="lnk" data-act="editreq" data-id="' + esc(r.id) + '">Open that request</button></span>' + (TS.remind ? TS.remind.btn(r) : '') + '</p>' : '';
   }
   function repeatBox(past, d, s) {
     if (!past.length) return ''; var t = past[0], mine = dept() && (Array.isArray(t.d) ? t.d : []).some(function (x) { return x.id === st.dept; }), n = +t.n || 0;
     return '<section class="pane repeat" data-k="rep" role="note"><span class="bangi">!</span><div><h2>Repeat event</h2><p>' + esc(wentWho(t)) + ' went in ' + wentWhen(t) + (n ? ' with ' + plural(n, 'person', 'people') : '') + '. ' + (mine ? 'Say what will be different this time.' : 'Check with them first, so two teams do not bring back the same thing.') + '</p>'
-      + (s ? '<div class="marks">' + ratePill(s) + '<button type="button" class="lnk" data-act="tosaid">See what they said</button></div>' : '') + '</div>'
+      + (s ? '<button type="button" class="lnk" data-act="tosaid">See what they said</button>' : '') + '</div>'
       + (mine ? '' : '<button type="button" class="chip" aria-pressed="' + !!d.chk + '" data-act="checked">' + (d.chk ? icon('check') + 'We have checked with them' : 'We have checked with them') + '</button>') + '</section>';
   }
   function miniPlan(p) {
@@ -407,15 +426,15 @@
     var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     return '<div class="amb" data-k="amb" style="background-image:url(' + (TS.blur[k] || TS.blur.night) + ')"></div><main id="main" class="wrap" data-k="trip">'
       + '<header class="hero onphoto" data-k="hero"><img src="img/' + k + '.jpg" alt=""' + ' style="object-position:' + (D.PHOTOS[k].pos || '50% 50%') + ';view-transition-name:pic"' + '><div class="t"><div><a class="btn" href="#results" aria-label="All events">' + icon('back') + '<span class="tx">All events</span></a></div><div><button type="button" class="btn" data-act="tolist" data-id="' + esc(e.id) + '" aria-label="' + (onList(e) ? 'On ' + my() + ' list. Open the list' : 'Add to ' + my() + ' list') + '">' + icon(onList(e) ? 'check' : 'plus') + '<span class="tx">' + (onList(e) ? 'On ' + my() + ' list' : 'Add to ' + my() + ' list') + '</span></button>' + (url ? '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="Event website">' + icon('out') + '<span class="tx">Event website</span></a>' : '') + '</div></div>'
-      + '<div class="b"><div class="hb1">' + lens(e.cat) + (isNew(e) ? '<span class="pill new">' + icon('spark') + 'New event</span>' : '') + (TS.news.kind(e) ? TS.news.pill(e) : '') + '</div><h1 tabindex="-1">' + esc(e.name) + '</h1><div class="facts"><span>' + icon('pin') + esc(e.city + (p.country !== e.city && p.country !== 'Other' ? ', ' + p.country : '')) + '</span><span>' + icon('calendar') + C.fmtRange(e.from, e.to) + '</span><span>' + icon(e.st === 'ok' ? 'check' : e.st === 'chk' ? 'alert' : 'clock') + DATES[e.st || 'ok'] + '</span>' + (!isNew(e) && yearsOf(e) != null ? '<span>' + icon('hist') + histText(e) + '</span>' : '') + '</div>' + (p.home ? '' : '<div class="cta">' + planBtn(e, 'white') + '</div>') + '</div><span class="credit">' + esc(D.PHOTOS[k].cap) + '</span></header>' + sentBox(e, d) + TS.news.box(e) + repeatBox(past, d, ev.s)
+      + '<div class="b"><div class="hb1">' + lens(e.cat) + (isNew(e) ? '<span class="pill new">' + icon('spark') + 'New event</span>' : '') + (TS.news.kind(e) ? TS.news.pill(e) : '') + '</div><h1 tabindex="-1">' + esc(e.name) + '</h1><div class="facts"><span>' + icon('pin') + esc(e.city + (p.country !== e.city && p.country !== 'Other' ? ', ' + p.country : '')) + '</span><span>' + icon('calendar') + C.fmtRange(e.from, e.to) + '</span><span>' + icon(e.st === 'ok' ? 'check' : e.st === 'chk' ? 'alert' : 'clock') + DATES[e.st || 'ok'] + '</span>' + (!isNew(e) && yearsOf(e) != null ? '<span>' + icon('hist') + histText(e) + '</span>' : '') + '</div>' + (ev.s ? '<button type="button" class="rh" data-act="tosaid" aria-label="Rated ' + rating(ev.s.all) + ' of 5 by ' + esc(F.teams(ev.said, teamName)) + '. See what they said">' + rateLine(ev, true, 'span') + icon('down') + '</button>' : '') + (p.home ? '' : '<div class="cta">' + planBtn(e, 'white') + '</div>') + '</div><span class="credit">' + esc(D.PHOTOS[k].cap) + '</span></header>' + sentBox(e, d) + TS.news.box(e) + repeatBox(past, d, ev.s)
       + '<div class="trip"><div class="main">'
 
       /* what it covers */
-      + '<section class="blk" data-k="b1"><h2>What it covers</h2>' + (e.line ? '<p class="lead">' + esc(e.line) + '</p>' : '')
+      + (e.line || (e.covers || []).length || e.note || deal || (e.also || []).length || e.live ? '<section class="blk" data-k="b1"><h2>What it covers</h2>' + (e.line ? '<p class="lead">' + esc(e.line) + '</p>' : '')
       + ((e.covers || []).length ? '<ul class="covers">' + e.covers.map(function (x, n) { return '<li class="pane">' + icon(hints(e.covers, c.icon)[n]) + '<span>' + esc(x) + '</span></li>'; }).join('') + '</ul>' : '')
       + (e.note ? '<p class="note">' + icon('info') + '<span>' + esc(e.note) + '</span></p>' : '') + (deal ? '<p class="note">' + icon('tag') + '<span>' + esc(deal) + '. <a class="lnk" href="' + esc(google(e.name + ' ' + e.from.slice(0, 4) + ' early bird discount')) + '" target="_blank" rel="noopener">Look for discounts' + icon('out') + '</a></span></p>' : '')
       + (e.also || []).map(function (a) { return '<p><a class="lnk" href="' + esc(a.u) + '" target="_blank" rel="noopener">' + esc(a.t) + icon('out') + '</a></p>'; }).join('')
-      + (e.live && DB.S.canWrite && DB.S.hosted ? '<p class="note">' + icon('globe') + '<span>Found on the web on ' + C.fmtDate(e.at || TODAY) + '. Check the event website first. <button type="button" class="lnk" data-act="dropfound" data-id="' + esc(e.id) + '">Remove this event</button></span></p>' : '') + '</section>'
+      + (e.live && DB.S.canWrite && DB.S.hosted ? '<p class="note">' + icon('globe') + '<span>Found on the web on ' + C.fmtDate(e.at || TODAY) + '. Check the event website first. <button type="button" class="lnk" data-act="dropfound" data-id="' + esc(e.id) + '">Remove this event</button></span></p>' : '') + '</section>' : '')
       + (e.sp ? '' : trackRecord(e, past)) + (ev.s ? TS.past.block(e, ev) : '')
 
       /* why it fits */
@@ -489,8 +508,8 @@
     return '<div class="amb" data-k="amb" style="background-image:url(' + TS.blur['sky'] + ')"></div><main id="main" class="wrap" data-k="reqs"><div class="head two"><div><h1 tabindex="-1">' + (real ? plural(real, 'request') + ', ' + money(sum) : L.length ? plural(L.length, 'Temp trip') : 'No requests yet') + '</h1>' + (L.length ? '' : '<p>Find an event, check the cost and send it to HR.</p>') + '</div><div class="act3">' + (DB.S.solo && TS.send ? TS.send.head() : '') + '<a class="btn' + (DB.S.solo && L.length ? '' : ' solid') + '" href="#search">' + icon('search') + 'Find an event</a></div></div>'
       + (!DB.S.ready ? '<p class="scan"><span class="spin"></span>Loading your requests</p>' : '') + (DB.S.late ? '<p class="note">' + icon('info') + '<span>Saved requests are taking a while to load. They may be out of date.</span></p>' : '')
       + (tmp.length ? '<p class="note tmpn">' + icon('key') + '<span><b>' + (tmp.length === 1 ? 'One trip is' : tmp.length + ' trips are') + ' marked Temp.</b> HR sees ' + (tmp.length === 1 ? 'it' : 'them') + ', but does not count ' + (tmp.length === 1 ? 'it' : 'them') + ' until someone types the access key. After 14 days a Temp trip is removed.</span><button type="button" class="btn solid" data-act="creal">Confirm with the key</button></p>' : '')
-      + (TS.past ? TS.past.ask() : '') + (L.length ? '<div class="reqs">' + L.map(function (r) {
-        var dp = dept(r.dept); return '<article class="pane ev" data-k="q-' + esc(r.id) + '"><div class="ph"><img src="img/t/' + imgOf(r.ev) + '.jpg" alt=""' + pos(r.ev) + '></div><div class="bd2"><h3>' + esc(r.ev.name) + '</h3><p class="where">' + esc(r.ev.city) + ', ' + C.fmtRange(r.ev.from, r.ev.to) + '</p><p class="ln">' + esc(dp ? dp.name : r.dept) + ', ' + plural(r.pax, 'person', 'people') + '</p><div class="marks">' + reqTag(r) + '</div>' + TS.news.movedNote(r) + '</div><div class="end"><b class="num">' + money(r.total) + '</b><span>' + money(r.per) + ' each</span><div class="acts"><button type="button" class="btn sm" data-act="sheet" data-id="' + esc(r.id) + '">' + icon('table') + 'Trip sheet</button>' + (TS.past ? TS.past.again(r) : '') + '<button type="button" class="rnd" data-act="editreq" data-id="' + esc(r.id) + '" aria-label="Edit ' + esc(r.ev.name) + '">' + icon('pen') + '</button><button type="button" class="rnd" data-act="askremove" data-id="' + esc(r.id) + '" aria-label="Withdraw ' + esc(r.ev.name) + '">' + icon('trash') + '</button></div></div></article>';
+      + (TS.remind ? TS.remind.ask() : '') + (TS.past ? TS.past.ask() : '') + (L.length ? '<div class="reqs">' + L.map(function (r) {
+        var dp = dept(r.dept); return '<article class="pane ev" data-k="q-' + esc(r.id) + '"><div class="ph"><img src="img/t/' + imgOf(r.ev) + '.jpg" alt=""' + pos(r.ev) + '></div><div class="bd2"><h3>' + esc(r.ev.name) + '</h3><p class="where">' + esc(r.ev.city) + ', ' + C.fmtRange(r.ev.from, r.ev.to) + '</p><p class="ln">' + esc(dp ? dp.name : r.dept) + ', ' + plural(r.pax, 'person', 'people') + '</p><div class="marks">' + reqTag(r) + (TS.remind ? TS.remind.btn(r) : '') + '</div>' + TS.news.movedNote(r) + '</div><div class="end"><b class="num">' + money(r.total) + '</b><span>' + money(r.per) + ' each</span><div class="acts"><button type="button" class="btn sm" data-act="sheet" data-id="' + esc(r.id) + '">' + icon('table') + 'Trip sheet</button>' + (TS.past ? TS.past.again(r) : '') + '<button type="button" class="rnd" data-act="editreq" data-id="' + esc(r.id) + '" aria-label="Edit ' + esc(r.ev.name) + '">' + icon('pen') + '</button><button type="button" class="rnd" data-act="askremove" data-id="' + esc(r.id) + '" aria-label="Withdraw ' + esc(r.ev.name) + '">' + icon('trash') + '</button></div></div></article>';
       }).join('') + '</div>' : '')
       + other.map(function (id) { var x = dept(id); return x ? '<p class="note" data-k="ot-' + esc(id) + '">' + icon('info') + '<span>You also sent requests for ' + esc(x.name) + '. <button type="button" class="lnk" data-act="team" data-v="' + esc(id) + '">Open ' + esc(x.name) + '</button></span></p>' : ''; }).join('') + (DB.S.solo && TS.send ? TS.send.back() : '') + foot() + '</main>';
   }
@@ -519,7 +538,7 @@
       var L = picked(), tp = topicsNow(), anyR = L.some(function (e) { return onEvent(e).s; });
       h = dlgHead('Side by side', 'Cost for one person') + '<div class="cmp" style="--n:' + L.length + '">' + L.map(function (e) {
         var p = planOf(e, draftOf(e)), r = S.relevance(tp, e.topics);
-        return '<div><img src="img/t/' + imgOf(e) + '.jpg" alt=""' + pos(e) + '><div class="in2"><h3>' + esc(e.name) + '</h3><dl><dt>Where</dt><dd>' + esc(e.city) + '</dd><dt>When</dt><dd>' + C.fmtRange(e.from, e.to) + '</dd><dt>Dates</dt><dd>' + (e.st === 'ok' ? 'Confirmed' : e.st === 'exp' ? 'Expected' : 'To check') + '</dd><dt>History</dt><dd>' + (isNew(e) ? 'New event' : yearsOf(e) != null ? yearsOf(e) + ' years' : 'Not confirmed') + '</dd><dt>We went before</dt><dd>' + (pastOf(e).length ? '! ' + esc(wentWho(pastOf(e)[0])) : 'No') + '</dd>' + (anyR ? '<dt>Our rating</dt><dd>' + (onEvent(e).s ? rating(onEvent(e).s.all) + ' of 5' : 'None yet') + '</dd>' : '') + '<dt>Days away</dt><dd>' + p.days + '</dd><dt>Match</dt><dd>' + r.pct + '%</dd>'
+        return '<div><img src="img/t/' + imgOf(e) + '.jpg" alt=""' + pos(e) + '><div class="in2"><h3>' + esc(e.name) + '</h3><dl><dt>Where</dt><dd>' + esc(e.city) + '</dd><dt>When</dt><dd>' + C.fmtRange(e.from, e.to) + '</dd><dt>Dates</dt><dd>' + (e.st === 'ok' ? 'Confirmed' : e.st === 'exp' ? 'Expected' : 'To check') + '</dd><dt>History</dt><dd>' + (isNew(e) ? 'New event' : yearsOf(e) != null ? yearsOf(e) + ' years' : 'Not confirmed') + '</dd><dt>We went before</dt><dd>' + (pastOf(e).length ? '! ' + esc(wentWho(pastOf(e)[0])) : 'No') + '</dd>' + (anyR ? '<dt>Our rating</dt><dd>' + (onEvent(e).s ? '<span class="rl">' + U.stars(onEvent(e).s.all) + '<b class="num">' + rating(onEvent(e).s.all) + '</b></span>' : 'None yet') + '</dd>' : '') + '<dt>Days away</dt><dd>' + p.days + '</dd><dt>Match</dt><dd>' + r.pct + '%</dd>'
           + C.LINES.map(function (l) { var v = C.lineAmt(p, l.key); return '<dt>' + l.label + '</dt><dd>' + (v ? money(v) : 'None') + '</dd>'; }).join('') + '<dt>Buffer</dt><dd>' + money(p.buffer) + '</dd></dl><a class="btn solid" style="align-self:end" href="#trip-' + esc(e.id) + '" data-act="openfrom" data-id="' + esc(e.id) + '" data-v="' + C.fyOf(e.from) + '">Choose this</a></div></div>';
       }).join('') + '</div>';
     }
@@ -529,6 +548,7 @@
     if (m.t === 'past' && TS.past) h = TS.past.form(m);
     if (m.t === 'rate' && TS.past) h = TS.past.rateForm(m);
     if (m.t === 'said' && TS.past) h = TS.past.saidDlg(m);
+    if (m.t === 'cal' && TS.remind) h = TS.remind.dlg(m);
     if (m.t === 'why' && TS.list) h = TS.list.whyDlg(m);
     if (m.t === 'sendall' && TS.list) h = TS.list.sendDlg(m);
     if (m.t === 'temp' && TS.hr) h = TS.hr.tempDlg(m);
@@ -537,15 +557,17 @@
     if (m.t === 'confirm') h = dlgHead(esc(m.title), esc(m.text)) + '<div class="dlg-f"><button type="button" class="btn" data-act="close">Keep it</button><button type="button" class="btn solid" data-act="' + m.act + '" data-id="' + esc(m.id || '') + '">' + esc(m.yes) + '</button></div>';
     if (m.t === 'special') {
       var f = m.f, opt = function (a, v) { return a.map(function (x) { return '<option value="' + esc(x[0]) + '"' + (x[0] === v ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join(''); };
-      h = dlgHead('Special request', 'For an event that is not listed. We will estimate the cost, and HR will see it marked as special.')
+      var been = f.name.trim().length > 3 || f.city.trim().length > 3 ? pastList().filter(function (t) { return went(t, { id: '', name: f.name, city: f.city, sp: true }); }).slice(0, 2) : [];
+      h = dlgHead(m.again ? 'Plan it again' : 'Special request', m.again ? 'Pick the new dates. We will estimate the cost, and HR will see it marked as special.' : 'For an event that is not listed. We will estimate the cost, and HR will see it marked as special.')
         + '<div class="form"><label class="fld full">Event name<input class="in" id="sp-name" data-focus data-in="sp" data-key="name" maxlength="80" value="' + esc(f.name) + '"></label>'
         + '<label class="fld">City<input class="in" id="sp-city" data-in="sp" data-key="city" list="cities" maxlength="40" value="' + esc(f.city) + '"><datalist id="cities">' + Object.keys(D.CITY).sort().map(function (c) { return '<option value="' + esc(c) + '">'; }).join('') + '</datalist></label>'
         + '<label class="fld">Country or region<select class="in" id="sp-country" data-in="sp" data-key="country">' + opt([['', 'Choose']].concat(Object.keys(D.COUNTRY).map(function (c) { return [c, c === 'Other' ? 'Somewhere else' : c]; })), f.country) + '</select></label>'
         + '<label class="fld">First day<input class="in" type="date" id="sp-from" data-in="sp" data-key="from" min="' + TODAY + '" value="' + esc(f.from) + '"></label><label class="fld">Last day<input class="in" type="date" id="sp-to" data-in="sp" data-key="to" min="' + esc(f.from || TODAY) + '" value="' + esc(f.to) + '"></label>'
         + '<label class="fld">Type of event<select class="in" id="sp-cat" data-in="sp" data-key="cat">' + opt(Object.keys(D.CATS).map(function (c) { return [c, D.CATS[c].label]; }), f.cat) + '</select></label><label class="fld">Event website<input class="in" type="url" id="sp-url" data-in="sp" data-key="url" placeholder="https://" value="' + esc(f.url) + '"></label></div>'
+        + been.map(function (t) { var L2 = seen().f.filter(function (x) { return x.id === t.id; }); return '<div class="been" role="note" data-k="bn-' + esc(t.id) + '"><span class="bangi">!</span><div><b>' + esc(wentWho(t)) + ' went to ' + esc(t.name) + ', ' + wentWhen(t) + '</b>' + rateLine({ s: F.stats(L2), said: L2 }) + '</div></div>'; }).join('')
         + (m.err ? '<p class="err" role="alert" style="margin-top:14px">' + icon('info') + esc(m.err) + '</p>' : '') + '<div class="dlg-f"><button type="button" class="btn" data-act="close">Cancel</button><button type="button" class="btn solid" data-act="makespecial">Estimate the cost</button></div>';
     }
-    return h ? '<div class="dlg' + (has(['rate', 'said', 'confirm', 'why', 'sendall', 'file', 'news', 'scanask'], m.t) || /^(solo|cloud)-/.test(m.t) ? ' slim' : '') + '">' + h + '</div>' : '';
+    return h ? '<div class="dlg' + (has(['rate', 'said', 'confirm', 'why', 'sendall', 'file', 'news', 'scanask', 'cal'], m.t) || /^(solo|cloud)-/.test(m.t) ? ' slim' : '') + '">' + h + '</div>' : '';
   }
 
   /* ================= drawing and routes ================= */
@@ -711,6 +733,9 @@
     remove: async function (t) { st.modal = null; try { await DB.removeRequest(t.dataset.id); U.toast('Request withdrawn'); } catch (e) { U.toast('That did not work. Try again.'); } paint(); },
     sheet: function (t) { st.modal = { t: 'sheet', id: t.dataset.id, from: t.dataset.from }; paint(); }, credits: function () { st.modal = { t: 'credits' }; paint(); }, close: function () { var m = st.modal; st.modal = null; if (m && m.leave) m.leave(); if (m && m.then) go(m.then); paint(); },
     special: function () { st.modal = { t: 'special', f: { name: '', city: '', country: '', from: '', to: '', cat: 'ai', url: '' } }; paint(); },
+    /* a trip that is not on the list of events, once more: a special request with everything filled in but the dates */
+    replan: function (b) { var t = pastList().filter(function (x) { return x.id === b.dataset.id; })[0]; if (!t) return; var c = D.CITY[t.city]; st.modal = { t: 'special', again: true, f: { name: t.name.replace(/\s*\b20\d\d\b/g, '').trim(), city: t.city || '', country: c ? c.country : D.COUNTRY[t.country] ? t.country : '', from: '', to: '', cat: D.CATS[t.cat] ? t.cat : 'ai', url: '' } }; paint(); setTimeout(function () { var i = doc.getElementById('sp-from'); if (i) i.focus(); }, 60); },
+    allrated: function () { st.open.rated = true; paint(); },
     makespecial: function () {
       var m = st.modal, f = m.f; m.err = !f.name.trim() ? 'Type the event name.' : !f.city.trim() ? 'Type the city.' : !f.country ? 'Choose the country or region.' : !f.from ? 'Pick the first day.' : (f.to && f.to < f.from) ? 'The last day is before the first day.' : f.url && !U.safeUrl(f.url) ? 'The website should start with https://' : null;
       if (m.err) { paint(); return; }
@@ -723,10 +748,10 @@
     pick: function (t) { edit(function (d) { d.picks[t.dataset.key] = t.value; }); }, why: function (t) { st.miss = null; edit(function (d) { d.why = t.value; }); },
     csort: function (t) { st.csort[t.dataset.key] = t.value; }, dept: function (t) { pickDept(t.value); }, sp: function (t) { st.modal.f[t.dataset.key] = t.value; if (t.dataset.key === 'city') { var c = D.CITY[t.value.trim()]; if (c) st.modal.f.country = c.country; } }
   };
-  TS.app = { topicsNow: topicsNow, focusOf: focusOf, canon: canon, my: my, your: your, ours: ours, waits: waits, reqTag: reqTag, dlgHead: dlgHead, evGet: evGet, evAt: evAt, evs: evs, draftOf: draftOf, edit: edit, planOf: planOf, draw: draw, year: year, teamGrid: teamGrid, entries: entries, onList: onList, toList: toList, brief: brief, lacks: lacks, request: request, rolesOf: rolesOf, importance: importance, roleList: roleList, reasons: reasons, repPill: repPill, setFy: setFy, calm: calm, cash: cash, stepper: stepper, dkey: dkey, pastOf: pastOf, pastList: pastList, onEvent: onEvent, ratePill: ratePill, rating: rating, wentWho: wentWho, wentWhen: wentWhen, histText: histText, isNew: isNew, ring: ring, plainName: plainName, planBtn: planBtn, acts: acts, ins: ins, paint: paint, go: go, dept: dept, imgOf: imgOf, okEv: okEv, statTag: statTag, STAT: STAT, sheetTable: sheetTable, catDot: catDot, cfg: cfg, has: has, flip: flip, TODAY: TODAY, FY0: FY0, pos: pos, roleText: roleText, foot: foot, fyText: fyText };
+  TS.app = { topicsNow: topicsNow, focusOf: focusOf, canon: canon, my: my, your: your, ours: ours, waits: waits, reqTag: reqTag, dlgHead: dlgHead, evGet: evGet, evAt: evAt, evs: evs, draftOf: draftOf, edit: edit, planOf: planOf, draw: draw, year: year, teamGrid: teamGrid, entries: entries, onList: onList, toList: toList, brief: brief, lacks: lacks, request: request, rolesOf: rolesOf, importance: importance, roleList: roleList, reasons: reasons, repPill: repPill, setFy: setFy, calm: calm, cash: cash, stepper: stepper, dkey: dkey, pastOf: pastOf, pastList: pastList, onEvent: onEvent, rateLine: rateLine, rated: rated, rating: rating, wentWho: wentWho, wentWhen: wentWhen, histText: histText, isNew: isNew, ring: ring, plainName: plainName, planBtn: planBtn, acts: acts, ins: ins, paint: paint, go: go, dept: dept, imgOf: imgOf, okEv: okEv, statTag: statTag, STAT: STAT, sheetTable: sheetTable, catDot: catDot, cfg: cfg, has: has, flip: flip, TODAY: TODAY, FY0: FY0, pos: pos, roleText: roleText, foot: foot, fyText: fyText };
 
   doc.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-act]'); if (!t || t.disabled) return; if (e.metaKey || e.ctrlKey) { if (t.tagName === 'A') return; } var f = acts[t.dataset.act]; if (f) f(t, e); });
-  ['input', 'change'].forEach(function (n) { doc.addEventListener(n, function (e) { var t = e.target.closest && e.target.closest('[data-in]'); if (!t) return; var f = ins[t.dataset.in]; if (f) { f(t, e); paint(); } }); });
+  ['input', 'change'].forEach(function (n) { doc.addEventListener(n, function (e) { var t = e.target.closest && e.target.closest('[data-in]'); if (!t || !st.modal && $dlg.contains(t)) return; var f = ins[t.dataset.in]; if (f) { f(t, e); paint(); } }); });
   doc.addEventListener('keydown', function (e) { // arrow keys move between teams
     var t = e.target; if (t.getAttribute && t.getAttribute('role') === 'radio' && /^Arrow/.test(e.key)) { var L = Array.prototype.slice.call(t.parentNode.children), i = L.indexOf(t) + (/Right|Down/.test(e.key) ? 1 : -1), x = L[(i + L.length) % L.length]; e.preventDefault(); x.focus(); }
   });

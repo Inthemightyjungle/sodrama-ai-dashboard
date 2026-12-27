@@ -55,6 +55,34 @@
     L.forEach(function (f) { if ((past && past[f.id]) || out.some(function (t) { return t.id === f.id; })) return; out.push({ id: f.id, rq: f.rq, name: f.name, ev: f.ev, city: f.city, country: f.country, from: f.from, to: f.to, mo: f.mo, cat: f.cat, n: 0, d: teams(f.id), fb: true }); });
     return out.sort(function (a, b) { return a.from < b.from ? 1 : a.from > b.from ? -1 : 0; });
   }
+  /* ---------- ratings where people choose: in the scan ---------- */
+  function low(s) { return String(s || '').toLowerCase().trim(); }
+  /* a name without its year, spaces and signs */
+  function plain(s) { return low(s).replace(/20\d\d/g, '').replace(/[^a-z0-9\u3040-\u9fff\uac00-\ud7af]+/g, ''); }
+  /* the same name is the same show, also when it travels. A name inside a longer name only counts in the same city */
+  function alike(a, b) { var p = plain(a.name), q = plain(b.name), near = !low(a.city) || !low(b.city) || low(a.city) === low(b.city); return p.length > 3 && (p === q || near && Math.min(p.length, q.length) > 6 && (p.indexOf(q) >= 0 || q.indexOf(p) >= 0)); }
+  /* does this past trip belong to this event? Its link decides when it has one, else its name.
+     o.canon: the id an event goes by now. o.known: a city with many events, where the place alone says nothing */
+  function went(t, e, o) {
+    var id = t.ev ? (o && o.canon ? o.canon(t.ev) : t.ev) : '', here = low(t.city) && low(t.city) === low(e.city); if (id && id === e.id) return true;
+    if (id && !e.sp) return !!here && plain(t.name).length > 3 && plain(t.name) === plain(e.name);
+    return alike(t, e) || !!(e.sp && here && !(o && o.known && o.known(e.city)));
+  }
+  /* every show our teams have rated, once each and with all its ratings. e = its event this year, or null when it has none */
+  function shows(T, L, E, match) {
+    var out = [], used = {}, put = function (e, A) { var S = L.filter(function (f) { return A.some(function (t) { return t.id === f.id; }); }); A.forEach(function (t) { used[t.id] = 1; }); if (S.length) out.push({ e: e, trips: A, said: S, s: stats(S) }); }, by = {}, keys = [];
+    E.forEach(function (e) { var A = T.filter(function (t) { return !used[t.id] && match(t, e); }); if (A.length) put(e, A); });
+    T.forEach(function (t) { if (used[t.id]) return; var k = t.ev || plain(t.name) || t.id; if (!by[k]) { by[k] = []; keys.push(k); } by[k].push(t); });
+    keys.forEach(function (k) { put(null, by[k].sort(function (a, b) { return a.from < b.from ? 1 : a.from > b.from ? -1 : 0; })); }); return out;
+  }
+  function order(A, fits) { return A.slice().sort(function (a, b) { return !!fits(b) - !!fits(a) || b.s.all - a.s.all || b.s.n - a.s.n || (a.trips[0].from < b.trips[0].from ? 1 : a.trips[0].from > b.trips[0].from ? -1 : 0); }); }
+  /* the first n rows, plus the ones that must never hide behind "Show more". A single row is not worth a button */
+  function few(A, n, keep) { var out = A.filter(function (x, i) { return i < n || keep(x); }); return A.length - out.length < 2 ? A.slice() : out; }
+  /* who gave the stars: teams, never people */
+  function teams(L, name) { var o = []; L.forEach(function (f) { var d = name(f.dept); if (d && !has(o, d)) o.push(d); }); return !o.length ? 'one of our teams' : o.length > 2 ? o.length + ' teams' : o.join(' and '); }
+  /* the newest comment, cut at a word */
+  function word(L, n) { var f = L.filter(function (x) { return x.note; })[0], s = f ? f.note : ''; n = n || 110; return s.length > n ? s.slice(0, n - 1).replace(/[\s,;:.]+\S*$/, '') + '\u2026' : s; }
+
   /* what still needs fixing before a rating can be saved */
   function problem(f) {
     var s = String(f.note || '');
@@ -68,7 +96,7 @@
   }
 
   /* block: words a company never wants in a comment, such as client names. Its own setup fills it in */
-  var api = { block: null, WORDS: WORDS, AGAIN: AGAIN, QUOTE: QUOTE, LINES: LINES, NOTE: NOTE, clean: clean, flat: flat, stats: stats, blend: blend, lineNote: lineNote, trips: trips, problem: problem };
+  var api = { block: null, WORDS: WORDS, AGAIN: AGAIN, QUOTE: QUOTE, LINES: LINES, NOTE: NOTE, clean: clean, flat: flat, stats: stats, blend: blend, lineNote: lineNote, trips: trips, plain: plain, went: went, shows: shows, order: order, few: few, teams: teams, word: word, problem: problem };
   root.TS = root.TS || {}; root.TS.fb = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

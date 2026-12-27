@@ -217,7 +217,7 @@
   function row(e, fresh) {
     var kd = fresh ? '' : kind(e), w = wasText(e), now2 = kd === 'New place' ? esc(place(e.venue, e.city)) : kd === 'New price' ? esc(e.tk[0].cur + ' ' + (+e.tk[0].p).toLocaleString('en-SG') + ' a pass') : C.fmtRange(e.from, e.to);
     return '<li class="nwr" data-k="nw-' + esc(e.id) + '"><img src="img/t/' + A.imgOf(e) + '.jpg" alt=""' + A.pos(e) + '><div><h3><a class="hit" href="#trip-' + esc(e.id) + '" data-act="openfrom" data-id="' + esc(e.id) + '" data-v="' + C.fyOf(e.from) + '">' + esc(e.name) + '</a></h3>'
-      + (fresh ? '<p>' + esc(e.city) + ', ' + C.fmtRange(e.from, e.to) + '</p>' : kd === 'Cancelled' ? '<p>Not taking place this year</p>' : '<p><span class="vh">Was </span><s>' + w + '</s> <span class="vh">Now </span><b>' + now2 + '</b></p>') + '</div>' + (fresh ? '' : '<span class="pill chg">' + icon(PIC[kd]) + kd + '</span>') + '</li>';
+      + (fresh ? '<p>' + esc(e.city) + ', ' + C.fmtRange(e.from, e.to) + '</p>' : kd === 'Cancelled' ? '<p>Not taking place this year</p>' : '<p><span class="vh">Was </span><s>' + w + '</s> <span class="vh">Now </span><b>' + now2 + '</b></p>') + A.rateLine(A.onEvent(e)) + '</div>' + (fresh ? '' : '<span class="pill chg">' + icon(PIC[kd]) + kd + '</span>') + '</li>';
   }
   function dlg(m) {
     if (m.t === 'scanask') {
