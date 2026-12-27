@@ -25,7 +25,7 @@
   }
 
   /* what goes into the calendar, in order.
-     o.today; o.home = the day you are back in Singapore; o.ends = the last day of the ticket price; o.app = the address of this app; o.team = the department, when HR adds the trip
+     o.today; o.home = the day you are back in Singapore; o.ends = the last day of the ticket price; o.app = the address of this app; o.team = the department, when HR adds the trip; o.open = the organiser has not confirmed the dates yet
      Each entry: k = its kind, w = its name in the window, s = one short line, t = its title in the calendar, n = its notes, and a day (at) or days (from, to) */
   function plan(r, o) {
     o = o || {}; var e = r && r.ev, today = o.today; if (!e || !e.name || !day(r.out) || !day(r.back) || !day(today)) return [];
@@ -34,16 +34,17 @@
     var put = function (k, w, t, s, n, at, to) { if (o.team && HR.indexOf(k) < 0) return; var x = { k: k, w: w, t: pre + t, s: s, n: n.filter(Boolean) }; if (to) { x.from = at; x.to = to; } else x.at = at; L.push(x); };
     var ends = day(o.ends) && paid ? o.ends : '', tk = ends ? soon(C.addDays(ends, -3)) : '', b = soon(C.addDays(book, -7)), hold = book < today ? 'Prices may have changed since you sent the request, so look at them first.' : 'The quotes hold until ' + C.fmtDate(book) + '.', holdS = book < today ? 'Prices may have changed by now' : 'Quotes hold until ' + C.fmtDate(book);
     if (tk && (tk > ends || tk >= out)) tk = '';
-    if (tk) put('tk', 'Buy the ticket before the price goes up', 'Buy the ticket before the price goes up: ' + nm, 'This price ends on ' + C.fmtDate(ends), ['This ticket price ends on ' + C.fmtDate(ends) + '.', web(e.url)], tk);
-    else if (local && paid && b < out) put('tk', 'Buy the ticket', 'Buy the ticket: ' + nm, holdS, [hold, web(e.url)], b);
+    var see = o.open ? 'The organiser had not confirmed the dates when this was added. Look at the event website before you pay for anything.' : '', chk = function (s) { return o.open ? 'Check the dates, then ' + s.charAt(0).toLowerCase() + s.slice(1) : s; };
+    if (tk) put('tk', 'Buy the ticket before the price goes up', 'Buy the ticket before the price goes up: ' + nm, 'This price ends on ' + C.fmtDate(ends), [see, 'This ticket price ends on ' + C.fmtDate(ends) + '.', web(e.url)], tk);
+    else if (local && paid && b < out) put('tk', chk('Buy the ticket'), chk('Buy the ticket') + ': ' + nm, holdS, [see, hold, web(e.url)], b);
     if (!local) {
       var all = 'Book flights' + (paid && !tk ? ', hotel and ticket' : ' and hotel'), p = soon(C.addDays(out, -56)), land = g.country && g.country !== 'Other' ? g.country : 'the country';
-      if (b < out) put('book', all, all + ': ' + nm, holdS, [hold], b);
+      if (b < out) put('book', o.open ? 'Check the dates, then book' : all, chk(all) + ': ' + nm, holdS, [see, hold, o.open ? web(e.url) : ''], b);
       if (p <= C.addDays(out, -3)) put('pass', 'Check passports and visas', 'Check passports and visas: ' + nm, 'New ones can take weeks', ['Many countries want 6 months left on a passport.', 'Check if ' + land + ' asks for a visa or a travel permit.'], p);
     }
     if (C.addDays(out, -1) > today) put('fly', local ? 'The day before it starts' : 'The day before you fly', local ? 'Tomorrow: ' + nm + ' starts' : 'Tomorrow: fly to ' + city + ' for ' + nm, local ? 'Have your event pass ready' : 'Check in online, and pack', [local ? 'Have your event pass ready.' : 'Check in online. Pack your passport, travel insurance and event pass.'], C.addDays(out, -1));
     var first = day(e.a) ? e.a : e.from, last = C.addDays(first, Math.max(1, +r.d || 1) - 1), where = one(e.venue, 90), low = city.toLowerCase(); if (day(e.to) && last > e.to) last = e.to;
-    put('trip', local ? 'Event days' : 'Days away', nm + (local || nm.toLowerCase().indexOf(low) >= 0 ? '' : ', ' + city), local ? 'Shown as out of office' : 'From take-off to back home, shown as out of office', [local ? '' : 'Fly out ' + short(out) + ', back in Singapore ' + short(end) + '. Check your booking for the flight times.', 'Event days: ' + C.fmtRange(first, last < first ? first : last) + '.', web(e.url)], out, end);
+    put('trip', local ? 'Event days' : 'Days away', nm + (local || nm.toLowerCase().indexOf(low) >= 0 ? '' : ', ' + city), (o.open ? 'Expected dates, s' : local ? 'S' : 'From take-off to back home, s') + 'hown as out of office', [see ? 'Expected dates. ' + see : '', local ? '' : 'Fly out ' + short(out) + ', back in Singapore ' + short(end) + '. Check your booking for the flight times.', 'Event days: ' + C.fmtRange(first, last < first ? first : last) + '.', web(e.url)], out, end);
     L[L.length - 1].p = !where || /to be announced/i.test(where) ? city : where.toLowerCase().indexOf(low) >= 0 ? where : where + ', ' + city;
     put('rate', 'Rate the trip', 'Rate the trip: ' + nm, 'Two quick star ratings help the next team', ['Two quick star ratings in Travel Scanner tell the next team if it is worth going.', web(o.app)], after(C.addDays(end, 1)));
     var said = D.STAYS.filter(function (x) { return Array.isArray(r.stays) && r.stays.indexOf(x.id) >= 0; });

@@ -56,6 +56,18 @@ t('a ticket price that ends gets a reminder of its own, a few days ahead', () =>
 t('in order of the day, also when the ticket price ends late', () => { const L = plan(R, { ends: '2027-10-01' }); assert.equal(kinds(L), 'book pass tk fly trip rate share'); });
 t('in Singapore the ticket reminder follows the price, too', () => { const k = by(plan(HOME, { ends: '2027-01-29' }), 'tk'); assert.equal(k.at, '2027-01-26'); assert(/before the price goes up/.test(k.t)); });
 
+/* ---------- dates the organiser has not confirmed yet ---------- */
+t('expected dates: check them first, then book', () => {
+  const L = plan(R, { open: true }), b = by(L, 'book'), x = by(L, 'trip'), when = a => a.map(y => y.at || y.from + y.to); eq(when(L), when(plan()), 'the same days as before');
+  assert.equal(b.t, 'Check the dates, then book flights, hotel and ticket: Harbour Tech Week'); assert.equal(b.w, 'Check the dates, then book'); assert(/not confirmed/.test(b.n[0]), b.n[0]); assert(b.n.indexOf('https://week.example/') > 0 && /16 Aug 2027/.test(b.n.join(' ')), b.n.join(' | '));
+  assert(/^Expected dates/.test(x.s), x.s); assert(/not confirmed/.test(x.n.join(' ')), x.n.join(' | ')); assert.equal(x.t, 'Harbour Tech Week, Shanghai');
+  assert.equal(by(plan(set(R, { amt: { tk: 0 } }), { open: true }), 'book').t, 'Check the dates, then book flights and hotel: Harbour Tech Week');
+});
+t('expected dates in Singapore: check them first, then buy the ticket', () => { const k = by(plan(HOME, { open: true }), 'tk'); assert.equal(k.t, 'Check the dates, then buy the ticket: Asia Tech x Singapore'); assert(/not confirmed/.test(k.n[0]), k.n[0]); assert(/^Expected dates/.test(by(plan(HOME, { open: true }), 'trip').s)); });
+t('a price that ends on expected dates says both', () => { const k = by(plan(R, { ends: '2027-01-15', open: true }), 'tk'); assert(/before the price goes up/.test(k.t) && /not confirmed/.test(k.n[0]) && /15 Jan 2027/.test(k.n.join(' ')), JSON.stringify(k)); });
+t('HR gets the same warning', () => { const L = plan(R, { open: true, team: 'Studio' }); assert.equal(by(L, 'book').t, 'Studio: Check the dates, then book flights, hotel and ticket: Harbour Tech Week'); });
+t('dates that are official say nothing about it', () => { [plan(), plan(HOME), plan(R, { ends: '2027-01-15' }), plan(R, { open: false })].forEach(L => assert(!/expected|check the dates|not confirmed/i.test(JSON.stringify(L)), JSON.stringify(L))); });
+
 /* ---------- what must stay out ---------- */
 t('no price, no head count, no reason and no name in a calendar', () => {
   const L = plan(R, { ends: '2027-01-15', app: 'https://app.example/' }), f = K.file([{ id: R.id, items: L }], { now: 1e12 }), all = JSON.stringify(L) + f + L.map(x => K.link('google', x) + K.link('outlook', x)).join(' ');

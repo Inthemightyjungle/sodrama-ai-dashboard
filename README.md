@@ -47,6 +47,7 @@ An approved trip gets an **Add to calendar** button. It puts the days away and t
 - **On a phone:** press the plus next to a reminder. It opens in Outlook or Google Calendar, ready to save.
 - Colleagues can often see a calendar. So it holds no price, no reason, and nothing about who goes or how many. What was added is remembered on that device only.
 - When a trip changes, HR answers again, and the button then says **Update my calendar**.
+- Has the organiser not confirmed the dates yet? Then the first reminder says **Check the dates, then book**, and the days away are marked as expected.
 
 ## What others thought of a trip
 

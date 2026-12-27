@@ -17,13 +17,15 @@
 
   /* approved, not over, and still on the days that were approved */
   function can(r) { return !!(r && r.ev && A.okEv(r.ev) && r.back && r.back >= A.TODAY && DB.status(r) === 'ok' && !A.waits(r) && !TS.news.movedPill(r)); }
-  /* this person's approved trips that wait for a yes or a no */
-  function fresh() { var o = memo(); return DB.myRequests().filter(function (r) { var k = o[r.id]; return (!st.dept || r.dept === st.dept) && can(r) && !(k && (k.k || k.no) === K.sign(r)); }); }
+  /* this person's approved trips that wait for a yes or a no. Those sent for another team count too: HR's answer must not pass unseen because of the team on screen */
+  function fresh() { var o = memo(); return DB.myRequests().filter(function (r) { var k = o[r.id]; return can(r) && !(k && (k.k || k.no) === K.sign(r)); }); }
+  /* the team, but only where it is not the one on screen */
+  function other(r) { var d = r.dept !== st.dept && A.dept(r.dept); return d ? d.name : ''; }
   function appUrl() { return TS.home || (DB.S.hosted ? '' : root.location.origin + root.location.pathname + '#requests'); }
   function items(r, hr) {
     var s = {}, p = null, d = A.dept(r.dept), e = A.evAt(r.fy, r.ev.id) || r.ev; try { s = JSON.parse(r.sel || '{}') || {}; } catch (x) { s = {}; }
     try { p = C.plan(r.ev, { d: r.d, picks: s.picks, own: s.own, book: r.book, pax: r.pax, arr: s.arr, post: s.post, room: s.room }, A.cfg(), A.TODAY); } catch (x) { p = null; } // only for the day you are back: an overnight flight lands a day later
-    return K.plan(r, { today: A.TODAY, home: p && p.sc.back === r.back ? p.sc.homeOn : '', ends: K.priceEnds(e, (s.picks || {}).tk || '', r.book, A.TODAY), app: appUrl(), team: hr ? (d ? d.name : r.dept) : '' });
+    return K.plan(r, { today: A.TODAY, home: p && p.sc.back === r.back ? p.sc.homeOn : '', ends: K.priceEnds(e, (s.picks || {}).tk || '', r.book, A.TODAY), app: appUrl(), open: (e.st || 'ok') !== 'ok', team: hr ? (d ? d.name : r.dept) : '' });
   }
 
   /* ---------- the button, and the note on top of My requests ---------- */
@@ -33,7 +35,7 @@
   }
   function ask() {
     var L = fresh(), n = L.length, r = L[0]; if (!n) return '';
-    return '<section class="pane askb calask" data-k="calask"><img src="img/t/' + A.imgOf(r.ev) + '.jpg" alt=""' + A.pos(r.ev) + '><div><h2>HR approved ' + (n === 1 ? esc(r.ev.name) : plural(n, 'trip')) + '</h2><p>Put the days and the reminders in your calendar.</p></div><div class="calq"><button type="button" class="btn solid" data-act="cal" data-id="' + esc(L.map(function (x) { return x.id; }).join(' ')) + '">' + icon('calendar') + 'Add to calendar</button><button type="button" class="rnd" data-act="calno" aria-label="Not now" title="Not now">' + icon('x') + '</button></div></section>';
+    return '<section class="pane askb calask" data-k="calask"><img src="img/t/' + A.imgOf(r.ev) + '.jpg" alt=""' + A.pos(r.ev) + '><div><h2>HR approved ' + (n === 1 ? esc(r.ev.name) : plural(n, 'trip')) + '</h2><p>' + (n === 1 && other(r) ? 'For ' + esc(other(r)) + '. ' : '') + 'Put the days and the reminders in your calendar.</p></div><div class="calq"><button type="button" class="btn solid" data-act="cal" data-id="' + esc(L.map(function (x) { return x.id; }).join(' ')) + '">' + icon('calendar') + 'Add to calendar</button><button type="button" class="rnd" data-act="calno" aria-label="Not now" title="Not now">' + icon('x') + '</button></div></section>';
   }
 
   /* ---------- the window ---------- */
@@ -57,12 +59,12 @@
     return '<section class="cals" data-k="cals" role="status"><h3>' + icon('check') + 'Saved. Two steps to go</h3><ol>' + S.map(function (s) { return '<li><span>' + s + '</span></li>'; }).join('') + '</ol><p>' + { outlook: 'Nothing happens? In Outlook, open Calendar, then Add calendar, then Upload from file.', google: 'On a phone, use the plus buttons instead.', apple: 'On an iPhone, email the file to yourself and open it in Mail.' }[w] + '</p></section>';
   }
   function dlg(m) {
-    var L = trips(m), n = L.length, g = L[0], w = where(), G, c; if (!n) return A.dlgHead('Nothing to add', 'This trip is over, or HR has not approved it yet.') + '<div class="dlg-f"><button type="button" class="btn solid" data-act="close">Close</button></div>'; G = chosen(m); c = count(G);
+    var L = trips(m), n = L.length, g = L[0], w = where(), mix = !m.hr && L.some(function (y) { return other(y.r); }), G, c; if (!n) return A.dlgHead('Nothing to add', 'This trip is over, or HR has not approved it yet.') + '<div class="dlg-f"><button type="button" class="btn solid" data-act="close">Close</button></div>'; G = chosen(m); c = count(G);
     var pick = '<div class="calw" data-k="calw"><span id="calw-l">My calendar is in</span><div class="seg" role="group" aria-labelledby="calw-l">' + WHERE.map(function (x) { return '<button type="button" aria-pressed="' + (w === x[0]) + '" data-act="calwhere" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
     var body = n === 1 ? '<ol class="crs" data-k="crs">' + g.all.map(function (x) { return line(m, g, x, w); }).join('') + '</ol>'
-      : '<ul class="crs many" data-k="crs">' + L.map(function (y) { var on = !m.skip[y.id], q = y.all.filter(function (x) { return x.k !== 'trip' && !m.off[x.k]; }).length; return '<li class="cr' + (on ? '' : ' off') + '" data-k="ct-' + esc(y.id) + '"><button type="button" class="cr-t" role="checkbox" aria-checked="' + on + '" data-act="calskip" data-id="' + esc(y.id) + '">' + tick(on) + sheet(y.all.filter(function (x) { return x.k === 'trip'; })[0]) + '<span class="cr-w"><b>' + esc(y.r.ev.name) + '</b><small>' + esc(y.r.ev.city) + ', ' + plural(q, 'reminder') + '</small></span></button></li>'; }).join('') + '</ul>'
+      : '<ul class="crs many" data-k="crs">' + L.map(function (y) { var on = !m.skip[y.id], q = y.all.filter(function (x) { return x.k !== 'trip' && !m.off[x.k]; }).length; return '<li class="cr' + (on ? '' : ' off') + '" data-k="ct-' + esc(y.id) + '"><button type="button" class="cr-t" role="checkbox" aria-checked="' + on + '" data-act="calskip" data-id="' + esc(y.id) + '">' + tick(on) + sheet(y.all.filter(function (x) { return x.k === 'trip'; })[0]) + '<span class="cr-w"><b>' + esc(y.r.ev.name) + '</b><small>' + esc(y.r.ev.city) + (mix ? ', for ' + esc((A.dept(y.r.dept) || {}).name || y.r.dept) : '') + ', ' + plural(q, 'reminder') + '</small></span></button></li>'; }).join('') + '</ul>'
         + '<div class="calk" role="group" aria-label="What to add"><p class="fld">What to add for each trip</p><div class="chips">' + KIND.filter(function (k) { return L.some(function (y) { return y.all.some(function (x) { return x.k === k[0]; }); }); }).map(function (k) { return '<button type="button" class="chip" aria-pressed="' + !m.off[k[0]] + '" data-act="caltog" data-v="' + k[0] + '">' + (m.off[k[0]] ? '' : icon('check')) + k[1] + '</button>'; }).join('') + '</div></div>';
-    return A.dlgHead(n === 1 ? 'Add to your calendar' : 'Add ' + n + ' trips to your calendar', n === 1 ? esc(g.r.ev.name) + ', approved by HR' : 'All approved by HR') + pick + (touch && w !== 'apple' ? '<p class="note calt" data-k="calt">' + icon(n === 1 ? 'plus' : 'phone') + '<span>' + (n === 1 ? 'On a phone, press the plus to add them one by one.' : 'On a phone, close this and press Add to calendar next to each trip.') + '</span></p>' : '') + body
+    return A.dlgHead(n === 1 ? 'Add to your calendar' : 'Add ' + n + ' trips to your calendar', n === 1 ? esc(g.r.ev.name) + (mix ? ' for ' + esc(other(g.r)) : '') + ', approved by HR' : 'All approved by HR') + pick + (touch && w !== 'apple' ? '<p class="note calt" data-k="calt">' + icon(n === 1 ? 'plus' : 'phone') + '<span>' + (n === 1 ? 'On a phone, press the plus to add them one by one.' : 'On a phone, close this and press Add to calendar next to each trip.') + '</span></p>' : '') + body
       + (m.err ? '<p class="err" role="alert">' + icon('info') + '<span>' + esc(m.err) + '</span></p>' : '') + (m.file && !m.err ? steps(m, w) : '')
       + '<p class="calp">' + icon('lock') + 'No prices and no names go into your calendar.</p>'
       + '<div class="dlg-f stick"><button type="button" class="btn' + (m.file ? ' solid' : '') + '" data-act="close">' + (m.file ? 'Done' : 'Not now') + '</button><button type="button" class="btn' + (m.file ? '' : ' solid') + '" data-act="calsave"' + (c && !m.busy ? '' : ' disabled') + '>' + (m.busy ? '<span class="spin"></span>Saving' : icon('download') + (m.file ? 'Save again' : 'Save ' + (c === 1 ? 'it' : 'all ' + c) + ' in one file')) + '</button></div>';
