@@ -1,56 +1,56 @@
 window.SD_NEWS = {
-  "updated": "2026-12-27T06:49:05+08:00",
+  "updated": "2026-12-28T06:50:57+08:00",
   "stories": [
     {
-      "id": "chatgpt-codex-sound-effects-music-generation",
+      "id": "netflix-german-dubbing-ai-voice-clone-consent",
       "kind": "update",
-      "category": "Audio",
-      "title": "ChatGPT can now make sound effects, background music and narration from a description",
-      "summary": "Describe a sound and when it should start, and ChatGPT layers effects, ambience, instrumental music and speech in stereo. Paid plans, web and desktop only. No songs with lyrics, no voice cloning, no editing of your own audio.",
-      "source": "Digital Trends",
-      "url": "https://www.digitaltrends.com/computing/chatgpt-can-now-give-your-homemade-games-and-videos-proper-sound-effects/",
-      "date": "2026-12-24"
+      "category": "Dubbing",
+      "title": "From January, Netflix must ask German voice actors before cloning a voice with AI",
+      "summary": "A deal with the actors' union BFFS requires separate, explicit consent and extra pay for any AI voice clone. It gives no right to refuse AI training on past recordings, so some actors still will not sign. Note it for dubbing work.",
+      "source": "The Asia Business Daily",
+      "url": "https://view.asiae.co.kr/en/article/2026122712472458391",
+      "date": "2026-12-27",
+      "image": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/012f/live/300b4d20-feec-11f1-9d10-b1d652b84ce0.jpg",
+      "credit": "Image: BBC"
     },
     {
-      "id": "tiktok-terms-ai-training-january-2027",
-      "kind": "caution",
-      "category": "Privacy",
-      "title": "TikTok's new terms let it train AI on what you post, starting 14 January",
-      "summary": "The terms for Singapore and most places outside the US now name AI training as a use of your content, private uploads included. Lesson: before posting client or talent footage, check you have the right to agree to that.",
-      "source": "Snopes",
-      "url": "https://www.snopes.com/fact-check/tiktok-ai-training-user-content/",
-      "date": "2026-12-24"
-    },
-    {
-      "id": "higgsfield-kling-4-5-preview-45-second-video",
-      "kind": "update",
-      "category": "Video",
-      "title": "Higgsfield adds Kling 4.5 Preview: one prompt, a 45-second scene with cuts and sound",
-      "summary": "The new Kling model puts several shots, dialogue, music and effects into one clip of up to 45 seconds, 15 more than before. Draft Mode gives a 480p preview before the full 1080p render. It is on Higgsfield's paid plans.",
-      "source": "Trend Hunter",
-      "url": "https://www.trendhunter.com/trends/single-prompt-video-generators",
-      "date": "2026-12-26"
-    },
-    {
-      "id": "citroen-ami-ai-animated-tiktok-micro-drama",
-      "kind": "update",
-      "category": "Advertising",
-      "title": "Citroën's agency makes a six-episode animated TikTok drama with AI in about a month",
-      "summary": "BETC Fullsix used Vermeer, its in-house AI tool, to animate a manga-style Christmas romance starring the Citroën Ami. People still did the creative direction, scripts and editing. A pilot set the look for the other five.",
-      "source": "Adtech Today",
-      "url": "https://adtechtoday.com/citroen-ami-ai-micro-drama-tiktok",
-      "date": "2026-12-24",
-      "image": "https://www.bandt.com.au/information/uploads/2026/12/citroen.png",
-      "credit": "Image: Citroën, via B&T"
-    },
-    {
-      "id": "keepmirai-office-ai-attached-files-stolen",
+      "id": "singapore-police-csa-ai-tools-data-breaches",
       "kind": "caution",
       "category": "Data security",
-      "title": "Intruder downloads 401 files that staff had attached to a Japanese office AI chatbot",
-      "summary": "Future-In shut its KeepMIRAI service after the break-in on 17 December. It did not train its AI on customer data, but the attached files were still stored. Lesson: attach only what the AI needs, and nothing confidential.",
-      "source": "Cyberttak",
-      "url": "https://cyberttak.com/news/keepmirai-and-officebot-breaches-files-given-to-ai-stolen-e4d3c0eb",
+      "title": "Singapore police and CSA say AI tools were used in the recent run of data breaches",
+      "summary": "NHG Health, MoneyMax, Koufu and Aspial Lifestyle all reported breaches in the past month, and stolen details feed follow-up scams. Lesson: a caller who knows your details is not proof they are genuine. Turn on two-step login.",
+      "source": "AsiaOne",
+      "url": "https://www.asiaone.com/singapore/csa-police-ai-data-breaches",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "tencent-hy-world-3-editable-3d-worlds",
+      "kind": "update",
+      "category": "3D",
+      "title": "Tencent's Hy World 3 turns text or a picture into a 3D scene you can explore and edit",
+      "summary": "Released on 22 December, it makes a panorama, rebuilds it as a 3D scene, then separates the objects so they can be moved. One demo shifts a chair in Blender without rebuilding the room. Reports do not yet say how to try it.",
+      "source": "Pandaily",
+      "url": "https://pandaily.com/tencent-hunyuan-hy-world-3-navigable-editable-3d-worlds",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "christmas-markets-shoppers-push-back-ai-ads",
+      "kind": "update",
+      "category": "Advertising",
+      "title": "Shoppers push back at AI-made ads and signs at Christmas markets in Europe",
+      "summary": "A market in Cornwall cancelled bookings and promised refunds after a backlash over its AI ads, and a Manchester stall faced a storm online. Bournemouth's market left AI work out. For marketers: audiences notice, and some mind.",
+      "source": "The Star",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/24/holiday-shoppers-revolt-over-ai-slop-infiltrating-christmas-markets",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "model-sues-romperjack-ai-ads-from-2021-photos",
+      "kind": "caution",
+      "category": "Likeness rights",
+      "title": "Model sues a clothing brand, saying it turned his 2021 photos into AI adverts",
+      "summary": "A Los Angeles model says RomperJack's owner made new AI images and a moving video of him for Instagram ads, though he signed no release. The claims are untested. Lesson: get written consent before using AI on anyone's image.",
+      "source": "PetaPixel",
+      "url": "https://petapixel.com/2026/12/23/model-sues-fashion-company-for-allegedly-turning-his-photos-into-ai-generated-ads/",
       "date": "2026-12-23"
     }
   ]
