@@ -1,23 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "c9f5eb5810288d3b",
-  "netflix-german-dubbing-ai-voice-clone-consent": {
-    "src": "assets/img/news/netflix-german-dubbing-ai-voice-clone-consent.jpg",
-    "w": 960,
-    "h": 540,
-    "v": "acaa2b4a",
-    "page": "https://view.asiae.co.kr/en/article/2026122712472458391",
-    "wanted": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/012f/live/300b4d20-feec-11f1-9d10-b1d652b84ce0.jpg",
-    "image": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/012f/live/300b4d20-feec-11f1-9d10-b1d652b84ce0.jpg"
-  },
-  "singapore-police-csa-ai-tools-data-breaches": {
-    "src": "assets/img/news/singapore-police-csa-ai-tools-data-breaches.jpg",
-    "w": 355,
-    "h": 186,
-    "v": "d8818dcd",
-    "page": "https://www.asiaone.com/singapore/csa-police-ai-data-breaches",
-    "wanted": "",
-    "image": "https://www.asiaone.com/sites/default/files/styles/article_top_image/public/original_images/Dec2026/CSA%20Police%20AI%20data%20breaches.jpg?itok=HkT5ypuH"
-  },
+  "_for": "2107712a229ff313",
   "tencent-hy-world-3-editable-3d-worlds": {
     "src": "assets/img/news/tencent-hy-world-3-editable-3d-worlds.jpg",
     "w": 960,
@@ -26,6 +8,24 @@ window.SD_NEWS_THUMBS = {
     "page": "https://pandaily.com/tencent-hunyuan-hy-world-3-navigable-editable-3d-worlds",
     "wanted": "",
     "image": "https://cms-image.pandaily.com/1/hero8_hyworld3_3d_world_082d3174dd.png"
+  },
+  "netflix-german-dubbing-ai-voice-clone-consent": {
+    "src": "assets/img/news/netflix-german-dubbing-ai-voice-clone-consent.jpg",
+    "w": 400,
+    "h": 240,
+    "v": "e42d9afc",
+    "page": "https://view.asiae.co.kr/en/article/2026122712472458391",
+    "wanted": "https://cphoto.asiae.co.kr/listimglink/1/2026122712422259121_1798342942.jpg",
+    "image": "https://cphoto.asiae.co.kr/listimglink/1/2026122712422259121_1798342942.jpg"
+  },
+  "singapore-police-csa-ai-tools-data-breaches": {
+    "src": "assets/img/news/singapore-police-csa-ai-tools-data-breaches.jpg",
+    "w": 960,
+    "h": 586,
+    "v": "886dc4f3",
+    "page": "https://www.asiaone.com/singapore/csa-police-ai-data-breaches",
+    "wanted": "https://media.thetechrevolutionist.com/uploads/iris_e0f77997471ccbd706d457034d1f_49aa64b0ca.jpeg",
+    "image": "https://media.thetechrevolutionist.com/uploads/iris_e0f77997471ccbd706d457034d1f_49aa64b0ca.jpeg"
   },
   "christmas-markets-shoppers-push-back-ai-ads": {
     "src": "assets/img/news/christmas-markets-shoppers-push-back-ai-ads.jpg",
