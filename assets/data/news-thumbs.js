@@ -1,48 +1,45 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "2107712a229ff313",
-  "tencent-hy-world-3-editable-3d-worlds": {
-    "src": "assets/img/news/tencent-hy-world-3-editable-3d-worlds.jpg",
-    "w": 960,
-    "h": 640,
-    "v": "3b594453",
-    "page": "https://pandaily.com/tencent-hunyuan-hy-world-3-navigable-editable-3d-worlds",
-    "wanted": "",
-    "image": "https://cms-image.pandaily.com/1/hero8_hyworld3_3d_world_082d3174dd.png"
-  },
-  "netflix-german-dubbing-ai-voice-clone-consent": {
-    "src": "assets/img/news/netflix-german-dubbing-ai-voice-clone-consent.jpg",
-    "w": 400,
-    "h": 240,
-    "v": "e42d9afc",
-    "page": "https://view.asiae.co.kr/en/article/2026122712472458391",
-    "wanted": "https://cphoto.asiae.co.kr/listimglink/1/2026122712422259121_1798342942.jpg",
-    "image": "https://cphoto.asiae.co.kr/listimglink/1/2026122712422259121_1798342942.jpg"
-  },
-  "singapore-police-csa-ai-tools-data-breaches": {
-    "src": "assets/img/news/singapore-police-csa-ai-tools-data-breaches.jpg",
-    "w": 960,
-    "h": 586,
-    "v": "886dc4f3",
-    "page": "https://www.asiaone.com/singapore/csa-police-ai-data-breaches",
-    "wanted": "https://media.thetechrevolutionist.com/uploads/iris_e0f77997471ccbd706d457034d1f_49aa64b0ca.jpeg",
-    "image": "https://media.thetechrevolutionist.com/uploads/iris_e0f77997471ccbd706d457034d1f_49aa64b0ca.jpeg"
-  },
-  "christmas-markets-shoppers-push-back-ai-ads": {
-    "src": "assets/img/news/christmas-markets-shoppers-push-back-ai-ads.jpg",
-    "w": 960,
-    "h": 613,
-    "v": "c58e4024",
-    "page": "https://www.thestar.com.my/tech/tech-news/2026/12/24/holiday-shoppers-revolt-over-ai-slop-infiltrating-christmas-markets",
-    "wanted": "",
-    "image": "https://apicms.thestar.com.my/uploads/images/2026/12/24/4277320.JPG"
-  },
-  "model-sues-romperjack-ai-ads-from-2021-photos": {
-    "src": "assets/img/news/model-sues-romperjack-ai-ads-from-2021-photos.jpg",
+  "_for": "5eb39ad77d04d7b8",
+  "netflix-re-edits-mocked-ai-shot-fincher-film": {
+    "src": "assets/img/news/netflix-re-edits-mocked-ai-shot-fincher-film.jpg",
     "w": 960,
     "h": 504,
-    "v": "6b79020d",
-    "page": "https://petapixel.com/2026/12/23/model-sues-fashion-company-for-allegedly-turning-his-photos-into-ai-generated-ads/",
+    "v": "6ae4a459",
+    "page": "https://petapixel.com/2026/12/27/netflix-cuts-widely-ridiculed-ai-scene-from-new-david-fincher-film/",
     "wanted": "",
-    "image": "https://petapixel.com/assets/uploads/2026/12/lawsuit-model-ai-ads.jpg"
+    "image": "https://petapixel.com/assets/uploads/2026/11/david-fincher-movie.jpg"
+  },
+  "flova-koda-ai-video-effects-editor": {
+    "src": null,
+    "error": "the site answered 403 Forbidden",
+    "page": "https://www.globenewswire.com/news-release/2026/12/28/3427583/0/en/flova-launches-koda-an-ai-video-editor-for-creating-professional-visual-effects-without-opening-after-effects.html",
+    "wanted": ""
+  },
+  "alibaba-happyshrimp-2-music-model-copies-voice": {
+    "src": "assets/img/news/alibaba-happyshrimp-2-music-model-copies-voice.jpg",
+    "w": 960,
+    "h": 640,
+    "v": "03871087",
+    "page": "https://technode.com/2026/12/26/alibabas-new-ai-music-model-can-mimic-singing-styles-and-generate-10-minute-tracks",
+    "wanted": "https://i0.wp.com/technode.com/wp-content/uploads/2026/12/feed-20261216-201166.jpg?fit=2000%2C1334&ssl=1",
+    "image": "https://i0.wp.com/technode.com/wp-content/uploads/2026/12/feed-20261216-201166.jpg?fit=2000%2C1334&ssl=1"
+  },
+  "mistral-vibe-sandbox-breach-customer-code": {
+    "src": "assets/img/news/mistral-vibe-sandbox-breach-customer-code.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "e42359ea",
+    "page": "https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/",
+    "wanted": "",
+    "image": "https://www.securityweek.com/wp-content/uploads/2026/12/Mistral.webp"
+  },
+  "claude-desktop-hidden-device-check-test": {
+    "src": "assets/img/news/claude-desktop-hidden-device-check-test.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "30bdaa3a",
+    "page": "https://www.makeuseof.com/claude-desktop-ran-153-hidden-checks-on-pcs-in-a-secret-anthropic-test/",
+    "wanted": "",
+    "image": "https://static0.makeuseofimages.com/wordpress/wp-content/uploads/wm/2026/06/claude-on-macbook-in-a-cafe.jpeg?w=1600&h=900&fit=crop"
   }
 };
