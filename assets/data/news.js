@@ -1,59 +1,56 @@
 window.SD_NEWS = {
-  "updated": "2026-12-28T06:52:19+08:00",
+  "updated": "2026-12-29T06:49:36+08:00",
   "stories": [
     {
-      "id": "tencent-hy-world-3-editable-3d-worlds",
+      "id": "netflix-re-edits-mocked-ai-shot-fincher-film",
       "kind": "update",
-      "category": "3D",
-      "title": "Tencent's Hy World 3 turns text or a picture into a 3D scene you can explore and edit",
-      "summary": "Released on 22 December, it makes a panorama, rebuilds it as a 3D scene, then separates the objects so they can be moved. One demo shifts a chair in Blender without rebuilding the room. Reports do not yet say how to try it.",
-      "source": "Pandaily",
-      "url": "https://pandaily.com/tencent-hunyuan-hy-world-3-navigable-editable-3d-worlds",
-      "date": "2026-12-23"
+      "category": "Film & TV",
+      "title": "Netflix quietly re-edits a shot in David Fincher's new film that was mocked as AI-made",
+      "summary": "A wagon scene whose drivers seemed to sit the wrong way round drew ridicule in cinemas. The version streaming since 23 December shows the wagon empty, and Netflix has not said why. Lesson: check every AI shot before release.",
+      "source": "PetaPixel",
+      "url": "https://petapixel.com/2026/12/27/netflix-cuts-widely-ridiculed-ai-scene-from-new-david-fincher-film/",
+      "date": "2026-12-27"
     },
     {
-      "id": "netflix-german-dubbing-ai-voice-clone-consent",
+      "id": "flova-koda-ai-video-effects-editor",
       "kind": "update",
-      "category": "Dubbing",
-      "title": "From January, Netflix must ask German voice actors before cloning a voice with AI",
-      "summary": "A deal with the actors' union BFFS requires separate, explicit consent and extra pay for any AI voice clone. It gives no right to refuse AI training on past recordings, so some actors still will not sign. Note it for dubbing work.",
-      "source": "The Asia Business Daily",
-      "url": "https://view.asiae.co.kr/en/article/2026122712472458391",
-      "date": "2026-12-27",
-      "image": "https://cphoto.asiae.co.kr/listimglink/1/2026122712422259121_1798342942.jpg",
-      "credit": "Image: Yonhap News, via The Asia Business Daily"
+      "category": "Video",
+      "title": "Flova's Koda makes After Effects-style effects from plain-language instructions",
+      "summary": "The Singapore-registered company launched the desktop editor on 28 December for Mac and Windows. You describe an effect or show a reference clip, mark the part of the frame, then approve its editing plan. These are its own claims.",
+      "source": "GlobeNewswire",
+      "url": "https://www.globenewswire.com/news-release/2026/12/28/3427583/0/en/flova-launches-koda-an-ai-video-editor-for-creating-professional-visual-effects-without-opening-after-effects.html",
+      "date": "2026-12-28"
     },
     {
-      "id": "singapore-police-csa-ai-tools-data-breaches",
+      "id": "alibaba-happyshrimp-2-music-model-copies-voice",
+      "kind": "update",
+      "category": "Music",
+      "title": "Alibaba's HappyShrimp 2.0 music model can copy a singing style, accent and all",
+      "summary": "Released on 25 December, it makes songs up to 10 minutes long, handles duets and can redo one section without starting again. The report says nothing on access or consent. Do not imitate a real singer without written permission.",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/12/26/alibabas-new-ai-music-model-can-mimic-singing-styles-and-generate-10-minute-tracks",
+      "date": "2026-12-26",
+      "image": "https://i0.wp.com/technode.com/wp-content/uploads/2026/12/feed-20261216-201166.jpg?fit=2000%2C1334&ssl=1"
+    },
+    {
+      "id": "mistral-vibe-sandbox-breach-customer-code",
       "kind": "caution",
       "category": "Data security",
-      "title": "Singapore police and CSA say AI tools were used in the recent run of data breaches",
-      "summary": "NHG Health, MoneyMax, Koufu and Aspial Lifestyle all reported breaches in the past month, and stolen details feed follow-up scams. Lesson: a caller who knows your details is not proof they are genuine. Turn on two-step login.",
-      "source": "AsiaOne",
-      "url": "https://www.asiaone.com/singapore/csa-police-ai-data-breaches",
-      "date": "2026-12-27",
-      "image": "https://media.thetechrevolutionist.com/uploads/iris_e0f77997471ccbd706d457034d1f_49aa64b0ca.jpeg",
-      "credit": "Image: Wikimedia Commons, via The Tech Revolutionist"
+      "title": "Mistral says an intruder got into some workspaces of its Vibe AI assistant",
+      "summary": "Workspaces made on 3 and 4 November may have exposed customers' code, uploaded files and chat history, and Mistral cannot say what was copied. Lesson: keep passwords, keys and client files out of AI tools that are not approved.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/",
+      "date": "2026-12-28"
     },
     {
-      "id": "christmas-markets-shoppers-push-back-ai-ads",
-      "kind": "update",
-      "category": "Advertising",
-      "title": "Shoppers push back at AI-made ads and signs at Christmas markets in Europe",
-      "summary": "A market in Cornwall cancelled bookings and promised refunds after a backlash over its AI ads, and a Manchester stall faced a storm online. Bournemouth's market left AI work out. For marketers: audiences notice, and some mind.",
-      "source": "The Star",
-      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/24/holiday-shoppers-revolt-over-ai-slop-infiltrating-christmas-markets",
-      "date": "2026-12-24"
-    },
-    {
-      "id": "model-sues-romperjack-ai-ads-from-2021-photos",
+      "id": "claude-desktop-hidden-device-check-test",
       "kind": "caution",
-      "category": "Likeness rights",
-      "title": "Model sues a clothing brand, saying it turned his 2021 photos into AI adverts",
-      "summary": "A Los Angeles model says RomperJack's owner made new AI images and a moving video of him for Instagram ads, though he signed no release. The claims are untested. Lesson: get written consent before using AI on anyone's image.",
-      "source": "PetaPixel",
-      "url": "https://petapixel.com/2026/12/23/model-sues-fashion-company-for-allegedly-turning-his-photos-into-ai-generated-ads/",
-      "date": "2026-12-23"
+      "category": "Privacy",
+      "title": "Claude's desktop app ran hidden checks on some users' computers in a test",
+      "summary": "Researchers found a module that could report hardware, network settings and counts of key presses. An Anthropic engineer says it was a test to catch account resellers, did not read chats and is off. Apps see more than web pages.",
+      "source": "MakeUseOf",
+      "url": "https://www.makeuseof.com/claude-desktop-ran-153-hidden-checks-on-pcs-in-a-secret-anthropic-test/",
+      "date": "2026-12-28"
     }
   ]
 };
