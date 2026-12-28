@@ -19,7 +19,9 @@ window.SD_NEWS = {
       "summary": "The Singapore-registered company launched the desktop editor on 28 December for Mac and Windows. You describe an effect or show a reference clip, mark the part of the frame, then approve its editing plan. These are its own claims.",
       "source": "GlobeNewswire",
       "url": "https://www.globenewswire.com/news-release/2026/12/28/3427583/0/en/flova-launches-koda-an-ai-video-editor-for-creating-professional-visual-effects-without-opening-after-effects.html",
-      "date": "2026-12-28"
+      "date": "2026-12-28",
+      "image": "https://ml.globenewswire.com/Resource/Download/08a6b742-4ae1-4bb8-a1be-43544d4703f8",
+      "credit": "Image: Flova, via GlobeNewswire"
     },
     {
       "id": "alibaba-happyshrimp-2-music-model-copies-voice",
