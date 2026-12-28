@@ -1,5 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "5eb39ad77d04d7b8",
+  "_for": "cc46bacf1f76bd72",
   "netflix-re-edits-mocked-ai-shot-fincher-film": {
     "src": "assets/img/news/netflix-re-edits-mocked-ai-shot-fincher-film.jpg",
     "w": 960,
@@ -10,10 +10,13 @@ window.SD_NEWS_THUMBS = {
     "image": "https://petapixel.com/assets/uploads/2026/11/david-fincher-movie.jpg"
   },
   "flova-koda-ai-video-effects-editor": {
-    "src": null,
-    "error": "the site answered 403 Forbidden",
+    "src": "assets/img/news/flova-koda-ai-video-effects-editor.jpg",
+    "w": 960,
+    "h": 603,
+    "v": "1ea57c0f",
     "page": "https://www.globenewswire.com/news-release/2026/12/28/3427583/0/en/flova-launches-koda-an-ai-video-editor-for-creating-professional-visual-effects-without-opening-after-effects.html",
-    "wanted": ""
+    "wanted": "https://ml.globenewswire.com/Resource/Download/08a6b742-4ae1-4bb8-a1be-43544d4703f8",
+    "image": "https://ml.globenewswire.com/Resource/Download/08a6b742-4ae1-4bb8-a1be-43544d4703f8"
   },
   "alibaba-happyshrimp-2-music-model-copies-voice": {
     "src": "assets/img/news/alibaba-happyshrimp-2-music-model-copies-voice.jpg",
