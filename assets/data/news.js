@@ -1,58 +1,55 @@
 window.SD_NEWS = {
-  "updated": "2026-12-29T06:49:36+08:00",
+  "updated": "2026-12-30T06:51:43+08:00",
   "stories": [
     {
-      "id": "netflix-re-edits-mocked-ai-shot-fincher-film",
-      "kind": "update",
-      "category": "Film & TV",
-      "title": "Netflix quietly re-edits a shot in David Fincher's new film that was mocked as AI-made",
-      "summary": "A wagon scene whose drivers seemed to sit the wrong way round drew ridicule in cinemas. The version streaming since 23 December shows the wagon empty, and Netflix has not said why. Lesson: check every AI shot before release.",
-      "source": "PetaPixel",
-      "url": "https://petapixel.com/2026/12/27/netflix-cuts-widely-ridiculed-ai-scene-from-new-david-fincher-film/",
-      "date": "2026-12-27"
-    },
-    {
-      "id": "flova-koda-ai-video-effects-editor",
+      "id": "higgsfield-adds-meta-muse-video-2",
       "kind": "update",
       "category": "Video",
-      "title": "Flova's Koda makes After Effects-style effects from plain-language instructions",
-      "summary": "The Singapore-registered company launched the desktop editor on 28 December for Mac and Windows. You describe an effect or show a reference clip, mark the part of the frame, then approve its editing plan. These are its own claims.",
-      "source": "GlobeNewswire",
-      "url": "https://www.globenewswire.com/news-release/2026/12/28/3427583/0/en/flova-launches-koda-an-ai-video-editor-for-creating-professional-visual-effects-without-opening-after-effects.html",
-      "date": "2026-12-28",
-      "image": "https://ml.globenewswire.com/Resource/Download/08a6b742-4ae1-4bb8-a1be-43544d4703f8",
-      "credit": "Image: Flova, via GlobeNewswire"
-    },
-    {
-      "id": "alibaba-happyshrimp-2-music-model-copies-voice",
-      "kind": "update",
-      "category": "Music",
-      "title": "Alibaba's HappyShrimp 2.0 music model can copy a singing style, accent and all",
-      "summary": "Released on 25 December, it makes songs up to 10 minutes long, handles duets and can redo one section without starting again. The report says nothing on access or consent. Do not imitate a real singer without written permission.",
-      "source": "TechNode",
-      "url": "https://technode.com/2026/12/26/alibabas-new-ai-music-model-can-mimic-singing-styles-and-generate-10-minute-tracks",
-      "date": "2026-12-26",
-      "image": "https://i0.wp.com/technode.com/wp-content/uploads/2026/12/feed-20261216-201166.jpg?fit=2000%2C1334&ssl=1"
-    },
-    {
-      "id": "mistral-vibe-sandbox-breach-customer-code",
-      "kind": "caution",
-      "category": "Data security",
-      "title": "Mistral says an intruder got into some workspaces of its Vibe AI assistant",
-      "summary": "Workspaces made on 3 and 4 November may have exposed customers' code, uploaded files and chat history, and Mistral cannot say what was copied. Lesson: keep passwords, keys and client files out of AI tools that are not approved.",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/",
+      "title": "Higgsfield adds Meta's Muse Video 2, which makes 30-second clips with sound",
+      "summary": "Describe a scene and get 4 to 30 seconds of 720p video with matching sound. You can steer it with your own pictures, clips and audio, and edit or extend footage. Use only material you own or have permission to use.",
+      "source": "The Next Web",
+      "url": "https://thenextweb.com/news/higgsfield-meta-muse-video-2-ai-video-native-audio",
       "date": "2026-12-28"
     },
     {
-      "id": "claude-desktop-hidden-device-check-test",
+      "id": "chatgpt-sound-generation-paid-plans",
+      "kind": "update",
+      "category": "Audio",
+      "title": "ChatGPT can now make sound effects, ambience and instrumental music",
+      "summary": "On paid plans, on the web and desktop, you describe a sound and refine it by chat. It will not sing, copy a named artist or clone a voice, and each clip carries a hidden watermark. Useful for rough cuts and pitches.",
+      "source": "Android Headlines",
+      "url": "https://www.androidheadlines.com/2026/12/chatgpt-codex-sound-generation-paid-plans.html",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "ai-writing-publishers-pull-books-pangram",
+      "kind": "update",
+      "category": "Writing",
+      "title": "Publishers pull books over AI claims as a detection tool splits the writing world",
+      "summary": "The Verge's look back at 2026 finds books withdrawn and prizes questioned after authors were accused of using AI, with the detector Pangram at the centre of the rows. If AI helped with a piece of writing, say so up front.",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "anthropic-removes-claude-desktop-device-check",
       "kind": "caution",
       "category": "Privacy",
-      "title": "Claude's desktop app ran hidden checks on some users' computers in a test",
-      "summary": "Researchers found a module that could report hardware, network settings and counts of key presses. An Anthropic engineer says it was a test to catch account resellers, did not read chats and is off. Apps see more than web pages.",
-      "source": "MakeUseOf",
-      "url": "https://www.makeuseof.com/claude-desktop-ran-153-hidden-checks-on-pcs-in-a-secret-anthropic-test/",
-      "date": "2026-12-28"
+      "title": "Anthropic removes the hidden device check from Claude Desktop and says sorry",
+      "summary": "The test ran from 15 to 27 December on fewer than 10% of Free, Pro, Max and Ultra accounts. Anthropic says it read no chats or files and is deleting what it gathered. Update the Claude desktop app to clear the leftover code.",
+      "source": "Digital Trends",
+      "url": "https://www.digitaltrends.com/computing/anthropic-pulls-the-plug-on-claudes-system-checks/",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "google-gemini-4-code-stolen-staff-login",
+      "kind": "caution",
+      "category": "Data security",
+      "title": "Google says a hacker exploited a staff login to copy code from two Gemini AI models",
+      "summary": "The break-in on 24 and 25 December hit a test system. Google says no customer or user data was reached and its products work as normal. Lesson: one weak login can be enough, so use two-step sign-in and never share passwords.",
+      "source": "Engadget",
+      "url": "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/",
+      "date": "2026-12-29"
     }
   ]
 };
