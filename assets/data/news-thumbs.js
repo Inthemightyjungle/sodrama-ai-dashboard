@@ -1,13 +1,13 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "8007f23de97068cf",
+  "_for": "83dfd0d531059d75",
   "higgsfield-adds-meta-muse-video-2": {
     "src": "assets/img/news/higgsfield-adds-meta-muse-video-2.jpg",
     "w": 960,
-    "h": 540,
-    "v": "8351f836",
+    "h": 504,
+    "v": "4dc63efa",
     "page": "https://thenextweb.com/news/higgsfield-meta-muse-video-2-ai-video-native-audio",
-    "wanted": "https://cdn.sanity.io/images/s479xw3z/production/5cc520a939dc2cd49bd50e5f5d26b32a1c0fd8b7-5760x3240.jpg?w=1600&fm=jpg&q=80",
-    "image": "https://cdn.sanity.io/images/s479xw3z/production/5cc520a939dc2cd49bd50e5f5d26b32a1c0fd8b7-5760x3240.jpg?w=1600&fm=jpg&q=80"
+    "wanted": "https://i0.wp.com/cdn.dtmg.xyz/uploads/2026/12/Muse-Video-2.jpg?resize=1200%2C630&ssl=1",
+    "image": "https://i0.wp.com/cdn.dtmg.xyz/uploads/2026/12/Muse-Video-2.jpg?resize=1200%2C630&ssl=1"
   },
   "chatgpt-sound-generation-paid-plans": {
     "src": "assets/img/news/chatgpt-sound-generation-paid-plans.jpg",
