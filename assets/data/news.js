@@ -9,7 +9,9 @@ window.SD_NEWS = {
       "summary": "Describe a scene and get 4 to 30 seconds of 720p video with matching sound. You can steer it with your own pictures, clips and audio, and edit or extend footage. Use only material you own or have permission to use.",
       "source": "The Next Web",
       "url": "https://thenextweb.com/news/higgsfield-meta-muse-video-2-ai-video-native-audio",
-      "date": "2026-12-28"
+      "date": "2026-12-28",
+      "image": "https://cdn.sanity.io/images/s479xw3z/production/5cc520a939dc2cd49bd50e5f5d26b32a1c0fd8b7-5760x3240.jpg?w=1600&fm=jpg&q=80",
+      "credit": "Image: Higgsfield"
     },
     {
       "id": "chatgpt-sound-generation-paid-plans",
@@ -17,8 +19,8 @@ window.SD_NEWS = {
       "category": "Audio",
       "title": "ChatGPT can now make sound effects, ambience and instrumental music",
       "summary": "On paid plans, on the web and desktop, you describe a sound and refine it by chat. It will not sing, copy a named artist or clone a voice, and each clip carries a hidden watermark. Useful for rough cuts and pitches.",
-      "source": "Android Headlines",
-      "url": "https://www.androidheadlines.com/2026/12/chatgpt-codex-sound-generation-paid-plans.html",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/chatgpt-and-codex-now-turn-text-prompts-into-layered-stereo-audio-tracks/",
       "date": "2026-12-24"
     },
     {
