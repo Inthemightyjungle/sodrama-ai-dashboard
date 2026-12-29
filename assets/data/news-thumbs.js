@@ -1,19 +1,22 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "9966e4e3ab77241b",
+  "_for": "8007f23de97068cf",
   "higgsfield-adds-meta-muse-video-2": {
     "src": "assets/img/news/higgsfield-adds-meta-muse-video-2.jpg",
     "w": 960,
     "h": 540,
-    "v": "72c19e62",
+    "v": "8351f836",
     "page": "https://thenextweb.com/news/higgsfield-meta-muse-video-2-ai-video-native-audio",
-    "wanted": "",
-    "image": "https://media.thenextweb.com/2026/10/ai-text-inside-open-human-head-3d-render.jpg"
+    "wanted": "https://cdn.sanity.io/images/s479xw3z/production/5cc520a939dc2cd49bd50e5f5d26b32a1c0fd8b7-5760x3240.jpg?w=1600&fm=jpg&q=80",
+    "image": "https://cdn.sanity.io/images/s479xw3z/production/5cc520a939dc2cd49bd50e5f5d26b32a1c0fd8b7-5760x3240.jpg?w=1600&fm=jpg&q=80"
   },
   "chatgpt-sound-generation-paid-plans": {
-    "src": null,
-    "error": "the site answered 403 Forbidden",
-    "page": "https://www.androidheadlines.com/2026/12/chatgpt-codex-sound-generation-paid-plans.html",
-    "wanted": ""
+    "src": "assets/img/news/chatgpt-sound-generation-paid-plans.jpg",
+    "w": 960,
+    "h": 540,
+    "v": "a7836bb6",
+    "page": "https://the-decoder.com/chatgpt-and-codex-now-turn-text-prompts-into-layered-stereo-audio-tracks/",
+    "wanted": "",
+    "image": "https://the-decoder.com/wp-content/uploads/2026/12/openai_chatgpt-3.png"
   },
   "ai-writing-publishers-pull-books-pangram": {
     "src": "assets/img/news/ai-writing-publishers-pull-books-pangram.jpg",
