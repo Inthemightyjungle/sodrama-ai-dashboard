@@ -10,8 +10,8 @@ window.SD_NEWS = {
       "source": "The Next Web",
       "url": "https://thenextweb.com/news/higgsfield-meta-muse-video-2-ai-video-native-audio",
       "date": "2026-12-28",
-      "image": "https://cdn.sanity.io/images/s479xw3z/production/5cc520a939dc2cd49bd50e5f5d26b32a1c0fd8b7-5760x3240.jpg?w=1600&fm=jpg&q=80",
-      "credit": "Image: Higgsfield"
+      "image": "https://i0.wp.com/cdn.dtmg.xyz/uploads/2026/12/Muse-Video-2.jpg?resize=1200%2C630&ssl=1",
+      "credit": "Image: Meta, via Digital Trends"
     },
     {
       "id": "chatgpt-sound-generation-paid-plans",
