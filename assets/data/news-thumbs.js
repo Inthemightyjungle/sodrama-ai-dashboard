@@ -1,48 +1,45 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "83dfd0d531059d75",
-  "higgsfield-adds-meta-muse-video-2": {
-    "src": "assets/img/news/higgsfield-adds-meta-muse-video-2.jpg",
+  "_for": "802543495608ad4e",
+  "qwen-image-3-5-ten-references-transparent-pngs": {
+    "src": null,
+    "error": "ValueError: the preview image is too small (80x80)",
+    "page": "https://qwen.ai/blog?id=qwen-image-3.5",
+    "wanted": ""
+  },
+  "suno-liner-notes-record-how-song-was-made": {
+    "src": "assets/img/news/suno-liner-notes-record-how-song-was-made.jpg",
     "w": 960,
     "h": 504,
-    "v": "4dc63efa",
-    "page": "https://thenextweb.com/news/higgsfield-meta-muse-video-2-ai-video-native-audio",
-    "wanted": "https://i0.wp.com/cdn.dtmg.xyz/uploads/2026/12/Muse-Video-2.jpg?resize=1200%2C630&ssl=1",
-    "image": "https://i0.wp.com/cdn.dtmg.xyz/uploads/2026/12/Muse-Video-2.jpg?resize=1200%2C630&ssl=1"
+    "v": "67abba64",
+    "page": "https://suno.com/release-notes/liner-notes",
+    "wanted": "",
+    "image": "https://suno.com/release-notes/liner-notes/opengraph-image-f8e9i4?1521dd5c00097cb8"
   },
-  "chatgpt-sound-generation-paid-plans": {
-    "src": "assets/img/news/chatgpt-sound-generation-paid-plans.jpg",
+  "copilot-personal-sign-in-31-december-keep-chats": {
+    "src": "assets/img/news/copilot-personal-sign-in-31-december-keep-chats.jpg",
     "w": 960,
     "h": 540,
-    "v": "a7836bb6",
-    "page": "https://the-decoder.com/chatgpt-and-codex-now-turn-text-prompts-into-layered-stereo-audio-tracks/",
+    "v": "73f3f885",
+    "page": "https://browsers.to/news/copilot-chat-history-deadline-31-december",
     "wanted": "",
-    "image": "https://the-decoder.com/wp-content/uploads/2026/12/openai_chatgpt-3.png"
+    "image": "https://browsers.to/og/news-copilot-chat-history-deadline-31-december.png"
   },
-  "ai-writing-publishers-pull-books-pangram": {
-    "src": "assets/img/news/ai-writing-publishers-pull-books-pangram.jpg",
+  "qommonsai-breach-japan-councils-chats-files-leaked": {
+    "src": "assets/img/news/qommonsai-breach-japan-councils-chats-files-leaked.jpg",
     "w": 960,
-    "h": 499,
-    "v": "5547560a",
-    "page": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
+    "h": 720,
+    "v": "12d6a147",
+    "page": "https://insight.tmcnet.com/insight/japans-qommonsai-breach-may-have-exposed-334426-names-1f1f03",
     "wanted": "",
-    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/BOOKS.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+    "image": "https://insight.tmcnet.com/public-objects/articles/japans-qommonsai-breach-may-have-exposed-334426-names-2026-12-28.jpg"
   },
-  "anthropic-removes-claude-desktop-device-check": {
-    "src": "assets/img/news/anthropic-removes-claude-desktop-device-check.jpg",
+  "fca-never-share-bank-logins-with-ai-agents": {
+    "src": "assets/img/news/fca-never-share-bank-logins-with-ai-agents.jpg",
     "w": 960,
     "h": 504,
-    "v": "7c78e117",
-    "page": "https://www.digitaltrends.com/computing/anthropic-pulls-the-plug-on-claudes-system-checks/",
+    "v": "467a70c2",
+    "page": "https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf",
     "wanted": "",
-    "image": "https://i0.wp.com/cdn.dtmg.xyz/uploads/2026/12/anthropic-agents-escaping-safe-guards.jpg?resize=1200%2C630&ssl=1"
-  },
-  "google-gemini-4-code-stolen-staff-login": {
-    "src": "assets/img/news/google-gemini-4-code-stolen-staff-login.jpg",
-    "w": 960,
-    "h": 539,
-    "v": "4f2eb893",
-    "page": "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/",
-    "wanted": "",
-    "image": "https://www.engadget.com/img/gallery/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/l-intro-1798560401.jpg"
+    "image": "https://www.fca.org.uk/sites/default/files/media/images/fca_social_share.jpg"
   }
 };
