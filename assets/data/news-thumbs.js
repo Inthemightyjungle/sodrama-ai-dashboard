@@ -1,10 +1,13 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "802543495608ad4e",
+  "_for": "ab2d449a12648d4a",
   "qwen-image-3-5-ten-references-transparent-pngs": {
-    "src": null,
-    "error": "ValueError: the preview image is too small (80x80)",
+    "src": "assets/img/news/qwen-image-3-5-ten-references-transparent-pngs.jpg",
+    "w": 960,
+    "h": 361,
+    "v": "cfe773b6",
     "page": "https://qwen.ai/blog?id=qwen-image-3.5",
-    "wanted": ""
+    "wanted": "https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/localization-26-e3cb1e935638.jpeg?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&Expires=1830069819&Signature=gIIVWqQLGrgz%2FNuv0gaQqc3pm%2BA%3D",
+    "image": "https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/localization-26-e3cb1e935638.jpeg?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&Expires=1830069819&Signature=gIIVWqQLGrgz%2FNuv0gaQqc3pm%2BA%3D"
   },
   "suno-liner-notes-record-how-song-was-made": {
     "src": "assets/img/news/suno-liner-notes-record-how-song-was-made.jpg",
@@ -36,10 +39,10 @@ window.SD_NEWS_THUMBS = {
   "fca-never-share-bank-logins-with-ai-agents": {
     "src": "assets/img/news/fca-never-share-bank-logins-with-ai-agents.jpg",
     "w": 960,
-    "h": 504,
-    "v": "467a70c2",
-    "page": "https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf",
+    "h": 540,
+    "v": "1212ba27",
+    "page": "https://www.livemint.com/ai/uk-watchdog-warns-consumers-against-sharing-bank-passwords-with-ai-agents-what-are-risks-11798517229113.html",
     "wanted": "",
-    "image": "https://www.fca.org.uk/sites/default/files/media/images/fca_social_share.jpg"
+    "image": "https://www.livemint.com/lm-img/img/2026/12/29/1600x900/logo/Untitled_1798517403245_WuhA_1798517403381_s8zE_56ea0afc-8892-49b0-822e-7082888cd913_orfC.png"
   }
 };
