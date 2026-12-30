@@ -1,56 +1,54 @@
 window.SD_NEWS = {
-  "updated": "2026-12-30T06:51:43+08:00",
+  "updated": "2026-12-31T06:49:41+08:00",
   "stories": [
     {
-      "id": "higgsfield-adds-meta-muse-video-2",
+      "id": "qwen-image-3-5-ten-references-transparent-pngs",
       "kind": "update",
-      "category": "Video",
-      "title": "Higgsfield adds Meta's Muse Video 2, which makes 30-second clips with sound",
-      "summary": "Describe a scene and get 4 to 30 seconds of 720p video with matching sound. You can steer it with your own pictures, clips and audio, and edit or extend footage. Use only material you own or have permission to use.",
-      "source": "The Next Web",
-      "url": "https://thenextweb.com/news/higgsfield-meta-muse-video-2-ai-video-native-audio",
-      "date": "2026-12-28",
-      "image": "https://i0.wp.com/cdn.dtmg.xyz/uploads/2026/12/Muse-Video-2.jpg?resize=1200%2C630&ssl=1",
-      "credit": "Image: Meta, via Digital Trends"
+      "category": "Images",
+      "title": "Alibaba's Qwen-Image-3.5 mixes up to 10 reference pictures and makes transparent PNGs",
+      "summary": "The new image model changes only what you ask for, even after 100 rounds of edits. It sets text in dozens of languages and makes see-through backgrounds, so no cut-out step. Handy for product shots, posters and storyboards.",
+      "source": "Qwen",
+      "url": "https://qwen.ai/blog?id=qwen-image-3.5",
+      "date": "2026-12-30"
     },
     {
-      "id": "chatgpt-sound-generation-paid-plans",
+      "id": "suno-liner-notes-record-how-song-was-made",
       "kind": "update",
-      "category": "Audio",
-      "title": "ChatGPT can now make sound effects, ambience and instrumental music",
-      "summary": "On paid plans, on the web and desktop, you describe a sound and refine it by chat. It will not sing, copy a named artist or clone a voice, and each clip carries a hidden watermark. Useful for rough cuts and pitches.",
-      "source": "The Decoder",
-      "url": "https://the-decoder.com/chatgpt-and-codex-now-turn-text-prompts-into-layered-stereo-audio-tracks/",
-      "date": "2026-12-24"
-    },
-    {
-      "id": "ai-writing-publishers-pull-books-pangram",
-      "kind": "update",
-      "category": "Writing",
-      "title": "Publishers pull books over AI claims as a detection tool splits the writing world",
-      "summary": "The Verge's look back at 2026 finds books withdrawn and prizes questioned after authors were accused of using AI, with the detector Pangram at the centre of the rows. If AI helped with a piece of writing, say so up front.",
-      "source": "The Verge",
-      "url": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
+      "category": "Music",
+      "title": "Suno adds Liner Notes, a record of how a song was made and where AI came in",
+      "summary": "Each note holds the song's details, labels Suno adds from the song's history, and up to 3,000 characters in your own words. Notes are unlisted; you choose who gets the link. A handy record of the human work when you license music.",
+      "source": "Suno",
+      "url": "https://suno.com/release-notes/liner-notes",
       "date": "2026-12-28"
     },
     {
-      "id": "anthropic-removes-claude-desktop-device-check",
-      "kind": "caution",
-      "category": "Privacy",
-      "title": "Anthropic removes the hidden device check from Claude Desktop and says sorry",
-      "summary": "The test ran from 15 to 27 December on fewer than 10% of Free, Pro, Max and Ultra accounts. Anthropic says it read no chats or files and is deleting what it gathered. Update the Claude desktop app to clear the leftover code.",
-      "source": "Digital Trends",
-      "url": "https://www.digitaltrends.com/computing/anthropic-pulls-the-plug-on-claudes-system-checks/",
-      "date": "2026-12-29"
+      "id": "copilot-personal-sign-in-31-december-keep-chats",
+      "kind": "update",
+      "category": "Assistants",
+      "title": "Use Copilot with a personal account? Sign in by 31 December to keep your old chats",
+      "summary": "Microsoft is moving personal accounts to a redesigned Copilot and says chats not moved by 31 December cannot be moved later. Sign in at copilot.com today and copy out anything you need. Work accounts see only small changes.",
+      "source": "The Tab Report",
+      "url": "https://browsers.to/news/copilot-chat-history-deadline-31-december",
+      "date": "2026-12-30"
     },
     {
-      "id": "google-gemini-4-code-stolen-staff-login",
+      "id": "qommonsai-breach-japan-councils-chats-files-leaked",
       "kind": "caution",
       "category": "Data security",
-      "title": "Google says a hacker exploited a staff login to copy code from two Gemini AI models",
-      "summary": "The break-in on 24 and 25 December hit a test system. Google says no customer or user data was reached and its products work as normal. Lesson: one weak login can be enough, so use two-step sign-in and never share passwords.",
-      "source": "Engadget",
-      "url": "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/",
+      "title": "Breach at an AI assistant used by Japan's councils leaks staff chats and uploaded files",
+      "summary": "Polimill shut QommonsAI on 22 December after an intruder got in through a sister service. User details and parts of chats and files leaked. Lesson: AI tools keep what you type and upload, so leave out secrets and personal data.",
+      "source": "TMC Insight",
+      "url": "https://insight.tmcnet.com/insight/japans-qommonsai-breach-may-have-exposed-334426-names-1f1f03",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "fca-never-share-bank-logins-with-ai-agents",
+      "kind": "caution",
+      "category": "AI agents",
+      "title": "UK money watchdog: never give an AI agent your bank password or login",
+      "summary": "The FCA found one in eight UK adults would let an AI agent invest £100 without approving each trade. Its advice fits any account: check what an agent can reach, set clear limits, and never hand over passwords.",
+      "source": "Financial Conduct Authority",
+      "url": "https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf",
       "date": "2026-12-29"
     }
   ]
