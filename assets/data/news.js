@@ -1,5 +1,5 @@
 window.SD_NEWS = {
-  "updated": "2026-12-31T06:49:41+08:00",
+  "updated": "2026-12-31T06:50:40+08:00",
   "stories": [
     {
       "id": "qwen-image-3-5-ten-references-transparent-pngs",
@@ -9,7 +9,8 @@ window.SD_NEWS = {
       "summary": "The new image model changes only what you ask for, even after 100 rounds of edits. It sets text in dozens of languages and makes see-through backgrounds, so no cut-out step. Handy for product shots, posters and storyboards.",
       "source": "Qwen",
       "url": "https://qwen.ai/blog?id=qwen-image-3.5",
-      "date": "2026-12-30"
+      "date": "2026-12-30",
+      "image": "https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/localization-26-e3cb1e935638.jpeg?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&Expires=1830069819&Signature=gIIVWqQLGrgz%2FNuv0gaQqc3pm%2BA%3D"
     },
     {
       "id": "suno-liner-notes-record-how-song-was-made",
@@ -47,8 +48,8 @@ window.SD_NEWS = {
       "category": "AI agents",
       "title": "UK money watchdog: never give an AI agent your bank password or login",
       "summary": "The FCA found one in eight UK adults would let an AI agent invest £100 without approving each trade. Its advice fits any account: check what an agent can reach, set clear limits, and never hand over passwords.",
-      "source": "Financial Conduct Authority",
-      "url": "https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf",
+      "source": "Mint",
+      "url": "https://www.livemint.com/ai/uk-watchdog-warns-consumers-against-sharing-bank-passwords-with-ai-agents-what-are-risks-11798517229113.html",
       "date": "2026-12-29"
     }
   ]
