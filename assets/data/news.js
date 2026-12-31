@@ -1,56 +1,56 @@
 window.SD_NEWS = {
-  "updated": "2026-12-31T06:50:40+08:00",
+  "updated": "2027-01-01T06:46:37+08:00",
   "stories": [
     {
-      "id": "qwen-image-3-5-ten-references-transparent-pngs",
+      "id": "three-christmas-films-ai-capcut-ten-weeks",
       "kind": "update",
-      "category": "Images",
-      "title": "Alibaba's Qwen-Image-3.5 mixes up to 10 reference pictures and makes transparent PNGs",
-      "summary": "The new image model changes only what you ask for, even after 100 rounds of edits. It sets text in dozens of languages and makes see-through backgrounds, so no cut-out step. Handy for product shots, posters and storyboards.",
-      "source": "Qwen",
-      "url": "https://qwen.ai/blog?id=qwen-image-3.5",
-      "date": "2026-12-30",
-      "image": "https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/localization-26-e3cb1e935638.jpeg?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&Expires=1830069819&Signature=gIIVWqQLGrgz%2FNuv0gaQqc3pm%2BA%3D"
+      "category": "Production",
+      "title": "Three animated Christmas films were made in about 10 weeks with AI and a crew of 50",
+      "summary": "Artists drew the characters, actors voiced them under a union agreement, and AI video tools in CapCut animated the drawings. CapCut paid; the film-makers kept ownership. A useful model of AI helping a crew, not replacing it.",
+      "source": "Forbes",
+      "url": "https://www.forbes.com/sites/maureenkerr/2026/12/31/how-hollywood-craft-and-ai-came-together-in-three-old-school-christmas-films/",
+      "date": "2026-12-31",
+      "image": "https://i.ytimg.com/vi/7nLKnML-ZWY/maxresdefault.jpg"
     },
     {
-      "id": "suno-liner-notes-record-how-song-was-made",
+      "id": "pixverse-cinematic-mode-chatgpt-short-film",
       "kind": "update",
-      "category": "Music",
-      "title": "Suno adds Liner Notes, a record of how a song was made and where AI came in",
-      "summary": "Each note holds the song's details, labels Suno adds from the song's history, and up to 3,000 characters in your own words. Notes are unlisted; you choose who gets the link. A handy record of the human work when you license music.",
-      "source": "Suno",
-      "url": "https://suno.com/release-notes/liner-notes",
-      "date": "2026-12-28"
-    },
-    {
-      "id": "copilot-personal-sign-in-31-december-keep-chats",
-      "kind": "update",
-      "category": "Assistants",
-      "title": "Use Copilot with a personal account? Sign in by 31 December to keep your old chats",
-      "summary": "Microsoft is moving personal accounts to a redesigned Copilot and says chats not moved by 31 December cannot be moved later. Sign in at copilot.com today and copy out anything you need. Work accounts see only small changes.",
-      "source": "The Tab Report",
-      "url": "https://browsers.to/news/copilot-chat-history-deadline-31-december",
+      "category": "Video",
+      "title": "PixVerse's new Cinematic Mode turns a story idea into a short film inside ChatGPT",
+      "summary": "Give it one idea and a few reference pictures. It writes the script, plans the shots, adds sound and hands back a finished short, and you can restyle any shot. Price, length limits and usage rights are not yet published.",
+      "source": "Camera Not Found",
+      "url": "https://cameranotfound.com/news/pixverse-cinematic-mode-chatgpt-short-films",
       "date": "2026-12-30"
     },
     {
-      "id": "qommonsai-breach-japan-councils-chats-files-leaked",
-      "kind": "caution",
-      "category": "Data security",
-      "title": "Breach at an AI assistant used by Japan's councils leaks staff chats and uploaded files",
-      "summary": "Polimill shut QommonsAI on 22 December after an intruder got in through a sister service. User details and parts of chats and files leaked. Lesson: AI tools keep what you type and upload, so leave out secrets and personal data.",
-      "source": "TMC Insight",
-      "url": "https://insight.tmcnet.com/insight/japans-qommonsai-breach-may-have-exposed-334426-names-1f1f03",
-      "date": "2026-12-28"
+      "id": "google-docs-hide-write-with-gemini-box",
+      "kind": "update",
+      "category": "Assistants",
+      "title": "How to hide the \"write with Gemini\" box at the bottom of Google Docs",
+      "summary": "In a Doc, click Gemini in the top menu, choose \"bottom bar preferences\" and switch the bar off. To turn off more AI extras across Google's apps, open Gmail's settings and find \"Google Workspace smart features\".",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+      "date": "2026-12-30"
     },
     {
-      "id": "fca-never-share-bank-logins-with-ai-agents",
+      "id": "singapore-ai-breaches-stolen-data-scams-for-years",
       "kind": "caution",
-      "category": "AI agents",
-      "title": "UK money watchdog: never give an AI agent your bank password or login",
-      "summary": "The FCA found one in eight UK adults would let an AI agent invest £100 without approving each trade. Its advice fits any account: check what an agent can reach, set clear limits, and never hand over passwords.",
-      "source": "Mint",
-      "url": "https://www.livemint.com/ai/uk-watchdog-warns-consumers-against-sharing-bank-passwords-with-ai-agents-what-are-risks-11798517229113.html",
-      "date": "2026-12-29"
+      "category": "Scams",
+      "title": "Expert warns data stolen in Singapore's AI-driven breaches may fuel scams for years",
+      "summary": "A bank, hospitals and Singapore Pools were among those hit in December. Lesson: a caller who knows your details is not proof of who they are. Turn on two-step login, change exposed passwords and check before you pay.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/business/5-3-million-cyberthreats-targeting-singapores-financial-sector-blocked-in-30-days-fortinet",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "malaysia-cybercrimes-act-deepfakes-1-january",
+      "kind": "caution",
+      "category": "Law",
+      "title": "Malaysia's new cybercrime law, in force from 1 January, covers AI deepfakes",
+      "summary": "The Cybercrimes Act 2026 is the country's first law to deal specifically with faked faces, voices and identities made with AI. Lesson: get written consent before you clone or alter a real person's face or voice.",
+      "source": "The Star",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/30/nsc-cybercrimes-act-2026-expands-scope-of-offences-to-cover-ai-deepfakes-computer-fraud",
+      "date": "2026-12-30"
     }
   ]
 };
