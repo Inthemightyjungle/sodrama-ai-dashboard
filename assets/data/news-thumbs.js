@@ -1,5 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "78d01b59e37b1f68",
+  "_for": "ccd978b69fcaee9a",
   "three-christmas-films-ai-capcut-ten-weeks": {
     "src": "assets/img/news/three-christmas-films-ai-capcut-ten-weeks.jpg",
     "w": 960,
@@ -9,23 +9,23 @@ window.SD_NEWS_THUMBS = {
     "wanted": "https://i.ytimg.com/vi/7nLKnML-ZWY/maxresdefault.jpg",
     "image": "https://i.ytimg.com/vi/7nLKnML-ZWY/maxresdefault.jpg"
   },
-  "pixverse-cinematic-mode-chatgpt-short-film": {
-    "src": "assets/img/news/pixverse-cinematic-mode-chatgpt-short-film.jpg",
+  "tencent-video-zhejiang-tv-13-ai-variety-shows-2027": {
+    "src": "assets/img/news/tencent-video-zhejiang-tv-13-ai-variety-shows-2027.jpg",
     "w": 960,
     "h": 504,
-    "v": "88dcaf61",
-    "page": "https://cameranotfound.com/news/pixverse-cinematic-mode-chatgpt-short-films",
+    "v": "18e7545d",
+    "page": "https://thedenominator.ai/agentic-commerce/chinas-next-reality-stars-made-by-ai",
     "wanted": "",
-    "image": "https://cameranotfound.com/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F1pu1s4c0%2Fproduction%2F39a0f2021c4f5472afc2545da2891fb2c98fcb94-1920x1080.jpg%3Fw%3D1200%26h%3D630%26fit%3Dcrop%26fm%3Djpg%26q%3D82&w=1200&q=75"
+    "image": "https://thedenominator.ai/og/agentic-commerce/chinas-next-reality-stars-made-by-ai.jpg"
   },
-  "google-docs-hide-write-with-gemini-box": {
-    "src": "assets/img/news/google-docs-hide-write-with-gemini-box.jpg",
+  "unsloth-creative-studio-local-images-video-audio": {
+    "src": "assets/img/news/unsloth-creative-studio-local-images-video-audio.jpg",
     "w": 960,
-    "h": 640,
-    "v": "f6456a50",
-    "page": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+    "h": 504,
+    "v": "bf594c4f",
+    "page": "https://unsloth.ai/creative",
     "wanted": "",
-    "image": "https://techcrunch.com/wp-content/uploads/2026/06/GettyImages-182884083.jpg?resize=1200,800"
+    "image": "https://unsloth.ai/cgi/image/unsloth-creative-studio-sharing-2400x1260_e7VJFqiC3Wvm8ZKE7zuTh.jpg?format=raw"
   },
   "singapore-ai-breaches-stolen-data-scams-for-years": {
     "src": "assets/img/news/singapore-ai-breaches-stolen-data-scams-for-years.jpg",
