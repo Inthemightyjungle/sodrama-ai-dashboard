@@ -1,5 +1,5 @@
 window.SD_NEWS = {
-  "updated": "2027-01-01T06:46:37+08:00",
+  "updated": "2027-01-01T06:48:47+08:00",
   "stories": [
     {
       "id": "three-christmas-films-ai-capcut-ten-weeks",
@@ -10,26 +10,27 @@ window.SD_NEWS = {
       "source": "Forbes",
       "url": "https://www.forbes.com/sites/maureenkerr/2026/12/31/how-hollywood-craft-and-ai-came-together-in-three-old-school-christmas-films/",
       "date": "2026-12-31",
-      "image": "https://i.ytimg.com/vi/7nLKnML-ZWY/maxresdefault.jpg"
+      "image": "https://i.ytimg.com/vi/7nLKnML-ZWY/maxresdefault.jpg",
+      "credit": "Image: still from a video of the films on YouTube"
     },
     {
-      "id": "pixverse-cinematic-mode-chatgpt-short-film",
+      "id": "tencent-video-zhejiang-tv-13-ai-variety-shows-2027",
       "kind": "update",
-      "category": "Video",
-      "title": "PixVerse's new Cinematic Mode turns a story idea into a short film inside ChatGPT",
-      "summary": "Give it one idea and a few reference pictures. It writes the script, plans the shots, adds sound and hands back a finished short, and you can restyle any shot. Price, length limits and usage rights are not yet published.",
-      "source": "Camera Not Found",
-      "url": "https://cameranotfound.com/news/pixverse-cinematic-mode-chatgpt-short-films",
-      "date": "2026-12-30"
+      "category": "Television",
+      "title": "Tencent Video and Zhejiang TV line up 13 AI-made variety shows for 2027",
+      "summary": "Tencent plans three, including a cooking contest between chefs from different eras. Zhejiang TV plans ten, with an AI edition of Ace vs. Ace. The shows cost far less than a normal variety show and earn from ads inside episodes.",
+      "source": "The Denominator",
+      "url": "https://thedenominator.ai/agentic-commerce/chinas-next-reality-stars-made-by-ai",
+      "date": "2026-12-29"
     },
     {
-      "id": "google-docs-hide-write-with-gemini-box",
+      "id": "unsloth-creative-studio-local-images-video-audio",
       "kind": "update",
-      "category": "Assistants",
-      "title": "How to hide the \"write with Gemini\" box at the bottom of Google Docs",
-      "summary": "In a Doc, click Gemini in the top menu, choose \"bottom bar preferences\" and switch the bar off. To turn off more AI extras across Google's apps, open Gmail's settings and find \"Google Workspace smart features\".",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+      "category": "Creative tools",
+      "title": "Unsloth's free Creative Studio makes images, video and audio on your own computer",
+      "summary": "The open-source app for Mac, Windows and Linux can animate a picture, read text aloud and write a song. With a local model, nothing leaves your machine. It is a beta, and video needs a strong graphics chip or an Apple Silicon Mac.",
+      "source": "Unsloth",
+      "url": "https://unsloth.ai/creative",
       "date": "2026-12-30"
     },
     {
