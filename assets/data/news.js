@@ -1,15 +1,15 @@
 window.SD_NEWS = {
-  "updated": "2027-01-02T06:40:37+08:00",
+  "updated": "2027-01-02T06:42:18+08:00",
   "stories": [
     {
       "id": "iqiyi-immortals-over-mortal-love-hybrid-ai-drama",
       "kind": "update",
       "category": "Production",
       "title": "iQIYI premieres a three-season drama with real actors inside AI-made worlds",
-      "summary": "Immortals Over Mortal Love filmed its cast on set, then used AI for the palaces, realms and battles around them. iQIYI says its NadouPro platform kept the look steady across camera angles without a longer schedule.",
-      "source": "PR Newswire",
-      "url": "https://www.prnewswire.com/news-releases/iqiyi-advances-ai-assisted-long-form-storytelling-with-the-premiere-of-immortals-over-mortal-love-302976312.html",
-      "date": "2026-12-30"
+      "summary": "Immortals Over Mortal Love filmed its cast on set, then used AI for the palaces, realms and battles around them. iQIYI says its NadouPro platform kept the look steady as camera angles changed.",
+      "source": "China Daily",
+      "url": "https://www.chinadaily.com.cn/a/202612/31/WS6b35b20be4b03ebf851a55f8.html",
+      "date": "2026-12-31"
     },
     {
       "id": "rudaw-live-ai-dubbing-kurdish-english-arabic",
@@ -47,8 +47,8 @@ window.SD_NEWS = {
       "category": "Privacy",
       "title": "Anthropic says Claude sent chat titles to an outside fraud-checking firm by mistake",
       "summary": "Titles of chats, projects and artifacts went to the vendor Sift from June 2024 to December 2026; full chats did not. Lesson: even a title can leave a tool. Restart Claude Desktop, refresh open tabs and update the phone app.",
-      "source": "Forbes",
-      "url": "https://www.forbes.com/sites/joetoscano1/2027/01/01/anthropic-says-it-sent-chat-titles-other-data-to-fraud-vendor-sift",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
       "date": "2027-01-01"
     }
   ]
