@@ -1,16 +1,6 @@
 window.SD_NEWS = {
-  "updated": "2027-01-02T06:42:18+08:00",
+  "updated": "2027-01-02T06:43:19+08:00",
   "stories": [
-    {
-      "id": "iqiyi-immortals-over-mortal-love-hybrid-ai-drama",
-      "kind": "update",
-      "category": "Production",
-      "title": "iQIYI premieres a three-season drama with real actors inside AI-made worlds",
-      "summary": "Immortals Over Mortal Love filmed its cast on set, then used AI for the palaces, realms and battles around them. iQIYI says its NadouPro platform kept the look steady as camera angles changed.",
-      "source": "China Daily",
-      "url": "https://www.chinadaily.com.cn/a/202612/31/WS6b35b20be4b03ebf851a55f8.html",
-      "date": "2026-12-31"
-    },
     {
       "id": "rudaw-live-ai-dubbing-kurdish-english-arabic",
       "kind": "update",
@@ -19,6 +9,16 @@ window.SD_NEWS = {
       "summary": "Its own engineers built the system, which translates programmes as they air and keeps each speaker's voice, pace and emotion. It began on a prime-time show on social media, with more programmes to follow.",
       "source": "Rudaw",
       "url": "https://www.rudaw.net/english/categories/kurdistan/1080844/rudaw-launches-ai-powered-live-dubbing-for-kurdish-broadcasts",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "qwen-image-3-5-hundred-edits-ten-references",
+      "kind": "update",
+      "category": "Image tools",
+      "title": "Alibaba's Qwen-Image-3.5 promises to keep a picture intact through 100 edits",
+      "summary": "The new model makes and edits images, takes up to 10 reference pictures at once, writes text in dozens of languages and can output a transparent background. Useful for key art and storyboards. The 100-edit claim is Alibaba's own.",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits",
       "date": "2026-12-30"
     },
     {
