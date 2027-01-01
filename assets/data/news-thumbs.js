@@ -1,14 +1,5 @@
 window.SD_NEWS_THUMBS = {
-  "_for": "e8b22d6a1f7517df",
-  "iqiyi-immortals-over-mortal-love-hybrid-ai-drama": {
-    "src": "assets/img/news/iqiyi-immortals-over-mortal-love-hybrid-ai-drama.jpg",
-    "w": 351,
-    "h": 234,
-    "v": "06d46357",
-    "page": "https://www.chinadaily.com.cn/a/202612/31/WS6b35b20be4b03ebf851a55f8.html",
-    "wanted": "",
-    "image": "https://img2.chinadaily.com.cn/images/202612/31/6b35b20be4b03ebf7466b3a3.jpeg"
-  },
+  "_for": "5bbd646d923a4755",
   "rudaw-live-ai-dubbing-kurdish-english-arabic": {
     "src": "assets/img/news/rudaw-live-ai-dubbing-kurdish-english-arabic.jpg",
     "w": 960,
@@ -17,6 +8,15 @@ window.SD_NEWS_THUMBS = {
     "page": "https://www.rudaw.net/english/categories/kurdistan/1080844/rudaw-launches-ai-powered-live-dubbing-for-kurdish-broadcasts",
     "wanted": "",
     "image": "https://www.rudaw.net/_next/image?url=https%3A%2F%2Fimages.rudaw.net%2Fimages%2Fasset%2Fnews%2F20261230192836_ai.jpg&w=1200&q=75"
+  },
+  "qwen-image-3-5-hundred-edits-ten-references": {
+    "src": "assets/img/news/qwen-image-3-5-hundred-edits-ten-references.jpg",
+    "w": 960,
+    "h": 542,
+    "v": "bd52e3a5",
+    "page": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits",
+    "wanted": "",
+    "image": "https://the-decoder.com/wp-content/uploads/2026/12/qwen_dogs_image_35-1200x678.png"
   },
   "suno-liner-notes-record-how-song-was-made": {
     "src": "assets/img/news/suno-liner-notes-record-how-song-was-made.jpg",
