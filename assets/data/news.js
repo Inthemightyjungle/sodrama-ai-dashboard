@@ -1,57 +1,55 @@
 window.SD_NEWS = {
-  "updated": "2027-01-01T06:48:47+08:00",
+  "updated": "2027-01-02T06:40:37+08:00",
   "stories": [
     {
-      "id": "three-christmas-films-ai-capcut-ten-weeks",
+      "id": "iqiyi-immortals-over-mortal-love-hybrid-ai-drama",
       "kind": "update",
       "category": "Production",
-      "title": "Three animated Christmas films were made in about 10 weeks with AI and a crew of 50",
-      "summary": "Artists drew the characters, actors voiced them under a union agreement, and AI video tools in CapCut animated the drawings. CapCut paid; the film-makers kept ownership. A useful model of AI helping a crew, not replacing it.",
+      "title": "iQIYI premieres a three-season drama with real actors inside AI-made worlds",
+      "summary": "Immortals Over Mortal Love filmed its cast on set, then used AI for the palaces, realms and battles around them. iQIYI says its NadouPro platform kept the look steady across camera angles without a longer schedule.",
+      "source": "PR Newswire",
+      "url": "https://www.prnewswire.com/news-releases/iqiyi-advances-ai-assisted-long-form-storytelling-with-the-premiere-of-immortals-over-mortal-love-302976312.html",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "rudaw-live-ai-dubbing-kurdish-english-arabic",
+      "kind": "update",
+      "category": "Broadcast",
+      "title": "Kurdish broadcaster Rudaw starts live AI dubbing into English and Arabic",
+      "summary": "Its own engineers built the system, which translates programmes as they air and keeps each speaker's voice, pace and emotion. It began on a prime-time show on social media, with more programmes to follow.",
+      "source": "Rudaw",
+      "url": "https://www.rudaw.net/english/categories/kurdistan/1080844/rudaw-launches-ai-powered-live-dubbing-for-kurdish-broadcasts",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "suno-liner-notes-record-how-song-was-made",
+      "kind": "update",
+      "category": "Music",
+      "title": "Suno adds Liner Notes, a record of how a song was made and where AI helped",
+      "summary": "A note holds the song's details, labels Suno adds from the song's history, and your own statement of what you did. It is optional and shared by link. Handy if a client or distributor asks how a track was made.",
+      "source": "Suno",
+      "url": "https://suno.com/release-notes/liner-notes",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "plaud-breach-recordings-transcripts-ai-summaries",
+      "kind": "caution",
+      "category": "Data security",
+      "title": "Plaud says an intruder reached some customers' recordings, transcripts and AI summaries",
+      "summary": "The AI note-taker found the break-in to its cloud storage on 15 Dec and told users on 31 Dec. Lesson: a recorded meeting is stored online, so don't record confidential talks on a personal gadget or app.",
+      "source": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/plaud-ai-start-up-cybersecurity-incident-6745676",
+      "date": "2027-01-01"
+    },
+    {
+      "id": "anthropic-claude-chat-titles-sent-to-sift",
+      "kind": "caution",
+      "category": "Privacy",
+      "title": "Anthropic says Claude sent chat titles to an outside fraud-checking firm by mistake",
+      "summary": "Titles of chats, projects and artifacts went to the vendor Sift from June 2024 to December 2026; full chats did not. Lesson: even a title can leave a tool. Restart Claude Desktop, refresh open tabs and update the phone app.",
       "source": "Forbes",
-      "url": "https://www.forbes.com/sites/maureenkerr/2026/12/31/how-hollywood-craft-and-ai-came-together-in-three-old-school-christmas-films/",
-      "date": "2026-12-31",
-      "image": "https://i.ytimg.com/vi/7nLKnML-ZWY/maxresdefault.jpg",
-      "credit": "Image: still from a video of the films on YouTube"
-    },
-    {
-      "id": "tencent-video-zhejiang-tv-13-ai-variety-shows-2027",
-      "kind": "update",
-      "category": "Television",
-      "title": "Tencent Video and Zhejiang TV line up 13 AI-made variety shows for 2027",
-      "summary": "Tencent plans three, including a cooking contest between chefs from different eras. Zhejiang TV plans ten, with an AI edition of Ace vs. Ace. The shows cost far less than a normal variety show and earn from ads inside episodes.",
-      "source": "The Denominator",
-      "url": "https://thedenominator.ai/agentic-commerce/chinas-next-reality-stars-made-by-ai",
-      "date": "2026-12-29"
-    },
-    {
-      "id": "unsloth-creative-studio-local-images-video-audio",
-      "kind": "update",
-      "category": "Creative tools",
-      "title": "Unsloth's free Creative Studio makes images, video and audio on your own computer",
-      "summary": "The open-source app for Mac, Windows and Linux can animate a picture, read text aloud and write a song. With a local model, nothing leaves your machine. It is a beta, and video needs a strong graphics chip or an Apple Silicon Mac.",
-      "source": "Unsloth",
-      "url": "https://unsloth.ai/creative",
-      "date": "2026-12-30"
-    },
-    {
-      "id": "singapore-ai-breaches-stolen-data-scams-for-years",
-      "kind": "caution",
-      "category": "Scams",
-      "title": "Expert warns data stolen in Singapore's AI-driven breaches may fuel scams for years",
-      "summary": "A bank, hospitals and Singapore Pools were among those hit in December. Lesson: a caller who knows your details is not proof of who they are. Turn on two-step login, change exposed passwords and check before you pay.",
-      "source": "The Straits Times",
-      "url": "https://www.straitstimes.com/business/5-3-million-cyberthreats-targeting-singapores-financial-sector-blocked-in-30-days-fortinet",
-      "date": "2026-12-30"
-    },
-    {
-      "id": "malaysia-cybercrimes-act-deepfakes-1-january",
-      "kind": "caution",
-      "category": "Law",
-      "title": "Malaysia's new cybercrime law, in force from 1 January, covers AI deepfakes",
-      "summary": "The Cybercrimes Act 2026 is the country's first law to deal specifically with faked faces, voices and identities made with AI. Lesson: get written consent before you clone or alter a real person's face or voice.",
-      "source": "The Star",
-      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/30/nsc-cybercrimes-act-2026-expands-scope-of-offences-to-cover-ai-deepfakes-computer-fraud",
-      "date": "2026-12-30"
+      "url": "https://www.forbes.com/sites/joetoscano1/2027/01/01/anthropic-says-it-sent-chat-titles-other-data-to-fraud-vendor-sift",
+      "date": "2027-01-01"
     }
   ]
 };
